@@ -1,9 +1,3 @@
 {
- "items": [
-  {
-   "kind": "step",
-   "step": "03",
-   "why": "Android's tools are still being downloaded"
-  }
- ]
+ "items": []
 }
