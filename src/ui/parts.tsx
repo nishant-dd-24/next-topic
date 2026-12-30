@@ -24,7 +24,7 @@ export function Parts({ marks }: { marks: Marks }): ReactNode {
   const letters = Array.from(marks, (mark) => mark);
   const list = letters.map((mark) => MARK_WORDS[mark] ?? mark).join(', ');
   return (
-    <span className={letters.length > 6 ? 'parts many' : 'parts'} role="img" aria-label={t('drawn.parts', { n: letters.length, list })}>
+    <span className={letters.length > 6 ? 'parts many' : 'parts'} role="img" aria-label={t('drawn.parts', { n: letters.length, list })} data-ui="parts">
       {letters.map((mark, index) => <i key={index} className={mark} />)}
     </span>
   );
@@ -76,8 +76,8 @@ export function Header({ top, act }: { top: Top; act: Do }): ReactNode {
     <header className="top back">
       <Round name="back" label={t('do.back')} onClick={() => { act({ do: 'back' }); }} />
       <div className="centre">
-        <h1>{top.title}</h1>
         <HeaderParts marks={top.parts} />
+        <h1>{top.title}</h1>
       </div>
       {more ?? <span className="hold" />}
     </header>
@@ -171,7 +171,7 @@ function Field({ row, act }: { row: RowOf<'field'>; act: Do }): ReactNode {
       {row.bad === undefined ? null : (
         <span className="why">
           <Icon name="warn" />
-          {row.bad}
+          <span>{row.bad}</span>
         </span>
       )}
     </label>
@@ -181,14 +181,17 @@ function Field({ row, act }: { row: RowOf<'field'>; act: Do }): ReactNode {
 function Meter({ row }: { row: RowOf<'meter'> }): ReactNode {
   const share = row.limit === 0 ? 100 : Math.min(100, (row.used / row.limit) * 100);
   const over = row.tick !== undefined && share >= row.tick;
-  const tick = row.tick === undefined ? undefined : String(row.tick) + '%';
+  const tick = String(row.tick) + '%';
   return (
     <div className="inside">
       <p className="line">
-        <span>{row.head}</span>
-        <span className={over ? 'problem' : undefined}>{row.words}</span>
+        {row.head}
+        <span className={over ? 'problem' : 'value'}>
+          {over ? <Icon name="warn" small /> : null}
+          {row.words}
+        </span>
       </p>
-      <div className={over ? 'meter over' : 'meter'} style={{ '--fill': String(share) + '%', '--tick': tick } as CSSProperties}>
+      <div className={over ? 'meter over' : 'meter'} style={{ '--fill': String(share) + '%', '--tick': tick } as CSSProperties} aria-hidden="true">
         <b />
         {row.tick === undefined ? null : <i />}
       </div>
@@ -202,7 +205,7 @@ export function Row({ row, act }: { row: GroupRow; act: Do }): ReactNode {
       return <Plain row={row} act={act} />;
     case 'value':
       return (
-        <div className="row">
+        <div className="row slim plain">
           <Words a={row.a} b={row.b} />
           <span className="value">{row.v}</span>
         </div>
@@ -245,7 +248,7 @@ export function Row({ row, act }: { row: GroupRow; act: Do }): ReactNode {
       );
     case 'count':
       return (
-        <div className="row">
+        <div className="row plain">
           {'v' in row
             ? (
               <>
@@ -293,14 +296,15 @@ export function Row({ row, act }: { row: GroupRow; act: Do }): ReactNode {
 
 // ---- the drawing: boxes in layers, arrows downwards
 const WIDE = 336;
-const TALL = 34;
-const BETWEEN = 42;
+const TALL = 40;
+const BETWEEN = 34;
 const EDGE = 1;
-const ROOM = 12;
-const WIDEST = 200;
+const BOX_PAD = 10;
+const MIN_BOX = 64;
+const CHAR_WIDTH = 7.4;
 
 /** The names, layer by layer. null: a circle, more than six boxes, or more than three beside each other */
-function layers(pairs: [string, string][]): string[][] | null {
+function layers(pairs: [string, string][]): { names: string[]; rows: string[][] } | null {
   const names = [...new Set(pairs.flat())];
   if (names.length > 6) return null;
   const depth = new Map(names.map((name): [string, number] => [name, 0]));
@@ -316,15 +320,15 @@ function layers(pairs: [string, string][]): string[][] | null {
     if (!moved) {
       const deepest = Math.max(...depth.values());
       const rows = Array.from({ length: deepest + 1 }, (_, layer) => names.filter((name) => depth.get(name) === layer));
-      return rows.some((row) => row.length > 3) ? null : rows;
+      return rows.some((row) => row.length > 3) ? null : { names, rows };
     }
   }
   return null;
 }
 
 export function Drawing({ pairs }: { pairs: [string, string][] }): ReactNode {
-  const rows = layers(pairs);
-  if (rows === null) {
+  const laid = layers(pairs);
+  if (laid === null) {
     return (
       <ul className="points">
         {pairs.map(([a, b], index) => (
@@ -335,41 +339,48 @@ export function Drawing({ pairs }: { pairs: [string, string][] }): ReactNode {
       </ul>
     );
   }
+  const { names, rows } = laid;
   const boxes = new Map<string, { x: number; y: number; width: number }>();
   rows.forEach((row, layer) => {
     const slot = WIDE / row.length;
-    const width = Math.min(slot - 2 * ROOM, WIDEST);
-    row.forEach((name, index) => { boxes.set(name, { x: slot * index + (slot - width) / 2, y: EDGE + layer * (TALL + BETWEEN), width }); });
+    row.forEach((name, index) => {
+      const width = Math.min(slot - BOX_PAD, Math.max(MIN_BOX, name.length * CHAR_WIDTH + 24));
+      boxes.set(name, { x: slot * (index + 0.5), y: layer * (TALL + BETWEEN) + EDGE, width });
+    });
   });
   const arrow = (from: string, to: string): string => {
     const a = boxes.get(from);
     const b = boxes.get(to);
     if (a === undefined || b === undefined) return '';
-    const x = b.x + b.width / 2;
-    const end = b.y - 2;
-    return `M${String(a.x + a.width / 2)} ${String(a.y + TALL)}L${String(x)} ${String(end)}M${String(x - 4)} ${String(end - 5)}L${String(x)} ${String(end)}L${String(x + 4)} ${String(end - 5)}`;
+    const y1 = a.y + TALL + 3;
+    const y2 = b.y - 4;
+    return `M${String(a.x)} ${String(y1)}C${String(a.x)} ${String(y1 + 14)} ${String(b.x)} ${String(y2 - 16)} ${String(b.x)} ${String(y2)}M${String(b.x - 4)} ${String(y2 - 5)}L${String(b.x)} ${String(y2)}L${String(b.x + 4)} ${String(y2 - 5)}`;
   };
-  const height = rows.length * TALL + (rows.length - 1) * BETWEEN + 2 * EDGE;
+  const height = rows.length * (TALL + BETWEEN) - BETWEEN + 2 * EDGE;
   return (
     <svg className="drawing" viewBox={`0 0 ${String(WIDE)} ${String(height)}`} role="img" aria-label={pairs.map(([a, b]) => t('drawn.to', { a, b })).join(', ')}>
       {pairs.map(([a, b], index) => <path key={index} d={arrow(a, b)} />)}
-      {[...boxes].map(([name, box]) => (
-        <Fragment key={name}>
-          <rect x={box.x} y={box.y} width={box.width} height={TALL} rx={8} />
-          <text x={box.x + box.width / 2} y={box.y + TALL / 2}>{name}</text>
-        </Fragment>
-      ))}
+      {names.map((name) => {
+        const box = boxes.get(name);
+        if (box === undefined) return null;
+        return (
+          <Fragment key={name}>
+            <rect x={box.x - box.width / 2} y={box.y} width={box.width} height={TALL} rx={9} />
+            <text x={box.x} y={box.y + TALL / 2 + 0.5}>{name}</text>
+          </Fragment>
+        );
+      })}
     </svg>
   );
 }
 
 /** Their words, with what the tutor quotes underlined where it is found */
 function Mine({ said, quoted }: { said: string; quoted: string | undefined }): ReactNode {
-  const at = quoted === undefined || quoted === '' ? -1 : said.indexOf(quoted);
+  const at = quoted === undefined || quoted === '' ? -1 : said.toLowerCase().indexOf(quoted.toLowerCase());
   const end = at + (quoted?.length ?? 0);
   return (
-    <p className="mine">
-      <span className="unseen">{t('lesson.yours') + ' '}</span>
+    <p className="mine" data-ui="mine">
+      <span className="unseen">{t('lesson.yours') + ': '}</span>
       {at < 0 ? said : (
         <>
           {said.slice(0, at)}
@@ -408,7 +419,7 @@ function Piece({ said, act }: { said: Said; act: Do }): ReactNode {
 
 export function Past({ turns, act, push = false }: { turns: (Turn | Said)[]; act: Do; push?: boolean }): ReactNode {
   return (
-    <div className={push ? 'past push' : 'past'} role="log">
+    <div className={push ? 'past push' : 'past'} role="log" aria-label={t('nav.notebook')}>
       {turns.map((one, index) => (one.is === 'turn'
         ? <div key={index} className="turn">{one.kids.map((said, at) => <Piece key={at} said={said} act={act} />)}</div>
         : <Piece key={index} said={one} act={act} />))}
@@ -417,7 +428,7 @@ export function Past({ turns, act, push = false }: { turns: (Turn | Said)[]; act
 }
 
 export function Ask({ q, next = false, kind, code }: { q: string; next?: boolean; kind?: string | undefined; code?: string | undefined }): ReactNode {
-  const names = ['ask', ...(next ? ['next'] : []), ...(q.length > 170 ? ['long'] : [])].join(' ');
+  const names = next ? 'ask next' : q.length > 170 ? 'ask long' : 'ask';
   return (
     <div className={names} data-ui="ask" tabIndex={code !== undefined || q.length > 220 ? 0 : undefined}>
       {kind === undefined ? null : <span className="kind">{kind}</span>}
@@ -478,7 +489,7 @@ export function AnswerBox({ of, free, act, focus = false }: { of: Box; free: boo
     <div className={free ? 'box free' : 'box'}>
       {of.label === undefined ? null : <label className="label" htmlFor="answer">{of.label}</label>}
       <AnswerField key={of.key} of={of} act={act} focus={focus} />
-      {of.note === undefined ? null : <p className={of.calm === true ? 'count calm' : 'count'}>{of.note}</p>}
+      {of.note === undefined ? null : <p className={of.calm === true ? 'count calm' : 'count'} role="status">{of.note}</p>}
       {of.left === undefined && of.right === undefined ? null : (
         <div className="tools">
           {of.left === undefined ? null : <ActLink of={of.left} act={act} />}
@@ -505,9 +516,9 @@ export function Low({ foot, free, act, focus = false }: { foot: Exclude<Foot, { 
     case 'waiting':
       return (
         <div className={free ? 'box free' : 'box'}>
-          <div className="waiting">
-            <p role="status">{foot.words}</p>
-            {foot.acts.map((each, index) => <ActLink key={index} of={each} act={act} />)}
+          <div className="waiting" role="status">
+            {foot.words}
+            {foot.acts.length === 0 ? null : <span>{foot.acts.map((each, index) => <ActLink key={index} of={each} act={act} />)}</span>}
           </div>
         </div>
       );
@@ -515,10 +526,10 @@ export function Low({ foot, free, act, focus = false }: { foot: Exclude<Foot, { 
       return <Choices kids={foot.kids} act={act} />;
     case 'judge':
       return (
-        <>
+        <div>
           <Section text={foot.head} />
           <div className="pair">{foot.kids.map((each, index) => <ActLink key={index} of={each} act={act} />)}</div>
-        </>
+        </div>
       );
   }
 }
@@ -553,7 +564,7 @@ export function Find({ foot, act, children }: { foot: Extract<Foot, { is: 'find'
 
 export function Note({ of, act }: { of: Notice; act: Do }): ReactNode {
   return (
-    <div className="notice">
+    <div className="notice" role="status" data-ui="notice">
       {of.plain === true ? null : <Icon name="warn" />}
       <p>{of.words}</p>
       {of.acts.length === 0 ? null : <span className="acts">{of.acts.map((each, index) => <ActLink key={index} of={each} act={act} />)}</span>}
@@ -611,7 +622,7 @@ function Tiles({ of, act }: { of: BlockOf<'tiles'>; act: Do }): ReactNode {
       {of.tiles.map((tile) => (
         <label key={tile.theme} className="tile">
           <input type="radio" name="theme" checked={tile.theme === of.on} onChange={() => { act({ do: 'theme', theme: tile.theme }); }} />
-          <span className="mini" data-theme={tile.theme} data-light={light} aria-hidden="true">
+          <span className="mini" data-theme={tile.theme} data-light={light}>
             <span>{of.sample}</span>
             <span className="m-row" />
             <span className="m-box">
@@ -667,18 +678,16 @@ export function OneBlock({ of, act, look }: { of: Block; act: Do; look: Look }):
       );
     case 'bones':
       return (
-        <ul className="group" aria-hidden="true">
+        <div className="group" aria-hidden="true">
           {Array.from({ length: of.count }, (_, index) => (
-            <li key={index}>
-              <div className="row">
-                <span className="text">
-                  <span className="bone" />
-                  <span className="bone" />
-                </span>
-              </div>
-            </li>
+            <div key={index} className="row">
+              <span className="text">
+                <i className="bone" />
+                <i className="bone" />
+              </span>
+            </div>
           ))}
-        </ul>
+        </div>
       );
     case 'choices':
       return <Choices kids={of.kids} act={act} />;

@@ -16,7 +16,7 @@ const TAB_PLACES: Readonly<Record<Tab, Place>> ={ now: { page: 'now' }, topics: 
 
 function Bar({ here, act }: { here: Tab; act: Do }): ReactNode {
   return (
-    <nav className="tabs" aria-label={t('nav.pages')}>
+    <nav className="tabs" aria-label={t('nav.pages')} data-ui="tabs">
       {TABS.map((tab) => (
         <button key={tab} type="button" className="tab" aria-current={tab === here ? 'page' : undefined} onClick={() => { act({ do: 'go', to: TAB_PLACES[tab] }); }}>
           <Icon name={tab} />
@@ -140,7 +140,7 @@ function Lesson({ view, look, act }: Shown<LessonScreen>): ReactNode {
       )}
       <div className="scroll" tabIndex={-1}>
         {view.head === undefined ? null : <OneBlock of={view.head} act={act} look={look} />}
-        <Past turns={view.turns} act={act} push={card && !look.wide} />
+        {view.turns.length === 0 ? null : <Past turns={view.turns} act={act} push={card && !look.wide} />}
       </div>
       <div className="foot">
         {message(view, act)}
@@ -165,7 +165,7 @@ function Other({ view, look, act }: Shown<PageView>): ReactNode {
   const blocks = (
     <>
       <Blocks kids={body.slice(0, after + 1)} act={act} look={look} />
-      {above === undefined || after < 0 ? null : <Find foot={above} act={act}>{message(view, act)}</Find>}
+      {above === undefined || after < 0 ? null : <Find foot={above} act={act} />}
       <Blocks kids={body.slice(after + 1)} act={act} look={look} />
     </>
   );
@@ -174,7 +174,7 @@ function Other({ view, look, act }: Shown<PageView>): ReactNode {
       {above === undefined || after >= 0 ? null : <Find foot={above} act={act}>{message(view, act)}</Find>}
       {top === undefined ? null : <Header top={top} act={act} />}
       {view.still === true ? blocks : <div className="scroll" tabIndex={-1}>{blocks}</div>}
-      {foot === undefined ? message(view, act) : null}
+      {foot === undefined || (above !== undefined && after >= 0) ? message(view, act) : null}
       {foot === undefined || foot.is === 'find' ? null : (
         <div className="foot">
           {message(view, act)}
@@ -186,7 +186,18 @@ function Other({ view, look, act }: Shown<PageView>): ReactNode {
   );
 }
 
+/** A page that names no icon makes the browser ask for /favicon.ico, which doesn't exist. index.html names one, states.html doesn't */
+function nameIcon(): void {
+  if (document.querySelector('link[rel="icon"]') !== null) return;
+  const link = document.createElement('link');
+  link.rel = 'icon';
+  link.href = './page-icon.svg';
+  document.head.append(link);
+}
+
 export function Screen({ view, look, act }: Shown<View>): ReactNode {
+  // Before the first picture, so that it is there when the browser looks for an icon
+  useLayoutEffect(nameIcon, []);
   const layout = THEMES[look.theme].layout;
   const tab = view.is === 'now' ? 'now' : view.is === 'page' ? view.tab : undefined;
   const bar = tab !== undefined || look.wide ? <Bar here={tab ?? 'now'} act={act} /> : null;
