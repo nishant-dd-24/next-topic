@@ -1,3 +1,9 @@
 {
- "items": []
+ "items": [
+  {
+   "kind": "step",
+   "step": "03",
+   "why": "Android's tools aren't on the laptop"
+  }
+ ]
 }
