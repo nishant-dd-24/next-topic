@@ -392,8 +392,8 @@ export async function runTrial(
     const changed = changeModel(settings, updated, at);
     const nextSettings =
       role === 'teach' && passed ? changed : { ...changed, teach: [...settings.teach] };
-    await store.set('trial', null);
     await app.saveModels(nextSettings);
+    await store.set('trial', null);
 
     const finalTrial = toTrial(kept, total, null, result, passed);
     shown(finalTrial);

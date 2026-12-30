@@ -607,7 +607,8 @@ export function createApp(deps: AppDeps): App {
       return await work();
     } finally {
       working -= 1;
-      smallNow();
+      // Waited for: what the work stored last must show in the state when the caller goes on
+      await small().catch(note);
       wake();
     }
   }
