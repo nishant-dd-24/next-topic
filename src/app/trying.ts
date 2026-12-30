@@ -184,6 +184,13 @@ export async function testQuestion(app: App, model: Model): Promise<AiReply> {
       throw new AppError('BUG', 'tutor test');
     }
     const request = answerRequest(app, answer);
+    if (model.mark === 'paid') {
+      const { settings } = app.deps.knowledge();
+      const planned = reserve(model, request) * settings.inr_per_usd;
+      if (limitState(app.deps.spent_inr(), planned, settings.limit_inr) === 'reached') {
+        throw new AppError('LIMIT_REACHED');
+      }
+    }
     const outcome = await askOnce(app.deps, {
       model,
       thinking: model.thinking,
