@@ -1,3 +1,6 @@
+import { openDB } from 'idb';
+import type { DBSchema, IDBPObjectStore, IDBPTransaction, StoreNames } from 'idb';
+import { AppError } from '../core/errors.ts';
 import type { ErrorCode } from '../core/errors.ts';
 import type { LessonState } from '../core/lesson.ts';
 import type { LookAnswer } from '../core/look.ts';
@@ -152,8 +155,191 @@ export interface Store {
   version: () => Promise<number>;
   close: () => void;
 }
+interface Schema extends DBSchema {
+  /** The Values, and the number under "version" */
+  values: { key: string; value: unknown };
+  answers: { key: string; value: OpenAnswer };
+  files: { key: string; value: StoredFile };
+  blobs: { key: string; value: Blob };
+}
+type Name = StoreNames<Schema>;
+type Changing = IDBPTransaction<Schema, Name[], 'readwrite'>;
+/** What is needed of a transaction to take it back */
+interface Running {
+  abort: () => void;
+  readonly done: Promise<void>;
+  readonly error: DOMException | null;
+}
+
+const STORES: Name[] = ['values', 'answers', 'files', 'blobs'];
+
+const answerKey = (code: Code, n: number): string => code + '/' + String(n).padStart(4, '0');
+
+const isDom = (error: unknown, name: string): boolean => error instanceof DOMException && error.name === name;
+
+const nameOf = (error: unknown): string => (error instanceof Error ? error.name : typeof error);
+
+/** Takes the whole step back and tells why the transaction ended, if it knows. */
+async function undo(tx: Running): Promise<DOMException | null> {
+  try {
+    tx.abort();
+  } catch (error) {
+    // The browser has ended the transaction itself
+    if (!isDom(error, 'InvalidStateError')) throw new AppError('STORE_BROKEN', nameOf(error));
+  }
+  await tx.done.catch(() => undefined);
+  // Only now: before the end it can still be empty
+  return tx.error;
+}
+
+/** A text that GitHub has is never replaced by one it hasn't. */
+async function isTaken(tx: Changing, next: StoredFile): Promise<boolean> {
+  const there = await tx.objectStore('files').get(next.path);
+  return there?.sent === true && !next.sent;
+}
+
 /** blocked is called when another tab holds the storage. */
 export async function openStore(name: string, blocked: (code: ErrorCode) => void): Promise<Store> {
-  await Promise.resolve();
-  throw new Error('STEP 19: write this' + name + typeof blocked);
+  /** True when the database was closed under our feet */
+  let shut = false;
+  const isShut = (): boolean => shut;
+
+  /** Every call runs through here. work hands over its transaction with keep. */
+  async function run<T>(work: (keep: (tx: Running) => void) => Promise<T>): Promise<T> {
+    if (isShut()) throw new AppError('STORE_BLOCKED');
+    const begun: Running[] = [];
+    try {
+      return await work((tx) => begun.push(tx));
+    } catch (error) {
+      const tx = begun.at(0);
+      const ended = tx === undefined ? null : await undo(tx);
+      if (error instanceof AppError) throw error;
+      if (isShut()) throw new AppError('STORE_BLOCKED');
+      if (isDom(error, 'QuotaExceededError') || isDom(ended, 'QuotaExceededError')) throw new AppError('STORE_FULL');
+      throw new AppError('STORE_BROKEN', nameOf(error));
+    }
+  }
+
+  const db = await run(() =>
+    openDB<Schema>(name, 1, {
+      upgrade: (database) => {
+        for (const store of STORES) database.createObjectStore(store);
+      },
+      blocked: () => {
+        blocked('STORE_BLOCKED');
+      },
+      blocking: () => {
+        shut = true;
+        db.close();
+        blocked('STORE_BLOCKED');
+      },
+      terminated: () => {
+        shut = true;
+        blocked('STORE_BLOCKED');
+      },
+    }),
+  );
+
+  // In work, never await anything but a request of tx: the transaction would close by itself.
+  const read = <From extends Name, T>(from: From, work: (store: IDBPObjectStore<Schema, [From], From>) => Promise<T>): Promise<T> =>
+    run(async (keep) => {
+      const tx = db.transaction(from, 'readonly');
+      keep(tx);
+      const found = await work(tx.objectStore(from));
+      await tx.done;
+      return found;
+    });
+
+  const write = (work: (tx: Changing) => Promise<void>): Promise<void> =>
+    run(async (keep) => {
+      const tx = db.transaction(STORES, 'readwrite', { durability: 'strict' });
+      keep(tx);
+      await work(tx);
+      await tx.done;
+    });
+
+  /** For answers, files and blobs: the version goes up in the same step. */
+  const alter = (work: (tx: Changing) => Promise<void>): Promise<void> =>
+    write(async (tx) => {
+      await work(tx);
+      const values = tx.objectStore('values');
+      const old = await values.get('version');
+      await values.put(Number(old ?? 0) + 1, 'version');
+    });
+
+  /** null is a lesson to write, undefined isn't. */
+  const keepLesson = async (tx: Changing, lesson: KeptLesson | null | undefined): Promise<void> => {
+    if (lesson !== undefined) await tx.objectStore('values').put(lesson, 'lesson');
+  };
+
+  // getAll gives the order of the keys: files by path, answers by code and then n
+  const allFiles = (): Promise<StoredFile[]> => read('files', (files) => files.getAll());
+
+  return {
+    get: <K extends keyof Values>(key: K) =>
+      read('values', async (values) => ((await values.get(key)) ?? null) as Values[K] | null),
+    set: (key, value) =>
+      write(async (tx) => {
+        await tx.objectStore('values').put(value, key);
+      }),
+    change: <K extends keyof Values>(key: K, how: (old: Values[K] | null) => Values[K]) =>
+      write(async (tx) => {
+        const values = tx.objectStore('values');
+        const old = ((await values.get(key)) ?? null) as Values[K] | null;
+        await values.put(how(old), key);
+      }),
+    putAnswer: (answer, lesson) =>
+      alter(async (tx) => {
+        await tx.objectStore('answers').put(answer, answerKey(answer.code, answer.n));
+        await keepLesson(tx, lesson);
+      }),
+    openAnswers: () => read('answers', (answers) => answers.getAll()),
+    closePart: (file, code, numbers, lesson) =>
+      alter(async (tx) => {
+        if (await isTaken(tx, file)) throw new AppError('STORE_BROKEN', 'taken');
+        await tx.objectStore('files').put(file, file.path);
+        for (const n of numbers) await tx.objectStore('answers').delete(answerKey(code, n));
+        await keepLesson(tx, lesson);
+      }),
+    putFiles: (files) =>
+      alter(async (tx) => {
+        for (const file of files) {
+          if (!(await isTaken(tx, file))) await tx.objectStore('files').put(file, file.path);
+        }
+      }),
+    files: allFiles,
+    unsent: async () => (await allFiles()).filter((file) => !file.sent),
+    markSent: (paths) =>
+      alter(async (tx) => {
+        const files = tx.objectStore('files');
+        for (const path of paths) {
+          const file = await files.get(path);
+          if (file !== undefined) await files.put({ ...file, sent: true }, path);
+        }
+      }),
+    renameFile: (old, next) =>
+      alter(async (tx) => {
+        if (await isTaken(tx, next)) throw new AppError('STORE_BROKEN', 'taken');
+        await tx.objectStore('files').delete(old);
+        await tx.objectStore('files').put(next, next.path);
+      }),
+    removeFiles: (paths) =>
+      alter(async (tx) => {
+        for (const path of paths) await tx.objectStore('files').delete(path);
+      }),
+    putBlobs: (blobs) =>
+      alter(async (tx) => {
+        for (const blob of blobs) await tx.objectStore('blobs').put(blob, blob.sha);
+      }),
+    blob: (sha) => read('blobs', async (blobs) => (await blobs.get(sha))?.text ?? null),
+    blobShas: () => read('blobs', (blobs) => blobs.getAllKeys()),
+    removeBlobs: (shas) =>
+      alter(async (tx) => {
+        for (const sha of shas) await tx.objectStore('blobs').delete(sha);
+      }),
+    version: () => read('values', async (values) => Number((await values.get('version')) ?? 0)),
+    close: () => {
+      db.close();
+    },
+  };
 }
