@@ -42,4 +42,30 @@ jobs:
           arch: x86_64
           disable-animations: true
           working-directory: android
-          script: ./gradlew connectedDebugAndroidTest --no-daemon --stacktrace
+          script: |
+            adb shell dumpsys webviewupdate | grep -m 1 'Current WebView package' || true
+            ./gradlew connectedDebugAndroidTest --no-daemon
+      # Gradle only says that a test failed, not which one
+      - name: Say which test failed
+        if: failure()
+        run: |
+          python3 -I - <<'P'
+          import glob, sys, xml.etree.ElementTree as Tree
+          bad = []
+          for path in sorted(glob.glob('android/*/build/outputs/androidTest-results/**/*.xml', recursive=True)):
+              for case in Tree.parse(path).iter('testcase'):
+                  said = [*case.findall('failure'), *case.findall('error')]
+                  print('FAIL ' if said else 'ok   ', case.get('classname', '').split('.')[-1], case.get('name'), case.get('time'), 's')
+                  bad += [f"{case.get('name')}\n" + '\n'.join((one.text or one.get('message') or '').splitlines()[:12]) for one in said]
+          print('\n' + ('\n\n'.join(bad) or 'No test failed or none ran: the reason stands in the step before this one'))
+          sys.exit(1)
+          P
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: failure()
+        with:
+          name: android-test-${{ matrix.api }}
+          path: |
+            android/*/build/reports/androidTests
+            android/*/build/outputs/androidTest-results
+          if-no-files-found: ignore
+          retention-days: 14

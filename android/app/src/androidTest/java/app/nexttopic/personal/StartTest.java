@@ -1,8 +1,8 @@
 package app.nexttopic.personal;
 
 import static org.junit.Assert.assertEquals;
-import static org.junit.Assert.assertTrue;
 
+import android.webkit.WebView;
 import androidx.test.core.app.ActivityScenario;
 import androidx.test.ext.junit.runners.AndroidJUnit4;
 import java.util.concurrent.CountDownLatch;
@@ -15,41 +15,46 @@ import org.junit.runner.RunWith;
 @RunWith(AndroidJUnit4.class)
 public class StartTest {
 
+    /** The version of this phone's web view, the first number of it: 140 is the oldest that can show the app */
+    private static final int VIEW = Integer.parseInt(WebView.getCurrentWebViewPackage().versionName.split("\\.")[0]);
+
     @Test
     public void opensReachesThePhonePartAndSurvivesARebuild() throws Exception {
         try (ActivityScenario<MainActivity> app = ActivityScenario.launch(MainActivity.class)) {
-            // The made-up phones with Android 13 and 14 can carry a web view that is too old for the app.
-            // Then the page must say so instead of staying empty, and there is nothing more to test on them.
-            waitFor(app, "/Chrome\\/\\d+/.test(navigator.userAgent) && document.readyState === 'complete'", "true");
-            if ("true".equals(ask(app, "Number(/Chrome\\/(\\d+)/.exec(navigator.userAgent)[1]) < 140"))) {
-                waitFor(app, "document.documentElement.dataset.app", "\"old-webview\"");
-                assertTrue(ask(app, "document.body.textContent").contains("Android System WebView"));
+            // The made-up phones can carry a web view that is too old for the app. Then the page must say so instead of
+            // staying empty, and there is nothing more to test on them. What counts is the words: they come last and stay.
+            // The mark data-app comes a moment before them, and the page behind them may write over it.
+            if (VIEW < 140) {
+                waitFor(app, "document.body !== null && document.body.textContent.includes('Android System WebView')", "true");
                 return;
             }
             waitFor(app, "document.documentElement.dataset.app", "\"ready\"");
-            assertEquals("\"https://localhost\"", ask(app, "location.origin"));
+            waitFor(app, "location.origin", "\"https://localhost\"");
             // Set by the page from Phone.info(): the page and the Java part can talk
-            assertTrue(ask(app, "String(Number(document.documentElement.dataset.webview) >= 140)").contains("true"));
+            waitFor(app, "Number(document.documentElement.dataset.webview) >= 140", "true");
             // The page must be told how high the bars are, on every Android version
-            assertTrue(ask(app, "getComputedStyle(document.documentElement).getPropertyValue('--safe-area-inset-top')").contains("px"));
+            waitFor(app, "getComputedStyle(document.documentElement).getPropertyValue('--safe-area-inset-top').includes('px')", "true");
             // Android's text size reaches the page as a number, and the web view doesn't enlarge anything by itself
-            assertTrue(ask(app, "String(Number(getComputedStyle(document.documentElement).getPropertyValue('--text-scale')) >= 0.85)").contains("true"));
+            waitFor(app, "Number(getComputedStyle(document.documentElement).getPropertyValue('--text-scale')) >= 0.85", "true");
             app.onActivity(activity -> assertEquals(100, activity.getBridge().getWebView().getSettings().getTextZoom()));
             app.recreate();
             waitFor(app, "document.documentElement.dataset.app", "\"ready\"");
         }
     }
 
+    /** Asks until the answer is the wanted one, for a minute at most: none of these things is there at once. */
     private static void waitFor(ActivityScenario<MainActivity> app, String script, String wanted) throws Exception {
-        String seen = null;
-        for (int i = 0; i < 60; i++) {
+        String seen;
+        long end = System.nanoTime() + TimeUnit.SECONDS.toNanos(60);
+        do {
             seen = ask(app, script);
             if (wanted.equals(seen)) return;
-            Thread.sleep(500);
-        }
-        assertEquals(script, wanted, seen);
+            Thread.sleep(250);
+        } while (System.nanoTime() < end);
+        assertEquals("web view " + VIEW + ", " + script, wanted, seen);
     }
 
+    /** What the page answers, or null: while one page takes the place of another, a question can get lost. */
     private static String ask(ActivityScenario<MainActivity> app, String script) throws Exception {
         CountDownLatch done = new CountDownLatch(1);
         AtomicReference<String> answer = new AtomicReference<>();
@@ -59,7 +64,6 @@ public class StartTest {
                 done.countDown();
             })
         );
-        assertTrue("the page did not answer: " + script, done.await(10, TimeUnit.SECONDS));
-        return answer.get();
+        return done.await(5, TimeUnit.SECONDS) ? answer.get() : null;
     }
 }
