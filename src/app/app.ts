@@ -630,13 +630,15 @@ export function createApp(deps: AppDeps): App {
   }
 
   function listen(session: Session, how: Opened['how']): void {
-    let phase = session.view().phase;
+    let { phase, on_table } = session.view();
     const stop = session.subscribe(() => {
       const before = phase;
-      phase = session.view().phase;
-      if (phase === before) return;
+      const stood = on_table;
+      ({ phase, on_table } = session.view());
+      // A hint or a skip changes what stands on the table, but not the phase
+      if (phase === before && on_table === stood) return;
       smallNow();
-      if (before === 'thinking' && !seen) void goAway(session).catch(note);
+      if (before === 'thinking' && phase !== before && !seen) void goAway(session).catch(note);
     });
     opened = { session, how, stop };
     smallNow();
