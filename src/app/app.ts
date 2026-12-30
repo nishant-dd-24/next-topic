@@ -241,6 +241,8 @@ export function createApp(deps: AppDeps): App {
 
   let opened: Opened | null = null;
   let lessonChain: Promise<unknown> = Promise.resolve();
+  /** The question of the box that is on its way, so that two taps are one question */
+  let asking: { question: string; session: Promise<Session> } | null = null;
   let working = 0;
   let seen = true;
   let stopped = false;
@@ -754,15 +756,21 @@ export function createApp(deps: AppDeps): App {
         return session;
       }),
 
-    askBox: (question) =>
-      inOrder(() =>
+    askBox: (question) => {
+      if (asking?.question === question) return asking.session;
+      const session: Promise<Session> = inOrder(() =>
         alone(async () => {
           await closeOpen();
-          const session = await openAsk(jobDeps, question);
-          listen(session, 'lesson');
-          return session;
+          const next = await openAsk(jobDeps, question);
+          listen(next, 'lesson');
+          return next;
         }),
-      ),
+      ).finally(() => {
+        if (asking?.session === session) asking = null;
+      });
+      asking = { question, session };
+      return session;
+    },
 
     threeOthers: async () => {
       const today = todayNow();
