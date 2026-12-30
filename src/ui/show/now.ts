@@ -113,7 +113,7 @@ export function nowView(s: AppState, u: UiState): NowView | PageView {
           is: 'box',
           key: `now ${id}`,
           field: 'answer',
-          value: kept?.typed ?? '',
+          value: u.text.answer ?? kept?.typed ?? '',
           place: t('now.answer'),
           ...(used || !u.online ? { left: practise } : {}),
           ...(used ? { right: btn(t('lesson.otherApp'), { do: 'other app', topic: id }) } : {}),

@@ -49,6 +49,15 @@ const press = (page, words) => page.getByRole('button', { name: words, exact: tr
 const screen = (page) => page.locator('.app').getAttribute('data-screen');
 const until = (page, words) => page.getByText(words, { exact: false }).first().waitFor({ timeout: 15_000 });
 const later = (days) => { const day = new Date(performance.timeOrigin + days * 86_400_000); return [day.getFullYear(), day.getMonth() + 1, day.getDate()].map((n) => String(n).padStart(2, '0')).join('-'); };
+/** The signal of one page, on and off. Both are said to Chrome outright. context.setOffline(false) only ends the pretending: on a computer
+ *  without a network, Chrome then rightly says that there is no signal. A wait of 1 ms makes Chrome use "on" instead of the computer's own state.
+ *  navigator.onLine and the events online and offline still come from Chrome itself */
+async function signalOf(context, page) {
+  const chrome = await context.newCDPSession(page);
+  await chrome.send('Network.enable');
+  return (on) => chrome.send('Network.emulateNetworkConditions', { offline: !on, latency: 1, downloadThroughput: 100_000_000, uploadThroughput: 100_000_000 });
+}
+const online = (page) => page.evaluate(() => navigator.onLine);
 async function connect(page) {
   await tab(page, 'settings');
   await row(page, t('settings.connection'));
@@ -136,17 +145,22 @@ await part('Foreign text stays text', async ({ s, open }) => {
 
 await part('No signal, and signal again', async ({ s, open, context }) => {
   const page = await open();
+  const signal = await signalOf(context, page);
+  await signal(true);
   await connect(page);
+  check('with signal, Chrome says so and Now doesn\'t speak of it', (await online(page)) && (await page.getByText(t('notice.offline')).count()) === 0);
   s.offline = true;
-  await context.setOffline(true);
+  await signal(false);
+  check('without signal, Chrome says so', !(await online(page)));
   await until(page, t('notice.offline'));
   await page.locator('#answer').fill('the nearest value');
   await page.locator('[data-screen=lesson]').waitFor();
   await press(page, t('lesson.check'));
   await until(page, t('lesson.saved'));
-  check('the answer is saved and waits', true);
+  check('the answer is saved and waits', s.asked.length === 0, s.asked.length);
   s.offline = false;
-  await context.setOffline(false);
+  await signal(true);
+  check('signal is back, and Chrome says so', await online(page));
   await until(page, 'What does the machine keep?');
   check('it goes out by itself when signal is back', s.asked.length === 1, s.asked.length);
 });

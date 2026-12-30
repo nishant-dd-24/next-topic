@@ -73,8 +73,18 @@ function Bottom({ foot, free, act, focus = false }: { foot: Foot; free: boolean;
 function Now({ view, look, act }: Shown<NowView>): ReactNode {
   const card = THEMES[look.theme].layout === 'card';
   const atThumb = !card && !look.wide;
+  const key = view.box.is === 'box' && view.box.key.startsWith('now ') ? view.box.key.slice(4) : '';
+  const openTopic = key === '' ? null : key;
+  const opening = useRef<string | null>(null);
+  const boxAct: Do = openTopic === null ? act : (what) => {
+    act(what);
+    if (what.do === 'type' && what.field === 'answer' && opening.current !== openTopic) {
+      opening.current = openTopic;
+      act({ do: 'open lesson', topic: openTopic, how: 'lesson' });
+    }
+  };
   const ask = view.question === undefined ? null : <Ask q={view.question} code={view.code} />;
-  const box = <Bottom foot={view.box} free={!card} act={act} />;
+  const box = <Bottom foot={view.box} free={!card} act={boxAct} />;
   return (
     <>
       <Header top={card ? topOpen('', null, view.menu) : topOpen(view.name, view.parts, view.menu)} act={act} />
