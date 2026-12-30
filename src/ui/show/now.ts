@@ -95,7 +95,8 @@ export function nowView(s: AppState, u: UiState): NowView | PageView {
   if (lead === undefined) {
     const add = btn(t('do.add'), { do: 'go', to: { page: 'topics', list: 'mine' } });
     const nothing = s.knowledge.list.order.length === 0 ? empty(t('now.empty'), t('now.emptyWhy'), add) : empty(t('now.noOthers'), undefined, add);
-    return { ...page, top, body: [push(nothing)], foot: { is: 'box', key: 'ask', field: 'answer', value: '', place: t('ask.box') } };
+    const above = nowNotice(s, u);
+    return { ...page, top, body: [...(above === null ? [] : [above]), push(nothing)], foot: { is: 'box', key: 'ask', field: 'answer', value: '', place: t('ask.box') } };
   }
 
   const id = lead.topic;
