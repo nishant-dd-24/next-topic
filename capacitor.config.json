@@ -1,0 +1,35 @@
+{
+  "appId": "app.nexttopic.personal",
+  "appName": "Next Topic",
+  "webDir": "dist",
+  "loggingBehavior": "none",
+  "backgroundColor": "#111013",
+  "zoomEnabled": false,
+  "server": {
+    "hostname": "localhost",
+    "androidScheme": "https"
+  },
+  "android": {
+    "allowMixedContent": false,
+    "captureInput": false,
+    "webContentsDebuggingEnabled": false,
+    "minWebViewVersion": 140,
+    "resolveServiceWorkerRequests": false
+  },
+  "plugins": {
+    "CapacitorHttp": {
+      "enabled": false
+    },
+    "CapacitorCookies": {
+      "enabled": false
+    },
+    "SystemBars": {
+      "insetsHandling": "css",
+      "initialViewportFitValueHint": "cover",
+      "style": "DEFAULT"
+    }
+  },
+  "displayFeatures": {
+    "polyfill": false
+  }
+}

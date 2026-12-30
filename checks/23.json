@@ -1,0 +1,59 @@
+{
+ "title": "Sync",
+ "files": [
+  "src/io/sync.ts"
+ ],
+ "testFiles": [
+  "tests/23-sync.test.ts"
+ ],
+ "tests": [
+  "fetching an empty device gets the list, the history and every lesson not in it",
+  "fetching nothing new costs one request",
+  "fetching one new lesson costs few requests, and only its own text",
+  "fetching gets its own lessons back after everything was deleted here",
+  "fetching a lesson that moved into history counts once, and as old",
+  "fetching a broken, a newer and a foreign file are named and left out, and spoil nothing",
+  "fetching a broken list keeps the last good one",
+  "fetching reads only what it needs, and never what only looks like a lesson",
+  "fetching a broken month of history keeps the last good one, and its lessons don't come back as new",
+  "fetching a list that isn't in the repository any more is said, and the last good one stays",
+  "fetching without signal while the list loads: something is missing, and nothing is lost",
+  "fetching one text that comes in an odd way doesn't hold up the others",
+  "fetching clears up what is worked into history, and keeps its text for the notebook",
+  "fetching an interruption keeps what is here, says how much is missing, and goes on there",
+  "fetching the texts of an older month come when they are asked for, once",
+  "fetching without a token nothing here is touched",
+  "sending five waiting files go out in one commit, and nothing else changes",
+  "sending nothing waiting: no request",
+  "sending the other device writes in between: read again, build again, both are there",
+  "sending five times slower than the other: waits for the next opening, loses nothing",
+  "sending it was sent, but the reply got lost: the second try sends nothing twice",
+  "sending the name is taken by something else: ours gets another code, theirs stays",
+  "sending ours gets another code: its looks and corrections go along, sent files stay",
+  "sending a new code and a lost race at once: still one file",
+  "sending the same part closed a second time after a loss is not sent as another lesson",
+  "sending a file lost next to the new one is seen, too",
+  "sending a new state that would lose files is never used",
+  "after years a new device gets everything, although GitHub cuts long lists, with few requests"
+ ],
+ "faults": [
+  {
+   "id": "23-counts-twice",
+   "noticedBy": [
+    "fetching a lesson that moved into history counts once, and as old"
+   ],
+   "files": [
+    "tests/23-sync.test.ts"
+   ]
+  },
+  {
+   "id": "23-sent-too-early",
+   "noticedBy": [
+    "sending five waiting files go out in one commit, and nothing else changes"
+   ],
+   "files": [
+    "tests/23-sync.test.ts"
+   ]
+  }
+ ]
+}

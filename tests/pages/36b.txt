@@ -1,0 +1,426 @@
+=== break: say it back
+lesson id="lesson" key="break os.tables" title="Page tables and the TLB" parts="f" main_open=false question="Without looking: what is this about, in two sentences?"
+  turns: nothing
+  menu: -> menu
+  head: empty head="That was the whole topic"
+    kids: nothing
+  foot: box key="break" field="answer" value="" place="In your own words, without looking up"
+    left: act label="Not now" -> not now
+=== break: say it back, in the middle of a topic
+lesson id="lesson" key="break os.tables" title="Page tables and the TLB" parts="f" main_open=false question="Without looking: what is this about, in two sentences?"
+  turns: nothing
+  menu: -> menu
+  foot: box key="break" field="answer" value="It translates." place="In your own words, without looking up"
+    left: act label="Not now" -> not now
+    right: btn label="Save my sentences" -> save my sentences
+=== break: the ways on
+page id="break" key="break ways"
+  top: back title="Page tables and the TLB" parts="f"
+  body:
+    notice words="One thing from this morning looks wrong"
+      acts:
+        act label="See it" -> go to=(page="fix" lesson="aaaaa5" n=3 kind="refused")
+    empty head="A good place to stop" words="This sitting: 47 min"
+      kids: nothing
+    section text="Go on with"
+    group
+      rows:
+        row a="Paging and page faults" b="Next in Memory" -> open lesson topic="os.paging" how="lesson"
+        row a="Stop here" b="Your place is kept." chev=false -> stop here
+  toast: words="Saved to your notebook. Nobody marks this one."
+=== break: with a quick check, nothing wrong
+page id="break" key="break ways"
+  top: back title="Page tables and the TLB" parts="f"
+  body:
+    empty head="A good place to stop"
+      kids: nothing
+    section text="Go on with"
+    group
+      rows:
+        row a="Paging and page faults" b="Next in Memory" -> open lesson topic="os.paging" how="lesson"
+        row a="Quick check" b="Three short questions from topics that are due" -> quick check
+        row a="Stop here" b="Your place is kept." chev=false -> stop here
+=== quick check: the end
+page id="quick.end" key="quick end"
+  top: back title="Quick check"
+  body:
+    empty head="Three questions done" words="3 topics have a new date."
+      kids: nothing
+    group
+      rows:
+        row a="The TCP handshake" b="Due since Friday"
+          end: parts="hf"
+        row a="Page tables and the TLB" b="Due since Thursday"
+          end: parts="f"
+        row a="Why DNS answers are kept" b="Comes back on 8 January."
+          end: parts="h"
+    choices
+      kids:
+        btn label="Finish" -> finish
+=== fixes
+page id="fixes" key="fixes"
+  top: back title="Things that look wrong"
+  body:
+    group
+      rows:
+        row a="Paging and page faults" b="This answer may have been right" -> go to=(page="fix" lesson="aaaaa5" n=3 kind="refused")
+        row a="Paging and page faults" b="This answer may not be right" -> go to=(page="fix" lesson="aaaaa5" n=2 kind="accepted")
+        row a="Paging and page faults" b="The tutor may have been wrong" -> go to=(page="fix" lesson="aaaaa5" n=1 kind="statement")
+=== fix: refused
+page id="fix" key="fix aaaaa5 3refused"
+  top: back title="Paging and page faults"
+  body:
+    head text="This answer may have been right" under="Two models disagree. The app can't tell which one is right."
+    group
+      rows:
+        facts
+          rows:
+            "The question" = "A program reads a page that is not in memory. What happens first?"
+            "Your answer" = "the program crashes"
+            "Muse Ember 1.1 said" = "It would for an address that belongs to nobody. What if the address is fine, only the page is on the disk?"
+            "Gemini 4 Hydrogen says" = "A crash is what happens for an address that belongs to nobody."
+    says words="The miss no longer counts."
+    choices
+      kids:
+        btn label="Work it out now" -> work it out
+        act label="Count it as right" -> was right
+        act label="Keep it for later" -> keep for later
+=== fix: refused, you said right
+page id="fix" key="fix aaaaa5 3refused"
+  top: back title="Paging and page faults"
+  body:
+    says words="You decided on 28 December: it was right. It comes back on 28 December at the latest."
+=== fix: refused, laptop said right
+page id="fix" key="fix aaaaa5 3refused"
+  top: back title="Paging and page faults"
+  body:
+    says words="The weekly step checked this at a source on 28 December. The first reply was wrong."
+=== fix: refused, laptop said not yet
+page id="fix" key="fix aaaaa5 3refused"
+  top: back title="Paging and page faults"
+  body:
+    says words="The weekly step checked this at a source on 28 December. The first reply was right."
+=== fix: refused, laptop said void
+page id="fix" key="fix aaaaa5 3refused"
+  top: back title="Paging and page faults"
+  body:
+    says words="The weekly step checked this at a source on 28 December. The answer counts neither as right nor as a miss."
+=== fix: accepted
+page id="fix" key="fix aaaaa5 2accepted"
+  top: back title="Paging and page faults"
+  body:
+    head text="This answer may not be right" under="Two models disagree. The app can't tell which one is right."
+    group
+      rows:
+        facts
+          rows:
+            "The question" = "Two programs read the same address. Why do they see different bytes?"
+            "Your answer" = "each one has its own table"
+            "Muse Ember 1.1 said" = "Yes."
+            "Gemini 4 Hydrogen says" = "The answer does not say who switches the table."
+    says words="This part is open again. It comes back on 30 December."
+    choices
+      kids:
+        btn label="Work it out now" -> work it out
+        act label="I checked, it was right" -> was right
+        act label="Keep it for later" -> keep for later
+=== fix: accepted, you said right
+page id="fix" key="fix aaaaa5 2accepted"
+  top: back title="Paging and page faults"
+  body:
+    says words="You decided on 28 December: it was right. It comes back on 30 December at the latest."
+=== fix: accepted, laptop said right
+page id="fix" key="fix aaaaa5 2accepted"
+  top: back title="Paging and page faults"
+  body:
+    says words="The weekly step checked this at a source on 28 December. The first reply was right."
+=== fix: accepted, laptop said not yet
+page id="fix" key="fix aaaaa5 2accepted"
+  top: back title="Paging and page faults"
+  body:
+    says words="The weekly step checked this at a source on 28 December. The first reply was wrong."
+=== fix: accepted, laptop said void
+page id="fix" key="fix aaaaa5 2accepted"
+  top: back title="Paging and page faults"
+  body:
+    says words="The weekly step checked this at a source on 28 December. The answer counts neither as right nor as a miss."
+=== fix: statement
+page id="fix" key="fix aaaaa5 1statement"
+  top: back title="Paging and page faults"
+  body:
+    head text="The tutor may have been wrong" under="Two models disagree. The app can't tell which one is right."
+    group
+      rows:
+        facts
+          rows:
+            "Muse Ember 1.1 said" = "first the TLB and then the page table"
+            "Gemini 4 Hydrogen says" = "Both are looked at together on some processors."
+    says words="This part comes back on 30 December."
+    choices
+      kids:
+        btn label="Work it out now" -> work it out
+        act label="I checked, it was right" -> was right
+        act label="Keep it for later" -> keep for later
+=== fix: statement, you said right
+page id="fix" key="fix aaaaa5 1statement"
+  top: back title="Paging and page faults"
+  body:
+    says words="You decided on 28 December: it was right. It comes back on 30 December at the latest."
+=== fix: statement, laptop said right
+page id="fix" key="fix aaaaa5 1statement"
+  top: back title="Paging and page faults"
+  body:
+    says words="The weekly step checked this at a source on 28 December. The first reply was right."
+=== fix: statement, laptop said not yet
+page id="fix" key="fix aaaaa5 1statement"
+  top: back title="Paging and page faults"
+  body:
+    says words="The weekly step checked this at a source on 28 December. The first reply was wrong."
+=== fix: statement, laptop said void
+page id="fix" key="fix aaaaa5 1statement"
+  top: back title="Paging and page faults"
+  body:
+    says words="The weekly step checked this at a source on 28 December. The answer counts neither as right nor as a miss."
+=== practise: the question
+lesson id="practise" key="practise a10012" title="From memory" main_open=false question="What happens when the third one is lost?"
+  menu: -> menu
+  turns:
+    reply words="Say the answer aloud, or think it through"
+  foot: choices
+    kids:
+      btn label="Show the key points" -> show points
+      act label="Hint" -> card hint
+=== practise: the hint
+lesson id="practise" key="practise a10012" title="From memory" main_open=false question="What happens when the third one is lost?"
+  menu: -> menu
+  turns:
+    turn
+      kids:
+        name words="Hint"
+        reply words="Think of what what happens when the third one is lost?" read=true
+  foot: choices
+    kids:
+      btn label="Show the key points" -> show points
+=== practise: the key points
+lesson id="practise" key="practise a10012" title="From memory" main_open=false question="What happens when the third one is lost?"
+  menu: -> menu
+  turns:
+    turn
+      kids:
+        name words="Key points"
+        points
+          points: "Both sides agree on numbers" | "why"
+  foot: judge head="How was it?"
+    kids:
+      act label="Shaky" small="Back in 3 days" -> judge verdict="shaky"
+      act label="Got it" small="Back in 14 days" -> judge verdict="got it"
+=== practise: the end
+page id="practise.end" key="practise end"
+  top: back title="From memory"
+  body:
+    empty head="That was the last one stored on this phone"
+      kids:
+        btn label="Finish" -> finish
+=== practise: the end without signal
+page id="practise.end" key="practise end"
+  top: back title="From memory"
+  body:
+    empty head="That was the last one stored on this phone" words="No signal. Your answers are saved here and go out later."
+      kids:
+        btn label="Finish" -> finish
+=== share: a page
+page id="share" key="share"
+  top: back title="Shared with the app"
+  body:
+    group
+      rows:
+        field field="share name" label="Name of the topic" v="Why VLANs exist" type="text"
+        field field="share text" label="Text" v="https://example.org/vlans" type="area"
+    says words="Nothing is saved or sent before you choose."
+    choices
+      kids:
+        btn label="Add as a topic" -> share add
+        act label="Save as notes" -> share notes
+        act label="Discard" -> discard
+=== share: a text
+page id="share" key="share"
+  top: back title="Shared with the app"
+  body:
+    group
+      rows:
+        field field="share name" label="Name of the topic" v="What a VLAN really is" type="text"
+        field field="share text" label="Text" v="https://example.org/a\n\nWhat a VLAN really is\nmore" type="area"
+    says words="Nothing is saved or sent before you choose."
+    choices
+      kids:
+        btn label="Add as a topic" -> share add
+        act label="Save as notes" -> share notes
+        act label="Discard" -> discard
+=== share: a long line
+page id="share" key="share"
+  top: back title="Shared with the app"
+  body:
+    group
+      rows:
+        field field="share name" label="Name of the topic" v="A switch without VLANs sends every broadcast to every port and so to every" type="text"
+        field field="share text" label="Text" v="A switch without VLANs sends every broadcast to every port and so to every machine in the whole house" type="area"
+    says words="Nothing is saved or sent before you choose."
+    choices
+      kids:
+        btn label="Add as a topic" -> share add
+        act label="Save as notes" -> share notes
+        act label="Discard" -> discard
+=== share: too long
+page id="share" key="share"
+  top: back title="Shared with the app"
+  body:
+    group
+      rows:
+        field field="share name" label="Name of the topic" v="T" type="text"
+        field field="share text" label="Text" v="x" type="area"
+    says words="Only the first 20,000 characters were taken."
+    choices
+      kids:
+        btn label="Add as a topic" -> share add
+        act label="Save as notes" -> share notes
+        act label="Discard" -> discard
+=== chat: opened
+page id="chat" key="chat"
+  top: back title="In another chat app"
+  body:
+    empty head="ChatGPT has your question" words="When you are done, say stop there. It answers with your notes. Copy them and come back."
+      kids: nothing
+    choices
+      kids:
+        btn label="Paste notes" -> paste notes
+        act label="Copy the prompt again" -> copy prompt
+    section text="No notes?"
+    group
+      rows:
+        row a="Got it" b="Back in 14 days" chev=false -> no notes verdict="got it"
+        row a="Shaky" b="Back in 3 days" chev=false -> no notes verdict="shaky"
+        row a="Didn't start" b="Nothing changes" chev=false -> no notes verdict="didn't start"
+=== chat: only copied, and an empty clipboard
+page id="chat" key="chat"
+  top: back title="In another chat app"
+  body:
+    empty head="The prompt is copied" words="Paste it into any chat app. When you are done, say stop there and copy the notes."
+      kids: nothing
+    choices
+      kids:
+        btn label="Paste notes" -> paste notes
+        act label="Copy the prompt again" -> copy prompt
+    notice words="The clipboard is empty. Copy the notes in the other app first."
+      acts: nothing
+    section text="No notes?"
+    group
+      rows:
+        row a="Got it" b="Back in 14 days" chev=false -> no notes verdict="got it"
+        row a="Shaky" b="Back in 3 days" chev=false -> no notes verdict="shaky"
+        row a="Didn't start" b="Nothing changes" chev=false -> no notes verdict="didn't start"
+=== paste: empty
+page id="paste" key="paste"
+  top: back title="Paste notes"
+  body:
+    notice words="The clipboard is empty. Copy the notes in the other app first."
+      acts: nothing
+    choices
+      kids:
+        btn label="Paste notes" -> paste notes
+=== paste: no notes in it
+page id="paste" key="paste"
+  top: back title="Paste notes"
+  body:
+    empty head="There are no lesson notes in this text" words="You can keep it as a plain note."
+      kids: nothing
+    group
+      rows:
+        words said="Buy milk"
+    choices
+      kids:
+        btn label="Keep as a plain note" -> plain note
+        act label="Discard" -> discard
+=== paste: two answers
+page id="paste" key="paste"
+  top: back title="Paste notes"
+  body:
+    head text="2 answers read" under="Paging and page faults"
+    group
+      rows:
+        row a="answer 1" b="Not judged yet"
+        row a="answer 2" b="Not judged yet"
+    choices
+      kids:
+        btn label="Save notes" -> save notes
+        act label="Discard" -> discard
+=== paste: one answer, broken off
+page id="paste" key="paste"
+  top: back title="Paste notes"
+  body:
+    notice words="The notes break off. This is what the app could read."
+      acts: nothing
+    head text="1 answer read" under="Paging and page faults"
+    group
+      rows:
+        row a="answer 1" b="Not judged yet"
+    choices
+      kids:
+        btn label="Save what was read" -> save notes
+        act label="Discard" -> discard
+=== paste: saved already
+page id="paste" key="paste"
+  top: back title="Paste notes"
+  body:
+    notice words="These notes are saved already. Both versions are kept."
+      acts: nothing
+    head text="2 answers read" under="Paging and page faults"
+    group
+      rows:
+        row a="answer 1" b="Not judged yet"
+        row a="answer 2" b="Not judged yet"
+    choices
+      kids:
+        act label="Discard" -> discard
+=== paste: which topic
+page id="paste" key="paste"
+  top: back title="Paste notes"
+  body:
+    notice words="These notes carry no code the app knows. Which topic are they about?"
+      acts: nothing
+    group
+      rows:
+        pick name="topic" a="Paging and page faults" on=false -> notes topic index=0 topic="os.paging"
+        pick name="topic" a="The TCP handshake" on=false -> notes topic index=0 topic="net.tcp"
+        pick name="topic" a="Why VLANs exist" on=false -> notes topic index=0 topic="new-ccccc3"
+    choices
+      kids:
+        act label="Keep as a plain note" -> plain note
+=== paste: which topic, chosen
+page id="paste" key="paste"
+  top: back title="Paste notes"
+  body:
+    notice words="These notes carry no code the app knows. Which topic are they about?"
+      acts: nothing
+    group
+      rows:
+        pick name="topic" a="Paging and page faults" on=false -> notes topic index=0 topic="os.paging"
+        pick name="topic" a="The TCP handshake" on=true -> notes topic index=0 topic="net.tcp"
+        pick name="topic" a="Why VLANs exist" on=false -> notes topic index=0 topic="new-ccccc3"
+    choices
+      kids:
+        btn label="Save notes" -> save notes
+        act label="Keep as a plain note" -> plain note
+=== paste: several lessons
+page id="paste" key="paste"
+  top: back title="Paste notes"
+  body:
+    head text="3 lessons in one text"
+    group
+      rows:
+        row a="Paging and page faults" b="2 answers read"
+        row a="The TCP handshake" b="These notes are saved already. Both versions are kept."
+        row a="Swapping and page replacement" b="3 answers read"
+    choices
+      kids:
+        btn label="Save notes" -> save notes
+        act label="Discard" -> discard

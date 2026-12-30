@@ -1,0 +1,49 @@
+{
+ "title": "Prompt and notes for another chat app",
+ "files": [
+  "src/core/notes.ts"
+ ],
+ "testFiles": [
+  "tests/18-notes.test.ts"
+ ],
+ "tests": [
+  "the prompt for another chat app is the one in the design, sign by sign",
+  "the prompt for another chat app has no line about last time on a first visit",
+  "the prompt for another chat app works for a topic without prepared questions",
+  "the prompt for another chat app puts text in as it is, even when it looks like a gap to fill or a pattern",
+  "the prompt for another chat app gives a link, unless it would be too long",
+  "notes that come back reads a whole block",
+  "notes that come back reads a block in a code block with talk around it",
+  "notes that come back reads a block with Windows line ends",
+  "notes that come back reads a block with bold labels",
+  "notes that come back reads a block cut off",
+  "notes that come back reads a block with a broken code",
+  "notes that come back reads a block without code and topic",
+  "notes that come back reads a week at once",
+  "notes that come back finds nothing where nothing is, and fails on nothing",
+  "notes that come back our own prompt, pasted by mistake, is no answer",
+  "notes that come back keeps their text as it was pasted, and only a real END line ends a block",
+  "notes that come back a block in a code box ends with the box",
+  "notes that come back an empty answer, or one without a question, is none",
+  "notes that come back a topic of the wrong form is none",
+  "notes that come back long texts are cut, and it shows",
+  "notes that come back an unknown word after \"You:\" counts as asked again",
+  "notes become answers counts tries per question, and everything up to the changed case belongs to the first question",
+  "notes become answers knows the changed case although ChatGPT changed signs in it",
+  "notes become answers questions after the changed case are ChatGPT's own",
+  "notes become answers ChatGPT's own question goes on until it was answered or explained",
+  "notes become answers without prepared questions all are own ones",
+  "notes become answers never counts more than three tries"
+ ],
+ "faults": [
+  {
+   "id": "18-always-whole",
+   "noticedBy": [
+    "notes that come back reads a block cut off"
+   ],
+   "files": [
+    "tests/18-notes.test.ts"
+   ]
+  }
+ ]
+}

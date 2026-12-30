@@ -1,0 +1,55 @@
+{
+ "title": "The laptop's script: Git, and looking before reading",
+ "files": [
+  "tools/laptop/look.ts"
+ ],
+ "testFiles": [
+  "tests/27a-look.test.ts"
+ ],
+ "tests": [
+  "texts from outside in the terminal every line of it begins with >",
+  "texts from outside in the terminal a long one is cut and says so",
+  "texts from outside in the terminal a name of a file shows only plain signs",
+  "Git gives back what Git prints, and becomes a Stop when Git refuses",
+  "Git finds the line that says why",
+  "Git programs that lie in the folder are never started",
+  "looking takes in new lessons and says what was published last",
+  "looking leaves what is changed in list/ on this laptop as it is",
+  "looking refuses an instruction file for an agent, and names it as quoted data",
+  "looking refuses a settings folder, and names it as quoted data",
+  "looking refuses a file that steers Git, and names it as quoted data",
+  "looking refuses a changed list, and names it as quoted data",
+  "looking refuses a new topic file, and names it as quoted data",
+  "looking refuses a name that leads elsewhere, and names it as quoted data",
+  "looking refuses a file that can be started, and names it as quoted data",
+  "looking refuses a wrong name, and names it as quoted data",
+  "looking refuses a name with an order for the reader, and names it as quoted data",
+  "looking refuses a lesson that was changed or deleted later, also when both happened since the last time",
+  "looking refuses a file that came and went again",
+  "looking refuses a commit with two parents",
+  "looking refuses a history that was written anew",
+  "looking names at most 20 files",
+  "looking refuses when something outside list/ was changed on this laptop",
+  "looking refuses when it doesn't know what it published last: {}",
+  "looking refuses when it doesn't know what it published last: not JSON",
+  "looking refuses when it doesn't know what it published last: {\"commit\":\"main\",\"pending\":null}",
+  "looking refuses commits that only this laptop has",
+  "looking no connection: a Stop with the words of Git",
+  "a publish that didn't finish it stopped before the commit: everything is as before it",
+  "a publish that didn't finish it stopped after it, before it was remembered: everything is as before it",
+  "a publish that didn't finish it stopped before it arrived: everything is as before it",
+  "a publish that didn't finish what you changed since stays",
+  "a publish that didn't finish it did arrive: that is now the last one published"
+ ],
+ "faults": [
+  {
+   "id": "27a-text-passes-for-ours",
+   "noticedBy": [
+    "texts from outside in the terminal every line of it begins with >"
+   ],
+   "files": [
+    "tests/27a-look.test.ts"
+   ]
+  }
+ ]
+}

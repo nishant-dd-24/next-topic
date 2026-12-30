@@ -1,0 +1,10 @@
+{
+ "title": "The trial app on the phone",
+ "files": [
+  "signing-cert.sha256",
+  "version.properties"
+ ],
+ "testFiles": [],
+ "tests": [],
+ "faults": []
+}

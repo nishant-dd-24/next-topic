@@ -1,0 +1,48 @@
+{
+ "title": "The exchange with GitHub",
+ "files": [
+  "src/app/exchange.ts"
+ ],
+ "testFiles": [
+  "tests/29a-exchange.test.ts"
+ ],
+ "tests": [
+  "one at a time a call while one runs gets one more run after it, shared by all who asked",
+  "one at a time an error reaches the one who waits, and the next call works again",
+  "connecting nothing connected: no request goes out",
+  "connecting checks everything, stores it and brings the list",
+  "connecting another kind of token: says so and stores nothing",
+  "connecting a token GitHub refuses: says so and stores nothing",
+  "connecting a token that may only read: says so and stores nothing",
+  "connecting a public repository: says so and stores nothing",
+  "connecting a repository without a list: says so and stores nothing",
+  "connecting a list that can't be read: says so and stores nothing",
+  "connecting a name that is no repository: says so and stores nothing",
+  "connecting a name that leads elsewhere: says so and stores nothing",
+  "connecting a day that is over: says so and stores nothing",
+  "connecting no signal: says so and stores nothing",
+  "connecting a new token for the same repository fetches nothing twice",
+  "connecting another repository is refused while something is unsent, and otherwise nothing of the old one stays",
+  "fetching and sending sends what is unsent",
+  "fetching and sending something closed while it is sending goes out in the run after it",
+  "fetching and sending three calls at once are at most two runs",
+  "fetching and sending no signal: says so, keeps the time of the last complete one, and is well again afterwards",
+  "fetching and sending a refused token stops at once: nothing is sent",
+  "fetching and sending the key can't be opened: says so and touches nothing",
+  "fetching and sending the key was removed: not connected, and the lessons stay",
+  "what is still missing a new device is loading until everything was here once, also after a restart",
+  "what is still missing a device that had everything once stays usable while new files are missing",
+  "an older month comes with its texts, and without a connection it says so"
+ ],
+ "faults": [
+  {
+   "id": "29a-all-at-once",
+   "noticedBy": [
+    "one at a time a call while one runs gets one more run after it, shared by all who asked"
+   ],
+   "files": [
+    "tests/29a-exchange.test.ts"
+   ]
+  }
+ ]
+}

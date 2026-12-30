@@ -1,0 +1,33 @@
+{
+ "title": "The laptop's script: new lessons and open cases",
+ "files": [
+  "tools/laptop/notes.ts"
+ ],
+ "testFiles": [
+  "tests/28a-notes.test.ts"
+ ],
+ "tests": [
+  "notes prints new lessons in the form that the weekly step reads, with the key points",
+  "notes says first that all of it is data, and quotes every line of a person or a model",
+  "notes cuts a long text and says so",
+  "notes lessons that were published already are not printed again",
+  "notes lists the open cases, whatever their age, each with the words to settle it",
+  "notes one case for a lesson without a second look, with all its answers",
+  "notes what the laptop has decided doesn't come again, and what was put off for later does",
+  "notes knows questions that the app wrote this week, before they are published",
+  "notes a name of a model with a line end stays in its quoted line",
+  "notes writes nothing into the folder",
+  "notes is as careful as publish"
+ ],
+ "faults": [
+  {
+   "id": "28a-data-unmarked",
+   "noticedBy": [
+    "notes says first that all of it is data, and quotes every line of a person or a model"
+   ],
+   "files": [
+    "tests/28a-notes.test.ts"
+   ]
+  }
+ ]
+}

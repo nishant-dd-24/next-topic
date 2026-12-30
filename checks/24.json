@@ -1,0 +1,59 @@
+{
+ "title": "Asking a model",
+ "files": [
+  "src/io/ai.ts"
+ ],
+ "testFiles": [
+  "tests/24-ai.test.ts"
+ ],
+ "tests": [
+  "the request to OpenRouter: the level is always sent, and thinking stays there",
+  "the request to Google and Meta: the same in their words",
+  "the request goes nowhere but to an address in services.txt",
+  "the reply is text with its real model, tokens and cost",
+  "the reply counts thinking too, although Google leaves it out of one figure",
+  "the reply without a cost it is worked out from the prices, without figures from the length",
+  "the reply sets aside enough before it goes out",
+  "the reply cut off holds no verdict",
+  "the reply refused holds no verdict",
+  "the reply an error in the middle holds no verdict",
+  "the reply empty holds no verdict",
+  "the reply no text at all holds no verdict",
+  "the reply no choices holds no verdict",
+  "the reply not JSON holds no verdict",
+  "the reply another end holds no verdict",
+  "the reply JSON that is no object holds no verdict",
+  "the reply an error inside a 200 holds no verdict",
+  "the reply a normal end may be missing or in capitals, and \"error: null\" is none",
+  "the reply a reply that was cut off is still paid for",
+  "when nothing comes no signal, or the service is gone",
+  "when nothing comes a refusal is read, with the time to wait",
+  "when nothing comes gives up while the reply is still coming in, too",
+  "when nothing comes one request, never a second one, whatever comes back",
+  "when nothing comes stopped before it began: nothing goes out",
+  "when nothing comes leaves no timer and no listener behind",
+  "when nothing comes gives up after 90 seconds, stops the request and counts what it may cost",
+  "when nothing comes stops at once when the person chooses another model, and counts it as well",
+  "when nothing comes no error ever holds the key, the question or the raw words of the service"
+ ],
+ "faults": [
+  {
+   "id": "24-free-for-all",
+   "noticedBy": [
+    "the reply without a cost it is worked out from the prices, without figures from the length"
+   ],
+   "files": [
+    "tests/24-ai.test.ts"
+   ]
+  },
+  {
+   "id": "24-key-in-error",
+   "noticedBy": [
+    "when nothing comes no error ever holds the key, the question or the raw words of the service"
+   ],
+   "files": [
+    "tests/24-ai.test.ts"
+   ]
+  }
+ ]
+}

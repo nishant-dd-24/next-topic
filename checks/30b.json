@@ -1,0 +1,33 @@
+{
+ "title": "Trying a model",
+ "files": [
+  "src/app/trying.ts"
+ ],
+ "testFiles": [
+  "tests/30b-trying.test.ts"
+ ],
+ "tests": [
+  "trying a model one real question shows the reply, the wait and the cost",
+  "trying a model without a key, or with an error of the service, it says which",
+  "trying a model a perfect tutor passes after 60 replies, and the result stands with the model",
+  "trying a model one that fails isn't put into the order of tutors",
+  "trying a model a busy service is asked again after a while, and the person can stop it",
+  "trying a model a paid model stops at the limit of the month",
+  "trying a model a checker is tried with its own 16 lessons, and the result stands with its level",
+  "trying a model another level or role begins anew",
+  "trying a model stops at a used-up day, goes on later, and asks nothing twice",
+  "trying a model names its cost before it begins",
+  "trying a model price and levels come from OpenRouter's own list"
+ ],
+ "faults": [
+  {
+   "id": "30b-costs-nothing",
+   "noticedBy": [
+    "trying a model names its cost before it begins"
+   ],
+   "files": [
+    "tests/30b-trying.test.ts"
+   ]
+  }
+ ]
+}

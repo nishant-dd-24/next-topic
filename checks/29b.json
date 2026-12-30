@@ -1,0 +1,51 @@
+{
+ "title": "The app without a face",
+ "files": [
+  "src/app/app.ts"
+ ],
+ "testFiles": [
+  "tests/29b-app.test.ts"
+ ],
+ "tests": [
+  "before anything is connected the three starter topics are there, and no request goes out",
+  "connecting checks the token first, then brings the own list",
+  "connecting says what is wrong, and nothing changes",
+  "connecting warns seven days before the token runs out",
+  "connecting a new device suggests nothing of its list until every lesson is there",
+  "opening again shows the last state at once, although GitHub doesn't answer",
+  "opening again a lesson goes out when the app leaves the screen, and what the other device did comes in when it returns",
+  "opening again an answer that found no signal is still there two hours later, and goes out when signal is back",
+  "opening again leaving while a reply is on its way doesn't stop it: the part is closed and sent when it is there",
+  "opening again an answer that was cut off by the end of the app becomes a closed part when another topic is opened",
+  "opening again storage that doesn't answer at the start is said, and tried again at the next return",
+  "opening again a new day begins while the app was away",
+  "opening again the keys can't be opened any more: says so, and lessons stay",
+  "opening again something shared opens a form and writes nothing",
+  "changes are there at once, go out, and can be undone",
+  "changes Three others: three new ones, and those shown stay away until tomorrow",
+  "changes a correction can be decided, and then it is gone",
+  "what the screens read a model: its key, its pause, and the average of its replies",
+  "what the screens read one answer can be taken out of the count",
+  "lessons two taps on the same topic are one lesson, and another topic closes it",
+  "lessons after more than an hour the same topic begins anew",
+  "lessons money and the number of unsent answers are right after every reply",
+  "lessons a question of one's own",
+  "background work begins two seconds after the first screen, one request after the other, and stops with the app",
+  "background work rests while the app isn't seen, while something else runs, and without signal",
+  "background work an error shows no dialog and asks nothing again at once",
+  "keys, models and settings a key is stored, shown by its last four signs, and can be removed",
+  "keys, models and settings a changed model loses its pause, the others keep theirs",
+  "keys, models and settings a setting stays, and every change makes a new state and calls each listener once"
+ ],
+ "faults": [
+  {
+   "id": "29b-leaves-it-open",
+   "noticedBy": [
+    "opening again a lesson goes out when the app leaves the screen, and what the other device did comes in when it returns"
+   ],
+   "files": [
+    "tests/29b-app.test.ts"
+   ]
+  }
+ ]
+}

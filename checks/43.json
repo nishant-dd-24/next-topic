@@ -1,0 +1,12 @@
+{
+ "title": "Review by a second model",
+ "files": [
+  "src/",
+  "tests/found/",
+  "tools/phone.ts",
+  "tools/laptop/"
+ ],
+ "testFiles": [],
+ "tests": [],
+ "faults": []
+}

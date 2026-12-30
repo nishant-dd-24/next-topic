@@ -1,0 +1,70 @@
+{
+  "v": 1,
+  "kind": "models",
+  "code": "aaaaaa",
+  "at": "2026-01-01T00:00:00+00:00",
+  "services": {
+    "openrouter": {
+      "address": "https://openrouter.ai/api/v1",
+      "reports_cost": true
+    },
+    "google": {
+      "address": "https://generativelanguage.googleapis.com/v1beta/openai",
+      "reports_cost": false
+    },
+    "meta": {
+      "address": "https://api.meta.ai/v1",
+      "reports_cost": false
+    }
+  },
+  "models": [
+    {
+      "name": "Muse Ember 1.1",
+      "at": "2026-01-01T00:00:00+00:00",
+      "service": "openrouter",
+      "model": "meta/muse-ember-1.1",
+      "mark": "paid",
+      "usd_per_million_in": 0.07,
+      "usd_per_million_out": 0.35,
+      "levels": [
+        "minimal",
+        "low",
+        "medium",
+        "high",
+        "xhigh",
+        "max"
+      ],
+      "thinking": "high",
+      "tried": null,
+      "tried_check": []
+    },
+    {
+      "name": "Gemini 4 Hydrogen",
+      "at": "2026-01-01T00:00:00+00:00",
+      "service": "google",
+      "model": "gemini-4-hydrogen",
+      "mark": "free",
+      "replies_a_day": null,
+      "resets": {
+        "at": "00:00",
+        "zone": "America/Los_Angeles"
+      },
+      "levels": [
+        "low",
+        "medium",
+        "high",
+        "xhigh"
+      ],
+      "thinking": "high",
+      "tried": null,
+      "tried_check": []
+    }
+  ],
+  "teach": [
+    "Muse Ember 1.1",
+    "Gemini 4 Hydrogen"
+  ],
+  "check": "Gemini 4 Hydrogen",
+  "limit_inr": 500,
+  "inr_per_usd": 132
+}

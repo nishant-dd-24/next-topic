@@ -1,0 +1,50 @@
+{
+ "title": "Time and codes",
+ "files": [
+  "src/core/time.ts",
+  "src/core/ids.ts"
+ ],
+ "testFiles": [
+  "tests/04-time.test.ts"
+ ],
+ "tests": [
+  "time compares moments, not texts",
+  "time knows a stamp: 2026-12-27T08:34:12+05:30",
+  "time knows a stamp: 2028-02-29T00:00:00+00:00",
+  "time knows a stamp: 2026-12-27T08:34+05:30",
+  "time knows a stamp: 2026-12-27T08:34:12Z",
+  "time knows a stamp: 2026-12-27 08:34:12+05:30",
+  "time knows a stamp: 2026-02-30T08:34:12+05:30",
+  "time knows a stamp: 2026-12-27T24:00:00+05:30",
+  "time knows a stamp: 2026-12-27T08:60:00+05:30",
+  "time knows a stamp: 2026-12-27T08:34:12+15:00",
+  "time knows a stamp: ",
+  "time knows a day: 2026-12-27",
+  "time knows a day: 2028-02-29",
+  "time knows a day: 2026-02-29",
+  "time knows a day: 2026-13-01",
+  "time knows a day: 2026-1-1",
+  "time takes the day from the stamp, not from the device",
+  "time counts days over months, years and clock changes",
+  "time writes a stamp in the zone given",
+  "time is always later than the last one, also in the same second and when the clock goes back",
+  "time finds midnight in California, in winter and in summer",
+  "time names days in English whatever the device speaks",
+  "codes uses 31 signs that nobody mixes up",
+  "codes skips bytes that would favour some signs",
+  "codes never gives a code that is taken",
+  "codes finds the lesson in a longer code",
+  "codes builds the path from the time inside the file"
+ ],
+ "faults": [
+  {
+   "id": "04-day-of-london",
+   "noticedBy": [
+    "time takes the day from the stamp, not from the device"
+   ],
+   "files": [
+    "tests/04-time.test.ts"
+   ]
+  }
+ ]
+}

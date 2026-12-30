@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The texts under android in copy/strings.json. The gate compares them -->
+<resources>
+    <string name="app_name">Next Topic</string>
+    <string name="shortcut_carry_on">Carry on</string>
+    <string name="shortcut_carry_on_long">Carry on where you stopped</string>
+    <string name="shortcut_ask">Ask</string>
+    <string name="shortcut_ask_long">Ask something else</string>
+</resources>

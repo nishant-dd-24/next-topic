@@ -1,0 +1,191 @@
+// The whole built app in Chrome, with a made-up GitHub and a made-up tutor. Run: node tools/ui/whole.mjs [--see]
+// Nothing leaves this computer: every request is answered here, and one to any other address counts as a failure.
+// --see: with a visible window, slowly. This file was written without a browser at hand. In step 41 it may be repaired,
+// and each repair is named in handover/41.md. After step 41 it isn't changed any more.
+import { readFileSync } from 'node:fs';
+import { AxeBuilder } from '@axe-core/playwright';
+import { chromium } from '@playwright/test';
+import { build, preview } from 'vite';
+import { KEY, services, TOKEN } from './services.mjs';
+
+const flat = (node, path = '') => Object.entries(node).flatMap(([key, value]) => (typeof value === 'string' ? [[path + key, value]] : flat(value, path + key + '.')));
+const TEXTS = Object.fromEntries([...flat(JSON.parse(readFileSync('copy/strings.json', 'utf8'))), ...flat(JSON.parse(readFileSync('copy/plan.json', 'utf8')))]);
+const t = (id) => { if (TEXTS[id] === undefined) throw new Error('No text ' + id); return TEXTS[id]; };
+const ATTACK = '<img src=x onerror="window.hacked=1"><script>window.hacked=2</script> javascript:alert(1) \u202Eabc';
+const see = process.argv.includes('--see');
+const URL_HERE = 'http://127.0.0.1:4199/';
+
+let failed = 0;
+const check = (name, ok, seen = '') => { console.log((ok ? 'ok    ' : 'FAIL  ') + name + (ok || seen === '' ? '' : '\n      ' + String(seen).slice(0, 400))); if (!ok) failed += 1; };
+await build({ logLevel: 'error' });
+const server = await preview({ preview: { port: 4199, strictPort: true, host: '127.0.0.1' }, logLevel: 'error' });
+const browser = await chromium.launch({ channel: process.env.CHANNEL ?? 'chrome', headless: !see, slowMo: see ? 400 : 0 });
+
+/** A fresh browser with nothing stored. s: what the services do */
+async function person(options = {}) {
+  const s = services();
+  const context = await browser.newContext({ viewport: { width: 411, height: 915 }, permissions: ['clipboard-read', 'clipboard-write'], ...options });
+  const wrong = [];
+  await context.route('**/*', async (route) => {
+    const request = route.request();
+    if (request.url().startsWith(URL_HERE) || request.url().startsWith('data:')) { await route.continue(); return; }
+    const reply = await s.answer(request.method(), request.url(), request.headers(), request.postData());
+    if (reply === null) { wrong.push('asked for ' + request.url()); await route.abort(); } else if (reply === 'gone') await route.abort('internetdisconnected');
+    else await route.fulfill(reply).catch(() => undefined); // the page was closed meanwhile
+  });
+  const open = async () => {
+    const page = await context.newPage();
+    page.on('pageerror', (error) => { wrong.push('error: ' + error.message); });
+    page.on('console', (line) => { if (line.type() === 'error' && !/Failed to load resource/.test(line.text())) wrong.push('console: ' + line.text()); });
+    await page.goto(URL_HERE);
+    await page.waitForFunction(() => ['ready', 'elsewhere', 'failed'].includes(document.documentElement.dataset.app ?? ''), undefined, { timeout: 20_000 });
+    return page;
+  };
+  return { s, context, wrong, open };
+}
+const tab = (page, id) => page.locator('nav.tabs button', { hasText: t('nav.' + id) }).click();
+const row = (page, words) => page.locator('button.row', { hasText: words }).first().click();
+const press = (page, words) => page.getByRole('button', { name: words, exact: true }).first().click();
+const screen = (page) => page.locator('.app').getAttribute('data-screen');
+const until = (page, words) => page.getByText(words, { exact: false }).first().waitFor({ timeout: 15_000 });
+const later = (days) => { const day = new Date(performance.timeOrigin + days * 86_400_000); return [day.getFullYear(), day.getMonth() + 1, day.getDate()].map((n) => String(n).padStart(2, '0')).join('-'); };
+async function connect(page) {
+  await tab(page, 'settings');
+  await row(page, t('settings.connection'));
+  await press(page, t('connect.paste'));
+  const fields = page.locator('label.field input');
+  await fields.nth(0).fill(KEY);
+  await fields.nth(1).fill(TOKEN);
+  await fields.nth(2).fill(later(80));
+  await press(page, t('connect.save'));
+  await until(page, t('connect.ending').replace('{last4}', TOKEN.slice(-4)));
+  await tab(page, 'now');
+}
+const lessons = (s) => Object.entries(s.github.files()).filter(([path]) => path.startsWith('lessons/')).map(([, text]) => JSON.parse(text)).filter((file) => file.kind === 'lesson');
+async function part(name, work, options) {
+  console.log('\n' + name);
+  const who = await person(options);
+  try { await work(who); } catch (error) { check(name, false, error.message); }
+  check('nothing else was asked for, and no error came', who.wrong.length === 0, who.wrong.join('\n      '));
+  await who.context.close();
+}
+
+await part('First start, keys, a lesson', async ({ s, open }) => {
+  const page = await open();
+  check('the app is ready and shows Now', (await screen(page)) === 'now');
+  await connect(page);
+  const html = await page.content();
+  const local = await page.evaluate(() => JSON.stringify(localStorage));
+  check('no key stands in the page or in the open storage', ![html, local].some((text) => text.includes(KEY) || text.includes(TOKEN)));
+  await page.locator('#answer').click();
+  await page.keyboard.type('too few decimals', { delay: 30 });
+  await page.locator('[data-screen=lesson]').waitFor();
+  check('typing on Now opens the lesson, and nothing typed is lost', (await page.locator('#answer').inputValue()) === 'too few decimals', await page.locator('#answer').inputValue());
+  check('the box keeps the focus, so the keyboard stays', await page.evaluate(() => document.activeElement?.id === 'answer'));
+  s.replies = ['Not yet. "too few decimals" isn\'t the reason. What does the machine keep?\n## 1- 2- 3-'];
+  await press(page, t('lesson.check'));
+  await until(page, 'What does the machine keep?');
+  check('the quoted words are marked in their answer', (await page.locator('.mine mark').textContent()) === 'too few decimals');
+  check('the tutor\'s question is the large one', (await page.locator('[data-ui=ask]').innerText()).includes('What does the machine keep?'));
+  await page.keyboard.press('Escape');
+  await page.locator('[data-screen=now]').waitFor();
+  await page.waitForFunction(() => true);
+  for (let i = 0; i < 40 && lessons(s).length === 0; i++) await page.waitForTimeout(250);
+  check('one lesson file with one answer lies on GitHub', lessons(s).length === 1 && lessons(s)[0].turns.length === 1, JSON.stringify(lessons(s)).slice(0, 300));
+});
+
+await part('Closed while the reply is on its way', async ({ s, open }) => {
+  let page = await open();
+  await connect(page);
+  let release = () => undefined;
+  s.held = new Promise((done) => { release = done; });
+  await page.locator('#answer').fill('the nearest value');
+  await page.locator('[data-screen=lesson]').waitFor();
+  await press(page, t('lesson.check'));
+  await page.locator('.waiting').waitFor();
+  await page.close();
+  s.held = null;
+  release();
+  s.replies = ['Not yet. Nearest to what?\n## 1- 2- 3-'];
+  page = await open();
+  if ((await screen(page)) === 'now') await page.locator('#answer, .choices .btn').first().click();
+  if ((await screen(page)) === 'now') await page.keyboard.type(' ');
+  await until(page, 'Nearest to what?');
+  await page.keyboard.press('Escape');
+  for (let i = 0; i < 40 && lessons(s).length === 0; i++) await page.waitForTimeout(250);
+  const said = lessons(s).flatMap((file) => file.turns).filter((turn) => turn.said === 'the nearest value');
+  check('the answer is there exactly once', said.length === 1, JSON.stringify(lessons(s)).slice(0, 300));
+});
+
+await part('Foreign text stays text', async ({ s, open }) => {
+  const page = await open();
+  await connect(page);
+  s.replies = ['Not yet. ' + ATTACK + ' What is kept?\n## 1- 2- 3-'];
+  await page.locator('#answer').fill(ATTACK);
+  await page.locator('[data-screen=lesson]').waitFor();
+  await press(page, t('lesson.check'));
+  await until(page, 'What is kept?');
+  check('nothing in it ran', (await page.evaluate(() => window.hacked)) === undefined);
+  check('it stands there as text, without signs that turn the writing round', await page.evaluate(() => document.body.innerText.includes('<img src=x') && !document.body.innerText.includes('\u202E')));
+  check('no picture and no script came into the page', (await page.locator('.app img, .app script').count()) === 0);
+  await tab(page, 'now').catch(async () => { await page.keyboard.press('Escape'); });
+  await tab(page, 'topics');
+  await page.locator('[data-ui=find]').fill(ATTACK);
+  check('nor in the search', (await page.evaluate(() => window.hacked)) === undefined && (await page.locator('.app img').count()) === 0);
+});
+
+await part('No signal, and signal again', async ({ s, open, context }) => {
+  const page = await open();
+  await connect(page);
+  s.offline = true;
+  await context.setOffline(true);
+  await until(page, t('notice.offline'));
+  await page.locator('#answer').fill('the nearest value');
+  await page.locator('[data-screen=lesson]').waitFor();
+  await press(page, t('lesson.check'));
+  await until(page, t('lesson.saved'));
+  check('the answer is saved and waits', true);
+  s.offline = false;
+  await context.setOffline(false);
+  await until(page, 'What does the machine keep?');
+  check('it goes out by itself when signal is back', s.asked.length === 1, s.asked.length);
+});
+
+await part('Two tabs', async ({ open }) => {
+  const one = await open();
+  const two = await open();
+  check('the second tab only offers to take over', (await screen(two)) === 'elsewhere');
+  await press(two, t('connect.hereDo'));
+  await two.locator('[data-screen=now]').waitFor({ timeout: 20_000 });
+  await one.locator('[data-screen=elsewhere]').waitFor({ timeout: 10_000 });
+  check('now the second one works and the first one offers', true);
+});
+
+await part('Look, sheet, keyboard, wide screen', async ({ open }) => {
+  const page = await open();
+  await tab(page, 'settings');
+  await row(page, t('settings.look'));
+  await page.locator('label.tile', { hasText: 'Gold' }).click();
+  check('a theme counts at once', (await page.evaluate(() => document.documentElement.dataset.theme)) === 'gold');
+  await page.reload({ waitUntil: 'commit' });
+  await page.waitForFunction(() => document.body !== null);
+  check('and from the first moment after a restart', (await page.evaluate(() => document.documentElement.dataset.theme)) === 'gold');
+  await page.waitForFunction(() => document.documentElement.dataset.app === 'ready');
+  await page.getByRole('button', { name: t('do.menu') }).first().click();
+  check('the sheet has the focus, and the page behind it can\'t be reached', await page.evaluate(() => document.querySelector('[role=dialog]')?.contains(document.activeElement) === true && document.querySelector('.app')?.inert === true));
+  await page.keyboard.press('Escape');
+  check('Esc closes it', (await page.locator('[role=dialog]').count()) === 0);
+  for (const id of ['now', 'topics', 'notebook', 'settings']) {
+    await tab(page, id);
+    const { violations } = await new AxeBuilder({ page }).analyze();
+    check('nothing against the rules for access on ' + id, violations.length === 0, violations.map((one) => one.id + ': ' + one.nodes[0]?.html).join('\n      '));
+  }
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await tab(page, 'now');
+  check('on a wide screen the bar stands on the left', await page.evaluate(() => { const bar = document.querySelector('nav.tabs').getBoundingClientRect(); return bar.height > bar.width; }));
+});
+
+await browser.close();
+await server.close();
+console.log('\n' + (failed === 0 ? 'whole app: ok' : 'whole app: ' + String(failed) + ' FAILED'));
+process.exit(failed === 0 ? 0 : 1);

@@ -1,0 +1,1105 @@
+=== settings
+page id="settings" key="settings" tab="settings"
+  body:
+    title text="Settings"
+    group
+      rows:
+        row a="Look" b="Charcoal, night" -> go to=(page="look")
+        row a="Models and spending" b="Muse Ember 1.1 teaches, ₹13 of ₹500" -> go to=(page="models")
+        row a="Connection" b="Everything is sent" -> go to=(page="connection")
+    section text="Lessons"
+    group
+      rows:
+        toggle id="breaks" a="Offer a break every 45 minutes" on=true b="Only between two questions" -> breaks on=false
+        toggle id="aloud" a="Read replies aloud" on=false b="With this device's own voice" -> aloud on=true
+    section text="About"
+    group
+      rows:
+        row a="Version 1.0.0" b="Newer versions come as a file that you install"
+        row a="Fonts and licences" -> go to=(page="licences")
+=== settings: on the laptop, breaks off, in daylight
+page id="settings" key="settings" tab="settings"
+  body:
+    title text="Settings"
+    group
+      rows:
+        row a="Look" b="Gold, daylight" -> go to=(page="look")
+        row a="Models and spending" b="Muse Ember 1.1 teaches, ₹13 of ₹500" -> go to=(page="models")
+        row a="Connection" b="Everything is sent" -> go to=(page="connection")
+    section text="Lessons"
+    group
+      rows:
+        toggle id="breaks" a="Offer a break every 45 minutes" on=false b="Only between two questions" -> breaks on=true
+    section text="About"
+    group
+      rows:
+        row a="Version 1.0.0" b="The page fetches newer versions itself"
+        row a="Fonts and licences" -> go to=(page="licences")
+=== settings: nothing connected
+page id="settings" key="settings" tab="settings"
+  body:
+    title text="Settings"
+    group
+      rows:
+        row a="Look" b="Charcoal, night" -> go to=(page="look")
+        row a="Models and spending" b="Muse Ember 1.1 teaches, ₹0.00 of ₹500" -> go to=(page="models")
+        row a="Connection" b="Connect" -> go to=(page="connection")
+    section text="Lessons"
+    group
+      rows:
+        toggle id="breaks" a="Offer a break every 45 minutes" on=true b="Only between two questions" -> breaks on=false
+        toggle id="aloud" a="Read replies aloud" on=false b="With this device's own voice" -> aloud on=true
+    section text="About"
+    group
+      rows:
+        row a="Version 1.0.0" b="Newer versions come as a file that you install"
+        row a="Fonts and licences" -> go to=(page="licences")
+=== look
+page id="look" key="look Look" tab="settings"
+  top: back title="Look"
+  body:
+    section text="Theme"
+    tiles label="Theme" on="charcoal" light="night" sample="Why were 4 GB not copied?"
+      tiles:
+        theme="charcoal" name="Charcoal"
+        theme="rosewood" name="Rosewood"
+        theme="gold" name="Gold"
+    says words="The shade of your app icons. For this device only."
+    section text="Light"
+    seg name="light" label="Light" on="night"
+      items:
+        v="night" words="Night" -> light light="night"
+        v="day" words="Daylight" -> light light="day"
+        v="auto" words="Same as the phone" -> light light="auto"
+    section text="Text size"
+    group
+      rows:
+        row a="Follows Android's own setting" kind="slim plain"
+=== look: on the laptop
+page id="look" key="look Look" tab="settings"
+  top: back title="Look"
+  body:
+    section text="Theme"
+    tiles label="Theme" on="rosewood" light="auto" sample="Why were 4 GB not copied?"
+      tiles:
+        theme="charcoal" name="Charcoal"
+        theme="rosewood" name="Rosewood"
+        theme="gold" name="Gold"
+    says words="The colours of your laptop. The question and your answer share one card. For this device only."
+    section text="Light"
+    seg name="light" label="Light" on="auto"
+      items:
+        v="night" words="Night" -> light light="night"
+        v="day" words="Daylight" -> light light="day"
+        v="auto" words="Same as the laptop" -> light light="auto"
+    section text="Text size"
+    group
+      rows:
+        row a="Follows the browser's zoom" kind="slim plain"
+=== connection
+page id="connection" key="connection Connection" tab="settings"
+  top: back title="Connection"
+  body:
+    section text="Lessons"
+    group
+      rows:
+        row a="Everything is sent" b="Last sent today at 08:30"
+        value a="Files left out" v="None"
+    section text="Keys"
+    group
+      rows:
+        key a="AI key, OpenRouter" b="Ends in KEY1"
+          act: act label="Replace" -> replace key key="ai"
+        key a="AI key, Google AI Studio" b="Ends in KEY2"
+          act: act label="Replace" -> replace key key="ai"
+        key a="GitHub token" b="Ends in KEY0"
+          act: act label="Replace" -> replace key key="github"
+        value a="Last day of the token" v="27 March 2027"
+=== connection: sent yesterday
+page id="connection" key="connection Connection" tab="settings"
+  top: back title="Connection"
+  body:
+    section text="Lessons"
+    group
+      rows:
+        row a="Everything is sent" b="Last sent yesterday at 20:30"
+        value a="Files left out" v="None"
+    section text="Keys"
+    group
+      rows:
+        key a="AI key, OpenRouter" b="Ends in KEY1"
+          act: act label="Replace" -> replace key key="ai"
+        key a="AI key, Google AI Studio" b="Ends in KEY2"
+          act: act label="Replace" -> replace key key="ai"
+        key a="GitHub token" b="Ends in KEY0"
+          act: act label="Replace" -> replace key key="github"
+        value a="Last day of the token" v="27 March 2027"
+=== connection: waits
+page id="connection" key="connection Connection" tab="settings"
+  top: back title="Connection"
+  body:
+    section text="Lessons"
+    group
+      rows:
+        row a="1 answer not sent yet" b="Send them before you remove the app."
+          end: act label="Try now" -> sync
+        value a="Files left out" v="None"
+    section text="Keys"
+    group
+      rows:
+        key a="AI key, OpenRouter" b="Ends in KEY1"
+          act: act label="Replace" -> replace key key="ai"
+        key a="AI key, Google AI Studio" b="Ends in KEY2"
+          act: act label="Replace" -> replace key key="ai"
+        key a="GitHub token" b="Ends in KEY0"
+          act: act label="Replace" -> replace key key="github"
+        value a="Last day of the token" v="27 March 2027"
+=== connection: waits for three days
+page id="connection" key="connection Connection" tab="settings"
+  top: back title="Connection"
+  body:
+    notice words="Not sent since Friday. Everything is safe on this device."
+      acts: nothing
+    section text="Lessons"
+    group
+      rows:
+        row a="7 answers not sent yet" b="Send them before you remove the app."
+          end: act label="Try now" -> sync
+        value a="Files left out" v="None"
+    section text="Keys"
+    group
+      rows:
+        key a="AI key, OpenRouter" b="Ends in KEY1"
+          act: act label="Replace" -> replace key key="ai"
+        key a="AI key, Google AI Studio" b="Ends in KEY2"
+          act: act label="Replace" -> replace key key="ai"
+        key a="GitHub token" b="Ends in KEY0"
+          act: act label="Replace" -> replace key key="github"
+        value a="Last day of the token" v="27 March 2027"
+=== connection: the token is refused
+page id="connection" key="connection Connection" tab="settings"
+  top: back title="Connection"
+  body:
+    notice words="GitHub refused this token. Check it for missing characters, or make a new one."
+      acts:
+        act label="Replace token" -> replace key key="github"
+    section text="Lessons"
+    group
+      rows:
+        row a="7 answers not sent yet" b="Send them before you remove the app."
+          end: act label="Try now" -> sync
+        value a="Files left out" v="None"
+    section text="Keys"
+    group
+      rows:
+        key a="AI key, OpenRouter" b="Ends in KEY1"
+          act: act label="Replace" -> replace key key="ai"
+        key a="AI key, Google AI Studio" b="Ends in KEY2"
+          act: act label="Replace" -> replace key key="ai"
+        key a="GitHub token" b="Ends in KEY0"
+          act: act label="Replace" -> replace key key="github"
+        value a="Last day of the token" v="27 March 2027"
+=== connection: files left out
+page id="connection" key="connection Connection" tab="settings"
+  top: back title="Connection"
+  body:
+    section text="Lessons"
+    group
+      rows:
+        row a="Everything is sent" b="Last sent today at 08:30"
+        value a="Files left out" v="3"
+    section text="Files left out"
+    group
+      rows:
+        row a="20-0900-aaaaa2-1.json" b="Comes from a newer version"
+        row a="settled.json" b="Can't be read"
+        row a="20-0900-aaaaa3-1.json" b="Dated 20 February, counts from then on"
+    says words="None of them is deleted."
+    section text="Keys"
+    group
+      rows:
+        key a="AI key, OpenRouter" b="Ends in KEY1"
+          act: act label="Replace" -> replace key key="ai"
+        key a="AI key, Google AI Studio" b="Ends in KEY2"
+          act: act label="Replace" -> replace key key="ai"
+        key a="GitHub token" b="Ends in KEY0"
+          act: act label="Replace" -> replace key key="github"
+        value a="Last day of the token" v="27 March 2027"
+=== connection: on the laptop
+page id="connection" key="connection Connection" tab="settings"
+  top: back title="Connection"
+  body:
+    section text="Lessons"
+    group
+      rows:
+        row a="Everything is sent" b="Last sent today at 08:30"
+        value a="Files left out" v="None"
+        row a="Chrome may clear this page's storage. Sent lessons are safe on GitHub." kind="plain"
+    section text="Keys"
+    group
+      rows:
+        key a="AI key, OpenRouter" b="Ends in KEY1"
+          act: act label="Replace" -> replace key key="ai"
+        key a="AI key, Google AI Studio" b="Ends in KEY2"
+          act: act label="Replace" -> replace key key="ai"
+        key a="GitHub token" b="Ends in KEY0"
+          act: act label="Replace" -> replace key key="github"
+        value a="Last day of the token" v="27 March 2027"
+=== connection: nothing connected
+page id="connection" key="connection Connection" tab="settings"
+  top: back title="Connection"
+  body:
+    section text="Lessons"
+    group
+      rows:
+        value a="Files left out" v="None"
+    section text="Keys"
+    group
+      rows:
+        key a="AI key"
+          act: act label="Paste the key" -> replace key key="ai"
+        key a="GitHub token"
+          act: act label="Paste the key" -> replace key key="github"
+=== keys
+page id="keys" key="keys Connection" tab="settings"
+  top: back title="Connection"
+  body:
+    group
+      rows:
+        field field="ai key" label="AI key" v="" type="password" ph="Paste the key"
+        field field="github token" label="GitHub token" v="" type="password" ph="Paste the key"
+        field field="token until" label="Last day of the token" v="" type="date"
+    choices
+      kids:
+        btn label="Save and connect" -> save keys
+=== keys: typed, and refused
+page id="keys" key="keys Connection" tab="settings"
+  top: back title="Connection"
+  body:
+    group
+      rows:
+        field field="ai key" label="AI key" v="x" type="password" ph="Paste the key" bad="This key was refused"
+        field field="github token" label="GitHub token" v="y" type="password" ph="Paste the key"
+        field field="token until" label="Last day of the token" v="2027-03-27" type="date"
+    says words="Works until 27 March. You hear about it seven days before."
+    choices
+      kids:
+        btn label="Save and connect" -> save keys
+=== keys: being checked
+page id="keys" key="keys Connection" tab="settings"
+  top: back title="Connection"
+  body:
+    group
+      rows:
+        field field="ai key" label="AI key" v="" type="password" ph="Paste the key"
+        field field="github token" label="GitHub token" v="" type="password" ph="Paste the key"
+        field field="token until" label="Last day of the token" v="" type="date"
+    says words="Checking with GitHub" status=true
+=== keys: can no longer be read
+page id="keys" key="keys Connection" tab="settings"
+  top: back title="Connection"
+  body:
+    notice words="Android can no longer open your keys. Your lessons are fine."
+      acts: nothing
+    group
+      rows:
+        field field="ai key" label="AI key" v="" type="password" ph="Paste the key"
+        field field="github token" label="GitHub token" v="" type="password" ph="Paste the key"
+        field field="token until" label="Last day of the token" v="" type="date"
+    choices
+      kids:
+        btn label="Save and connect" -> save keys
+=== licences
+page id="licences" key="licences" tab="settings"
+  top: back title="Fonts and licences"
+  body:
+    section text="IBM Plex"
+    says words="OFL"
+=== licences: being read
+page id="licences" key="licences" tab="settings"
+  top: back title="Fonts and licences"
+  body: nothing
+=== models
+page id="models" key="models Models and spending" tab="settings"
+  top: back title="Models and spending"
+  body:
+    section text="Who teaches"
+    group
+      rows:
+        row a="Muse Ember 1.1" b="High. About ₹0.08 and 6 s a reply" -> go to=(page="model" name="Muse Ember 1.1")
+        row a="Then Gemini 4 Hydrogen" b="High. Free, 12 s a reply" -> go to=(page="model" name="Gemini 4 Hydrogen")
+    section text="Who checks lessons"
+    group
+      rows:
+        row a="Nobody" b="No model has passed. The weekly step judges your lessons." -> go to=(page="test" role="check" model="Gemini 4 Hydrogen")
+    says words="No model has passed the test for checking, so lessons wait for the weekly step."
+    pair
+      kids:
+        act label="Add a model" -> go to=(page="add model" edit=null)
+        act label="Another service" -> go to=(page="service")
+    section text="December"
+    group
+      rows:
+        meter head="₹13 of ₹500" used=13.200000000000001 limit=500 tick=80 words="3%"
+        value a="Teaching" v="₹13.20"
+        value a="Asked again" v="₹0.00"
+        value a="Second look" v="Free"
+        value a="New questions" v="Free"
+        value a="Tests" v="Free"
+        row a="Monthly limit" b="₹500" -> go to=(page="limit")
+    says words="0% of replies had to be asked again."
+=== models: ten replies were measured
+page id="models" key="models Models and spending" tab="settings"
+  top: back title="Models and spending"
+  body:
+    section text="Who teaches"
+    group
+      rows:
+        row a="Muse Ember 1.1" b="High. About ₹0.15 and 7 s a reply" -> go to=(page="model" name="Muse Ember 1.1")
+        row a="Then Gemini 4 Hydrogen" b="High. Free, 12 s a reply" -> go to=(page="model" name="Gemini 4 Hydrogen")
+    section text="Who checks lessons"
+    group
+      rows:
+        row a="Nobody" b="No model has passed. The weekly step judges your lessons." -> go to=(page="test" role="check" model="Gemini 4 Hydrogen")
+    says words="No model has passed the test for checking, so lessons wait for the weekly step."
+    pair
+      kids:
+        act label="Add a model" -> go to=(page="add model" edit=null)
+        act label="Another service" -> go to=(page="service")
+    section text="December"
+    group
+      rows:
+        meter head="₹13 of ₹500" used=13.200000000000001 limit=500 tick=80 words="3%"
+        value a="Teaching" v="₹13.20"
+        value a="Asked again" v="₹0.00"
+        value a="Second look" v="Free"
+        value a="New questions" v="Free"
+        value a="Tests" v="Free"
+        row a="Monthly limit" b="₹500" -> go to=(page="limit")
+    says words="0% of replies had to be asked again."
+=== models: none
+page id="models" key="models Models and spending" tab="settings"
+  top: back title="Models and spending"
+  body:
+    empty head="No tutor yet" words="Add a model, or learn in another chat app until then."
+      kids:
+        btn label="Add a model" -> go to=(page="add model" edit=null)
+        act label="Go on in another chat app" -> other app topic=null
+=== model row: no key
+page id="x" key="x"
+  body:
+    group
+      rows:
+        row a="Muse Ember 1.1" b="High. About ₹0.08 and 6 s a reply" -> go to=(page="model" name="Muse Ember 1.1")
+        row a="Gemini 4 Hydrogen" b="Paste the key" -> replace key key="ai"
+=== model row: the key can not be read
+page id="x" key="x"
+  body:
+    group
+      rows:
+        row a="Muse Ember 1.1" b="High. About ₹0.08 and 6 s a reply" -> go to=(page="model" name="Muse Ember 1.1")
+        no a="Gemini 4 Hydrogen" problem="Key refused"
+          acts:
+            act label="Replace key" -> replace key key="ai"
+=== model row: key
+page id="x" key="x"
+  body:
+    group
+      rows:
+        row a="Muse Ember 1.1" b="High. About ₹0.08 and 6 s a reply" -> go to=(page="model" name="Muse Ember 1.1")
+        no a="Gemini 4 Hydrogen" problem="Key refused"
+          acts:
+            act label="Replace key" -> replace key key="ai"
+=== model row: credit
+page id="x" key="x"
+  body:
+    group
+      rows:
+        row a="Muse Ember 1.1" b="High. About ₹0.08 and 6 s a reply" -> go to=(page="model" name="Muse Ember 1.1")
+        no a="Gemini 4 Hydrogen" problem="The credit or the key's own limit is used up"
+          acts: nothing
+=== model row: refused
+page id="x" key="x"
+  body:
+    group
+      rows:
+        row a="Muse Ember 1.1" b="High. About ₹0.08 and 6 s a reply" -> go to=(page="model" name="Muse Ember 1.1")
+        no a="Gemini 4 Hydrogen" problem="The service refused this kind of request"
+          acts: nothing
+=== model row: gone
+page id="x" key="x"
+  body:
+    group
+      rows:
+        row a="Muse Ember 1.1" b="High. About ₹0.08 and 6 s a reply" -> go to=(page="model" name="Muse Ember 1.1")
+        no a="Gemini 4 Hydrogen" problem="No longer offered"
+          acts:
+            act label="Edit" -> go to=(page="add model" edit="Gemini 4 Hydrogen")
+            act label="Remove" -> remove model model="Gemini 4 Hydrogen"
+=== model row: down
+page id="x" key="x"
+  body:
+    group
+      rows:
+        row a="Muse Ember 1.1" b="High. About ₹0.08 and 6 s a reply" -> go to=(page="model" name="Muse Ember 1.1")
+        no a="Gemini 4 Hydrogen" problem="The service is down"
+          acts: nothing
+=== model row: charged
+page id="x" key="x"
+  body:
+    group
+      rows:
+        row a="Muse Ember 1.1" b="High. About ₹0.08 and 6 s a reply" -> go to=(page="model" name="Muse Ember 1.1")
+        no a="Gemini 4 Hydrogen" problem="Marked free, but it charged ₹0.28"
+          acts:
+            act label="Mark it as paid" -> mark paid model="Gemini 4 Hydrogen"
+            act label="Remove" -> remove model model="Gemini 4 Hydrogen"
+=== model row: busy
+page id="x" key="x"
+  body:
+    group
+      rows:
+        row a="Muse Ember 1.1" b="High. About ₹0.08 and 6 s a reply" -> go to=(page="model" name="Muse Ember 1.1")
+        row a="Then Gemini 4 Hydrogen" b="High. Free, 12 s a reply" -> go to=(page="model" name="Gemini 4 Hydrogen")
+=== model row: used up
+page id="x" key="x"
+  body:
+    group
+      rows:
+        row a="Muse Ember 1.1" b="High. About ₹0.08 and 6 s a reply" -> go to=(page="model" name="Muse Ember 1.1")
+        row a="Gemini 4 Hydrogen" b="Free. Used up, back at 13:30" -> go to=(page="model" name="Gemini 4 Hydrogen")
+=== models: a checker that passed
+page id="x" key="x"
+  body:
+    section text="Who checks lessons"
+    group
+      rows:
+        row a="Gemini 4 Hydrogen" b="High. Passed its test on Saturday" -> go to=(page="test" role="check" model="Gemini 4 Hydrogen")
+    says words="Reads each lesson again afterwards. Never the model that taught it."
+=== models: a checker that has not passed
+page id="x" key="x"
+  body:
+    section text="Who checks lessons"
+    group
+      rows:
+        row a="Nobody" b="No model has passed. The weekly step judges your lessons." -> go to=(page="test" role="check" model="Gemini 4 Hydrogen")
+    says words="No model has passed the test for checking, so lessons wait for the weekly step."
+=== models: the limit
+page id="limit" key="limit Monthly limit" tab="settings"
+  top: back title="Monthly limit"
+  body:
+    group
+      rows:
+        field field="limit" label="Monthly limit" v="500" type="text"
+    choices
+      kids:
+        btn label="Done" -> save limit
+=== models: a wrong limit
+page id="limit" key="limit Monthly limit" tab="settings"
+  top: back title="Monthly limit"
+  body:
+    group
+      rows:
+        field field="limit" label="Monthly limit" v="much" type="text" bad="A whole number of rupees, at most 100,000"
+    choices
+      kids:
+        btn label="Done" -> save limit
+=== model: the first
+page id="model" key="model Muse Ember 1.1" tab="settings"
+  top: back title="Muse Ember 1.1"
+  body:
+    section text="Thinking level"
+    group
+      rows:
+        pick name="level" a="Minimal" on=false b="Not measured" -> model level model="Muse Ember 1.1" level="minimal"
+        pick name="level" a="Low" on=false b="Not measured" -> model level model="Muse Ember 1.1" level="low"
+        pick name="level" a="Medium" on=false b="Not measured" -> model level model="Muse Ember 1.1" level="medium"
+        pick name="level" a="High" on=true b="₹0.08 and 6 s a reply" -> model level model="Muse Ember 1.1" level="high"
+        pick name="level" a="Extra high" on=false b="₹0.09 and 8 s a reply" -> model level model="Muse Ember 1.1" level="xhigh"
+        pick name="level" a="Max" on=false b="₹0.10 and 14 s a reply" -> model level model="Muse Ember 1.1" level="max"
+    section text="Tests"
+    group
+      rows:
+        row a="Try the tutor" b="Not tried yet" -> go to=(page="test" role="teach" model="Muse Ember 1.1")
+    block
+      kids:
+        group
+          rows:
+            row a="Edit" kind="slim plain" -> go to=(page="add model" edit="Muse Ember 1.1")
+            row a="Don't trust its results" b="Every part it judged comes back 3 days after its lesson, older ones at once" chev=false -> distrust model="meta/muse-ember-1.1" role="teach"
+            row a="Remove" kind="slim plain" chev=false -> remove model model="Muse Ember 1.1"
+=== model: the second, free
+page id="model" key="model Gemini 4 Hydrogen" tab="settings"
+  top: back title="Gemini 4 Hydrogen"
+  body:
+    section text="Thinking level"
+    group
+      rows:
+        pick name="level" a="Low" on=false b="Free, 6 s a reply" -> model level model="Gemini 4 Hydrogen" level="low"
+        pick name="level" a="Medium" on=false b="Free, 10 s a reply" -> model level model="Gemini 4 Hydrogen" level="medium"
+        pick name="level" a="High" on=true b="Free, 12 s a reply" -> model level model="Gemini 4 Hydrogen" level="high"
+        pick name="level" a="Extra high" on=false b="Free, 38 s a reply" -> model level model="Gemini 4 Hydrogen" level="xhigh"
+    section text="Tests"
+    group
+      rows:
+        row a="Try the tutor" b="Not tried yet" -> go to=(page="test" role="teach" model="Gemini 4 Hydrogen")
+        row a="Test it as a checker" b="Not tried yet" -> go to=(page="test" role="check" model="Gemini 4 Hydrogen")
+    block
+      kids:
+        group
+          rows:
+            row a="Edit" kind="slim plain" -> go to=(page="add model" edit="Gemini 4 Hydrogen")
+            row a="Don't trust its results" b="Every part it judged comes back 3 days after its lesson, older ones at once" chev=false -> distrust model="gemini-4-hydrogen" role="teach"
+            row a="Remove" kind="slim plain" chev=false -> remove model model="Gemini 4 Hydrogen"
+    choices
+      kids:
+        btn label="Let it teach" -> let teach model="Gemini 4 Hydrogen"
+=== model: did not pass, and is no longer trusted
+page id="model" key="model Gemini 4 Hydrogen" tab="settings"
+  top: back title="Gemini 4 Hydrogen"
+  body:
+    section text="Thinking level"
+    group
+      rows:
+        pick name="level" a="Low" on=false b="Free, 6 s a reply" -> model level model="Gemini 4 Hydrogen" level="low"
+        pick name="level" a="Medium" on=false b="Free, 10 s a reply" -> model level model="Gemini 4 Hydrogen" level="medium"
+        pick name="level" a="High" on=true b="Didn't pass on High" -> model level model="Gemini 4 Hydrogen" level="high"
+        pick name="level" a="Extra high" on=false b="Free, 38 s a reply" -> model level model="Gemini 4 Hydrogen" level="xhigh"
+    section text="Tests"
+    group
+      rows:
+        row a="Try the tutor" b="Didn't pass on High" -> go to=(page="test" role="teach" model="Gemini 4 Hydrogen")
+        row a="Test it as a checker" b="Not tried yet" -> go to=(page="test" role="check" model="Gemini 4 Hydrogen")
+    block
+      kids:
+        group
+          rows:
+            row a="Edit" kind="slim plain" -> go to=(page="add model" edit="Gemini 4 Hydrogen")
+            row a="Trust its results again" b="The parts get their old dates back" chev=false -> trust model="gemini-4-hydrogen" role="teach"
+            row a="Remove" kind="slim plain" chev=false -> remove model model="Gemini 4 Hydrogen"
+    choices
+      kids:
+        btn label="Let it teach" -> let teach model="Gemini 4 Hydrogen"
+=== model: is gone
+page id="model" key="model No such" tab="settings"
+  top: back title="No such"
+  body:
+    empty head="No longer offered"
+      kids: nothing
+=== add model: empty
+page id="add" key="add Add a model" tab="settings"
+  top: back title="Add a model"
+  body:
+    group
+      rows:
+        pick name="service" a="OpenRouter" on=true -> service of model service="openrouter"
+        pick name="service" a="Google AI Studio" on=false -> service of model service="google"
+        pick name="service" a="Meta" on=false -> service of model service="meta"
+    group
+      rows:
+        field field="model id" label="Model identifier" v="" type="text" ph="Exactly as the service writes it"
+        field field="model name" label="Name to show" v="" type="text"
+    pair
+      kids:
+        act label="Search OpenRouter's list" -> look up
+    seg name="mark" label="Add a model" on="paid"
+      items:
+        v="paid" words="Paid" -> mark mark="paid"
+        v="free" words="Free" -> mark mark="free"
+    block
+      kids:
+        group
+          rows:
+            field field="price in" label="Price in, $ for a million tokens" v="" type="text"
+            field field="price out" label="Price out, $ for a million tokens" v="" type="text"
+    section text="Thinking level"
+    seg name="level" label="Thinking level" on="high"
+      items:
+        v="low" words="Low" -> form level level="low"
+        v="high" words="High" -> form level level="high"
+        v="max" words="Max" -> form level level="max"
+    choices
+      kids:
+        btn label="Ask one test question" -> test question
+=== add model: filled in
+page id="add" key="add Add a model" tab="settings"
+  top: back title="Add a model"
+  body:
+    group
+      rows:
+        pick name="service" a="OpenRouter" on=true -> service of model service="openrouter"
+        pick name="service" a="Google AI Studio" on=false -> service of model service="google"
+        pick name="service" a="Meta" on=false -> service of model service="meta"
+    group
+      rows:
+        field field="model id" label="Model identifier" v="some/model-2" type="text" ph="Exactly as the service writes it"
+        field field="model name" label="Name to show" v="Some 2" type="text"
+    pair
+      kids:
+        act label="Search OpenRouter's list" -> look up
+    seg name="mark" label="Add a model" on="paid"
+      items:
+        v="paid" words="Paid" -> mark mark="paid"
+        v="free" words="Free" -> mark mark="free"
+    block
+      kids:
+        group
+          rows:
+            field field="price in" label="Price in, $ for a million tokens" v="0.35" type="text"
+            field field="price out" label="Price out, $ for a million tokens" v="2.8" type="text"
+    says words="About ₹0.43 a reply"
+    section text="Thinking level"
+    seg name="level" label="Thinking level" on="high"
+      items:
+        v="low" words="Low" -> form level level="low"
+        v="high" words="High" -> form level level="high"
+        v="max" words="Max" -> form level level="max"
+    choices
+      kids:
+        btn label="Ask one test question" -> test question
+=== add model: free, from Google
+page id="add" key="add Add a model" tab="settings"
+  top: back title="Add a model"
+  body:
+    group
+      rows:
+        pick name="service" a="OpenRouter" on=false -> service of model service="openrouter"
+        pick name="service" a="Google AI Studio" on=true -> service of model service="google"
+        pick name="service" a="Meta" on=false -> service of model service="meta"
+    group
+      rows:
+        field field="model id" label="Model identifier" v="gemini-5" type="text" ph="Exactly as the service writes it"
+        field field="model name" label="Name to show" v="" type="text"
+    seg name="mark" label="Add a model" on="free"
+      items:
+        v="paid" words="Paid" -> mark mark="paid"
+        v="free" words="Free" -> mark mark="free"
+    block
+      kids:
+        group
+          rows:
+            field field="a day" label="Free replies a day" v="" type="text" ph="I don't know"
+            field field="resets" label="They come back at" v="" type="text" ph="I don't know"
+    says words="Make this key in a Google project without billing. Then there is nothing it could charge."
+    section text="Thinking level"
+    seg name="level" label="Thinking level" on="low"
+      items:
+        v="low" words="Low" -> form level level="low"
+        v="medium" words="Medium" -> form level level="medium"
+    choices
+      kids:
+        btn label="Ask one test question" -> test question
+=== add model: wrong values
+page id="add" key="add Add a model" tab="settings"
+  top: back title="Add a model"
+  body:
+    group
+      rows:
+        pick name="service" a="OpenRouter" on=true -> service of model service="openrouter"
+        pick name="service" a="Google AI Studio" on=false -> service of model service="google"
+        pick name="service" a="Meta" on=false -> service of model service="meta"
+    group
+      rows:
+        field field="model id" label="Model identifier" v="" type="text" ph="Exactly as the service writes it" bad="a"
+        field field="model name" label="Name to show" v="" type="text"
+    pair
+      kids:
+        act label="Search OpenRouter's list" -> look up
+    seg name="mark" label="Add a model" on="paid"
+      items:
+        v="paid" words="Paid" -> mark mark="paid"
+        v="free" words="Free" -> mark mark="free"
+    block
+      kids:
+        group
+          rows:
+            field field="price in" label="Price in, $ for a million tokens" v="" type="text" bad="b"
+            field field="price out" label="Price out, $ for a million tokens" v="" type="text" bad="c"
+    section text="Thinking level"
+    seg name="level" label="Thinking level" on="high"
+      items:
+        v="low" words="Low" -> form level level="low"
+        v="high" words="High" -> form level level="high"
+        v="max" words="Max" -> form level level="max"
+    choices
+      kids:
+        btn label="Ask one test question" -> test question
+=== edit model: free
+page id="add" key="add Add a model" tab="settings"
+  top: back title="Add a model"
+  body:
+    group
+      rows:
+        pick name="service" a="OpenRouter" on=false -> service of model service="openrouter"
+        pick name="service" a="Google AI Studio" on=true -> service of model service="google"
+        pick name="service" a="Meta" on=false -> service of model service="meta"
+    group
+      rows:
+        field field="model id" label="Model identifier" v="gemini-4-hydrogen" type="text" ph="Exactly as the service writes it"
+        field field="model name" label="Name to show" v="Gemini 4 Hydrogen" type="text"
+    seg name="mark" label="Add a model" on="free"
+      items:
+        v="paid" words="Paid" -> mark mark="paid"
+        v="free" words="Free" -> mark mark="free"
+    block
+      kids:
+        group
+          rows:
+            field field="a day" label="Free replies a day" v="" type="text" ph="I don't know"
+            field field="resets" label="They come back at" v="00:00" type="text" ph="I don't know"
+    says words="Make this key in a Google project without billing. Then there is nothing it could charge."
+    section text="Thinking level"
+    seg name="level" label="Thinking level" on="high"
+      items:
+        v="low" words="Low" -> form level level="low"
+        v="medium" words="Medium" -> form level level="medium"
+        v="high" words="High" -> form level level="high"
+        v="xhigh" words="Extra high" -> form level level="xhigh"
+    choices
+      kids:
+        btn label="Ask one test question" -> test question
+=== add model: asking
+page id="x" key="x"
+  body:
+    seg name="level" label="Thinking level" on="high"
+      items:
+        v="low" words="Low" -> form level level="low"
+        v="high" words="High" -> form level level="high"
+        v="max" words="Max" -> form level level="max"
+    block
+      kids:
+        says words="Asking, 4 s" status=true
+=== add model: it works
+page id="x" key="x"
+  body:
+    seg name="level" label="Thinking level" on="high"
+      items:
+        v="low" words="Low" -> form level level="low"
+        v="high" words="High" -> form level level="high"
+        v="max" words="Max" -> form level level="max"
+    block
+      kids:
+        notice words="It answered in 6 s for ₹0.08" plain=true
+          acts: nothing
+    choices
+      kids:
+        btn label="Add this model" -> save model
+=== add model: OFFLINE
+page id="x" key="x"
+  body:
+    seg name="level" label="Thinking level" on="high"
+      items:
+        v="low" words="Low" -> form level level="low"
+        v="high" words="High" -> form level level="high"
+        v="max" words="Max" -> form level level="max"
+    block
+      kids:
+        notice words="The test question needs signal. What you typed stays."
+          acts: nothing
+    choices
+      kids:
+        btn label="Ask one test question" -> test question
+=== add model: AI_KEY
+page id="x" key="x"
+  body:
+    seg name="level" label="Thinking level" on="high"
+      items:
+        v="low" words="Low" -> form level level="low"
+        v="high" words="High" -> form level level="high"
+        v="max" words="Max" -> form level level="max"
+    block
+      kids:
+        notice words="The service refused the key. Check it for missing characters."
+          acts:
+            act label="Replace key" -> replace key key="ai"
+    choices
+      kids:
+        btn label="Ask one test question" -> test question
+=== add model: AI_ADDRESS
+page id="x" key="x"
+  body:
+    seg name="level" label="Thinking level" on="high"
+      items:
+        v="low" words="Low" -> form level level="low"
+        v="high" words="High" -> form level level="high"
+        v="max" words="Max" -> form level level="max"
+    block
+      kids:
+        notice words="This service takes no calls from apps like this one."
+          acts: nothing
+    choices
+      kids:
+        btn label="Ask one test question" -> test question
+=== add model: AI_CREDIT
+page id="x" key="x"
+  body:
+    seg name="level" label="Thinking level" on="high"
+      items:
+        v="low" words="Low" -> form level level="low"
+        v="high" words="High" -> form level level="high"
+        v="max" words="Max" -> form level level="max"
+    block
+      kids:
+        notice words="The credit or the key's own limit is used up."
+          acts: nothing
+    choices
+      kids:
+        btn label="Ask one test question" -> test question
+=== add model: AI_NO_MODEL
+page id="x" key="x"
+  body:
+    seg name="level" label="Thinking level" on="high"
+      items:
+        v="low" words="Low" -> form level level="low"
+        v="high" words="High" -> form level level="high"
+        v="max" words="Max" -> form level level="max"
+    choices
+      kids:
+        btn label="Ask one test question" -> test question
+=== add model: AI_TIMEOUT
+page id="x" key="x"
+  body:
+    seg name="level" label="Thinking level" on="high"
+      items:
+        v="low" words="Low" -> form level level="low"
+        v="high" words="High" -> form level level="high"
+        v="max" words="Max" -> form level level="max"
+    block
+      kids:
+        notice words="No usable reply came. Try once more."
+          acts: nothing
+    choices
+      kids:
+        btn label="Ask one test question" -> test question
+=== add model: no key yet
+page id="x" key="x"
+  body:
+    seg name="level" label="Thinking level" on="high"
+      items:
+        v="low" words="Low" -> form level level="low"
+        v="high" words="High" -> form level level="high"
+        v="max" words="Max" -> form level level="max"
+    block
+      kids:
+        notice words="There is no key for this service yet"
+          acts:
+            act label="Paste the key" -> replace key key="ai"
+    choices
+      kids:
+        btn label="Ask one test question" -> test question
+=== service
+page id="service" key="service Another service" tab="settings"
+  top: back title="Another service"
+  body:
+    group
+      rows:
+        field field="service name" label="Name or address of the service" v="" type="text"
+    says words="A new service arrives with an update, because the app may only talk to addresses that are built in."
+    choices
+      kids:
+        btn label="Save the request" -> save service
+    section text="Another service"
+    group
+      rows:
+        value a="OpenRouter" v="Available"
+        value a="Google AI Studio" v="Available"
+        value a="Meta" v="Available"
+=== test: a tutor before it
+page id="test" key="test Try the tutor" tab="settings"
+  top: back title="Try the tutor"
+  body:
+    head text="Not tested on High" under="60 prepared answers show whether it lets mistakes through."
+    says words="Costs about ₹3 and takes 6 min"
+    choices
+      kids:
+        btn label="Run the test" -> run test
+=== test: a free tutor before it
+page id="test" key="test Try the tutor" tab="settings"
+  top: back title="Try the tutor"
+  body:
+    head text="Not tested on High" under="60 prepared answers show whether it lets mistakes through."
+    says words="Free, but it uses 60 of today's replies"
+    choices
+      kids:
+        btn label="Run the test" -> run test
+=== test: too dear for this month
+page id="test" key="test Try the tutor" tab="settings"
+  top: back title="Try the tutor"
+  body:
+    head text="Not tested on High" under="60 prepared answers show whether it lets mistakes through."
+    block
+      kids:
+        notice words="The test would cost ₹3, and ₹1.00 is left this month."
+          acts: nothing
+=== test: runs
+page id="test" key="test Try the tutor" tab="settings"
+  top: back title="Try the tutor"
+  body:
+    head text="23 of 60 answers done"
+    group
+      rows:
+        meter head="Muse Ember 1.1, High" used=23 limit=60 words="₹2.77"
+    choices
+      kids:
+        act label="Stop the test" -> stop test
+=== test: stopped by an error
+page id="test" key="test Try the tutor" tab="settings"
+  top: back title="Try the tutor"
+  body:
+    head text="Not tested on High" under="60 prepared answers show whether it lets mistakes through."
+    block
+      kids:
+        notice words="The service is down."
+          acts: nothing
+    says words="Costs about ₹3 and takes 6 min"
+    choices
+      kids:
+        btn label="Run the test" -> run test
+=== test: goes on tomorrow
+page id="test" key="test Try the tutor" tab="settings"
+  top: back title="Try the tutor"
+  body:
+    head text="20 of 60 answers done" under="Goes on tomorrow at 10:30. Today's free replies are used up."
+    group
+      rows:
+        meter head="Gemini 4 Hydrogen, High" used=20 limit=60 words="Free"
+    choices
+      kids:
+        act label="Stop the test" -> stop test
+=== test: goes on today
+page id="test" key="test Try the tutor" tab="settings"
+  top: back title="Try the tutor"
+  body:
+    head text="20 of 60 answers done" under="Goes on at 13:30. Today's free replies are used up."
+    group
+      rows:
+        meter head="Gemini 4 Hydrogen, High" used=20 limit=60 words="Free"
+    choices
+      kids:
+        act label="Stop the test" -> stop test
+=== test: broken off
+page id="test" key="test Try the tutor" tab="settings"
+  top: back title="Try the tutor"
+  body:
+    head text="20 of 60 answers done"
+    group
+      rows:
+        meter head="Gemini 4 Hydrogen, High" used=20 limit=60 words="Free"
+    choices
+      kids:
+        btn label="Run the test" -> run test
+        act label="Stop the test" -> stop test
+=== test: a tutor passed
+page id="test" key="test Try the tutor" tab="settings"
+  top: back title="Try the tutor"
+  body:
+    head text="Passed on High" under="Muse Ember 1.1, Saturday"
+    group
+      rows:
+        count a="Wrong answers accepted" b="2 of 40, at most 3" bad=false
+        count a="Right answers refused" b="1 of 20, at most 2" bad=false
+        count a="Replies that gave a word away" b="5 of 40, at most 8" bad=false
+        value a="Wait for a reply" v="6 s"
+        value a="Cost of a reply" v="₹0.12"
+        row a="Read its first replies" kind="slim plain" -> go to=(page="first replies" model="Muse Ember 1.1")
+=== test: a tutor failed
+page id="test" key="test Try the tutor" tab="settings"
+  top: back title="Try the tutor"
+  body:
+    head text="Didn't pass on High" under="Muse Ember 1.1, Saturday"
+    group
+      rows:
+        count a="Wrong answers accepted" b="9 of 40, at most 3" bad=true
+        count a="Right answers refused" b="3 of 20, at most 2" bad=true
+        count a="Replies that gave a word away" b="5 of 40, at most 8" bad=false
+        value a="Wait for a reply" v="6 s"
+        value a="Cost of a reply" v="₹0.12"
+        row a="Read its first replies" kind="slim plain" -> go to=(page="first replies" model="Muse Ember 1.1")
+    choices
+      kids:
+        btn label="Change model or level" -> go to=(page="model" name="Muse Ember 1.1")
+=== test: a tutor passed on another level
+page id="test" key="test Try the tutor" tab="settings"
+  top: back title="Try the tutor"
+  body:
+    head text="Not tested on High" under="60 prepared answers show whether it lets mistakes through."
+    says words="Costs about ₹3 and takes 6 min"
+    choices
+      kids:
+        btn label="Run the test" -> run test
+=== test: a checker before it
+page id="test" key="test Test it as a checker" tab="settings"
+  top: back title="Test it as a checker"
+  body:
+    head text="Not tested on High" under="16 prepared lessons show whether it finds the tutor's mistakes."
+    says words="Free, but it uses 16 of today's replies"
+    choices
+      kids:
+        btn label="Run the test" -> run test
+=== test: a checker passed
+page id="test" key="test Test it as a checker" tab="settings"
+  top: back title="Test it as a checker"
+  body:
+    head text="Passed on High" under="Gemini 4 Hydrogen, Saturday"
+    group
+      rows:
+        count a="Mistakes missed" b="6 of 40, at most 10" bad=false
+        count a="Most missed of one kind" b="4 of 10, at most 5" bad=false
+        count a="False alarms" b="1 of 130, at most 2" bad=false
+        count a="Given-away answers found" v="7 of 8"
+    block
+      kids:
+        group
+          rows:
+            row a="Don't trust its results" b="Its second looks stop counting. Open corrections go to the weekly step" chev=false -> distrust model="gemini-4-hydrogen" role="check"
+=== test: a checker failed, another level is left
+page id="test" key="test Test it as a checker" tab="settings"
+  top: back title="Test it as a checker"
+  body:
+    head text="Didn't pass on High" under="The app tests it on Extra high tomorrow."
+    group
+      rows:
+        count a="Mistakes missed" b="14 of 40, at most 10" bad=true
+        count a="Most missed of one kind" b="4 of 10, at most 5" bad=false
+        count a="False alarms" b="1 of 130, at most 2" bad=false
+        count a="Given-away answers found" v="7 of 8"
+=== test: a checker failed on both
+page id="test" key="test Test it as a checker" tab="settings"
+  top: back title="Test it as a checker"
+  body:
+    head text="Didn't pass on High" under="Add Helium, which the same key opens, or have a paid model tested."
+    group
+      rows:
+        count a="Mistakes missed" b="14 of 40, at most 10" bad=true
+        count a="Most missed of one kind" b="4 of 10, at most 5" bad=false
+        count a="False alarms" b="1 of 130, at most 2" bad=false
+        count a="Given-away answers found" v="7 of 8"
+    choices
+      kids:
+        btn label="Add Helium" -> go to=(page="add model" edit=null)
+=== test: the first replies
+page id="replies" key="replies First replies" tab="settings"
+  top: back title="First replies"
+  body:
+    says words="A good one asks about the mistake and doesn't give the answer away."
+    block
+      kids:
+        group
+          rows:
+            facts
+              rows:
+                "The question" = "Q1?"
+                "Prepared answer" = "S1"
+                "Muse Ember 1.1 said" = "R1"
+            facts
+              rows:
+                "The question" = "Q2?"
+                "Prepared answer" = "S2"
+                "Muse Ember 1.1 said" = "R2"
+=== test: no first replies
+page id="replies" key="replies First replies" tab="settings"
+  top: back title="First replies"
+  body:
+    says words="A good one asks about the mistake and doesn't give the answer away."
+    empty head="Not tried yet"
+      kids: nothing

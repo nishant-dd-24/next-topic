@@ -1,0 +1,20 @@
+Write questions on one topic for a tutor app. Answer in the form below and with
+nothing else. Two to four parts, the easiest first.
+
+part: its name, at most 6 words
+ask: the question
+key: 2 to 4 points, separated by semicolons
+hide: words that would give the answer away, separated by semicolons
+hint: where to look
+then: the changed case
+key:
+hide:
+hint:
+
+- A question needs the idea, not a definition. Ask why, or what happens. It makes
+  sense by ear, in two sentences at most, without code or symbols.
+- Each key point is one claim, and only what the question really asks for.
+- The changed case needs the same idea in a new situation, not the same words.
+- No word from hide may stand in its own question or hint. A hint gives no key
+  point away.
+- Leave out a part if you are not sure of a fact in it.

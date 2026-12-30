@@ -1,0 +1,29 @@
+{
+ "title": "Drawing whole pages",
+ "files": [
+  "src/ui/screen.tsx"
+ ],
+ "testFiles": [
+  "tests/34-order.test.ts",
+  "tests/34-pages.test.ts"
+ ],
+ "tests": [
+  "Now question on top, the others, the answer box at the thumb",
+  "Now on a wide screen the box follows the question",
+  "Now in the theme with a card, question and box share one card in the middle",
+  "Now the notice stands above the question, the quick check before the others",
+  "a lesson header, folded question, present question, history, box",
+  "a lesson in the theme with a card the history comes first",
+  "a lesson after an explanation the box is named by what is to be done",
+  "a lesson a notice stands right above the box, a message above both",
+  "a lesson a long question can be scrolled with the keyboard, code too",
+  "every sample in four looks charcoal, night, wide: false",
+  "every sample in four looks rosewood, day, wide: false",
+  "every sample in four looks rosewood, night, wide: true",
+  "every sample in four looks gold, day, wide: true",
+  "where things stand the search is at the thumb on a phone, and under the title on a wide screen",
+  "where things stand a message stands above the search or the answer, never on top of them",
+  "where things stand a page without a title says what it is to people who don't see it"
+ ],
+ "faults": []
+}

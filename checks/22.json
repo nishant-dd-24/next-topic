@@ -1,0 +1,58 @@
+{
+ "title": "Talking to GitHub",
+ "files": [
+  "src/io/github.ts"
+ ],
+ "testFiles": [
+  "tests/22-github.test.ts"
+ ],
+ "tests": [
+  "reading asks for news and gets nothing when there is none",
+  "reading reads folder by folder and texts in every script",
+  "reading a list of names that was cut off is an error, never a shorter list",
+  "writing builds on what is there, so nothing disappears",
+  "writing loses a race without harm",
+  "writing gives a text the SHA that Git gives it",
+  "writing asks once what the token may do",
+  "when GitHub says no \"not found\" means a refused token, never an empty repository",
+  "when GitHub says no 401",
+  "when GitHub says no 403 without a limit",
+  "when GitHub says no 403 with the hourly limit used up",
+  "when GitHub says no 403 with a second limit",
+  "when GitHub says no 429",
+  "when GitHub says no 500",
+  "when GitHub says no 503",
+  "when GitHub says no no JSON",
+  "when GitHub says no another shape",
+  "when GitHub says no 418",
+  "when GitHub says no a refusal without JSON is still a refusal",
+  "when GitHub says no a wrong name of a repository never goes out",
+  "when GitHub says no the signal goes away in the middle of an answer",
+  "when GitHub says no calls fetch the way a browser allows it, with a time limit",
+  "when GitHub says no 409 on moving is a lost race, too",
+  "when GitHub says no bytes that are no text don't stop anything",
+  "when GitHub says no no signal",
+  "when GitHub says no finds the own repository from the token alone",
+  "when GitHub says no the token is in no error and no address"
+ ],
+ "faults": [
+  {
+   "id": "22-not-found-is-empty",
+   "noticedBy": [
+    "when GitHub says no \"not found\" means a refused token, never an empty repository"
+   ],
+   "files": [
+    "tests/22-github.test.ts"
+   ]
+  },
+  {
+   "id": "22-short-list",
+   "noticedBy": [
+    "reading a list of names that was cut off is an error, never a shorter list"
+   ],
+   "files": [
+    "tests/22-github.test.ts"
+   ]
+  }
+ ]
+}

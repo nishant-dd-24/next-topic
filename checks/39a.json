@@ -1,0 +1,27 @@
+{
+ "title": "Taps on topics, corrections and notes",
+ "files": [
+  "src/ui/acts-learn.ts"
+ ],
+ "testFiles": [
+  "tests/39a-learn-taps.test.ts"
+ ],
+ "tests": [
+  "who does what: learning its own actions are done, all others are left to the next file",
+  "corrections counting it as right closes it, and the page says what was decided",
+  "corrections kept for later it leaves Now, but not the list",
+  "corrections working it out opens the lesson",
+  "from memory one card after the other, and Undo brings the last one back",
+  "sharing and other chat apps a shared text waits until something is chosen",
+  "sharing and other chat apps Back or Discard throws the shared text away",
+  "sharing and other chat apps a lesson in another app: the prompt is copied, the notes come back",
+  "sharing and other chat apps nothing opens: the prompt is copied, and the page says so. An empty clipboard is no error",
+  "topics found, added in their own words, undone",
+  "topics moved by the arrows and by dragging",
+  "topics the sheet of a topic: learn next, later, drop",
+  "topics a topic of the syllabus is put on the list and opened",
+  "topics name and note, and both versions of a title",
+  "the notebook an older month is fetched once, and a failure says so"
+ ],
+ "faults": []
+}

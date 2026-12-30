@@ -1,0 +1,21 @@
+{
+ "title": "Taps on settings, models and keys",
+ "files": [
+  "src/ui/acts-settings.ts"
+ ],
+ "testFiles": [
+  "tests/39b-settings-taps.test.ts"
+ ],
+ "tests": [
+  "who does what: settings its own actions are done, all others are left to the next file",
+  "settings look, breaks, reading aloud",
+  "settings keys: both are checked, a wrong one says so below its field, and nothing typed is lost",
+  "settings a refused token stays in its field with the reason",
+  "models level, order, removing and Undo",
+  "models results that aren't trusted any more, and trusted again",
+  "models a new model: wrong values are named, the test question decides, then it is on the list",
+  "models Try the tutor counts up and can be stopped",
+  "models the limit, and a request for a service"
+ ],
+ "faults": []
+}

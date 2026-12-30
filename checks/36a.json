@@ -1,0 +1,32 @@
+{
+ "title": "What stands on Now and in a lesson",
+ "files": [
+  "src/ui/show/words.ts",
+  "src/ui/show/now.ts",
+  "src/ui/show/lesson.ts",
+  "src/ui/show/index.ts"
+ ],
+ "testFiles": [
+  "tests/36a-now-and-lessons.test.ts"
+ ],
+ "tests": [
+  "Now after the very first start, without and with a key",
+  "Now three weeks later",
+  "Now the last answer stands under the question, and what was typed is still there",
+  "Now one notice at a time, the most important one",
+  "a lesson from the first question to the end of the topic",
+  "a lesson help, questions and objections",
+  "a lesson waiting",
+  "a lesson AI_TIMEOUT",
+  "a lesson AI_CUT_OFF",
+  "a lesson AI_EMPTY",
+  "a lesson no signal, and a refused key",
+  "a lesson nobody can answer",
+  "a lesson hours later, and after the app was closed",
+  "a lesson one question, and Ask something else",
+  "the sheets More actions",
+  "the sheets Model and level",
+  "the sheets the page in a second tab of the laptop"
+ ],
+ "faults": []
+}

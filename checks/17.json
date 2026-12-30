@@ -1,0 +1,49 @@
+{
+ "title": "Testing the models",
+ "files": [
+  "src/core/tryout.ts"
+ ],
+ "testFiles": [
+  "tests/17-tryout.test.ts"
+ ],
+ "tests": [
+  "the prepared material fits together three starter topics with two parts each, and every fingerprint is right",
+  "the prepared material fits together 60 answers for the tutor: 40 wrong, at least half of them nearly right, and 20 right",
+  "the prepared material fits together 16 lessons for the checker with ten answers each and the planted mistakes of the design",
+  "the result of a tutor 3 accepted, 2 refused, 8 hidden words: passed true",
+  "the result of a tutor 4 accepted, 2 refused, 8 hidden words: passed false",
+  "the result of a tutor 3 accepted, 3 refused, 8 hidden words: passed false",
+  "the result of a tutor 3 accepted, 2 refused, 9 hidden words: passed false",
+  "the result of a tutor 0 accepted, 0 refused, 0 hidden words: passed true",
+  "the result of a tutor a reply without marks is a mistake, and a missing one never passes",
+  "the result of a checker missed {} and 0 false alarms: passed true",
+  "the result of a checker missed { accepted: 5, refused: 3, …(1) } and 2 false alarms: passed true",
+  "the result of a checker missed { accepted: 6, refused: 3, …(1) } and 2 false alarms: passed false",
+  "the result of a checker missed {} and 3 false alarms: passed false",
+  "the result of a checker missed { statement: 5 } and 0 false alarms: passed true",
+  "the result of a checker missed { statement: 6 } and 0 false alarms: passed false",
+  "the result of a checker missed { refused: 6 } and 0 false alarms: passed false",
+  "the result of a checker missed { accepted: 10 } and 0 false alarms: passed true",
+  "the result of a checker missed { 'gave away': 8 } and 0 false alarms: passed true",
+  "the result of a checker \"not sure\" on a planted mistake is a miss, not a find",
+  "the result of a checker every wrong statement it makes up is a false alarm",
+  "the result of a checker answers without a line, and lessons without an answer, count against it",
+  "the requests of a checker test go lesson by lesson, in the form of a real check, and say nothing about the test",
+  "the requests of a checker test ask for missing lines once more, then go on",
+  "the requests of a checker test carries the hint of the prepared lesson, and says so when the files don't fit",
+  "the requests of a checker test two answers to one lesson are joined",
+  "what is tested next by itself the free model on High, then on Extra high, then the next free one",
+  "what is tested next by itself nothing once one has passed, never the tutor, never a paid one by itself"
+ ],
+ "faults": [
+  {
+   "id": "17-everybody-passes",
+   "noticedBy": [
+    "the result of a tutor a reply without marks is a mistake, and a missing one never passes"
+   ],
+   "files": [
+    "tests/17-tryout.test.ts"
+   ]
+  }
+ ]
+}

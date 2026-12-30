@@ -1,0 +1,50 @@
+{
+ "title": "The second look and drafts",
+ "files": [
+  "src/core/look.ts",
+  "src/core/draft.ts"
+ ],
+ "testFiles": [
+  "tests/16-look.test.ts"
+ ],
+ "tests": [
+  "what goes to the second look every question once with its key points, then the answers in order",
+  "what goes to the second look shows what they had said before on a question that goes on, without asking for it",
+  "what goes to the second look asks only for what is missing the second time",
+  "what goes to the second look knows which answers can be judged",
+  "what goes to the second look a question of the tutor's brings the points it named",
+  "what goes to the second look nothing they said before an answer is missing, and nothing comes twice",
+  "what goes to the second look a reworded question is the same question, one that was wrong is none",
+  "what goes to the second look a question of the tutor's goes on with its second try and ends with the next first one",
+  "what goes to the second look says when the hint was there: shown in this part, in the one before, or by the third try",
+  "what goes to the second look goes on after Z",
+  "what goes to the second look marks their words so that they can't pass for lines of the app",
+  "what the second look answers is read line by line",
+  "what the second look answers forgives stars, dashes, capitals, a code block and thinking",
+  "what the second look answers says which are missing: nothing",
+  "what the second look answers says which are missing: one line is missing",
+  "what the second look answers says which are missing: a point without a mark",
+  "what the second look answers says which are missing: the same answer twice with other marks",
+  "what the second look answers an open thought hides everything after it, a lone end everything before it",
+  "what the second look answers the same line twice is sure only if both are",
+  "what the second look answers a wrong statement counts only when it is sure, and empty fields are left out",
+  "what the second look answers cuts long texts to what a file may hold",
+  "what the second look answers without \"sure\" it is not sure, and lines about unknown answers don't count",
+  "what the second look answers a question mark makes it unsure, whatever it says",
+  "drafts the request holds the topic, its neighbours and the questions it has",
+  "drafts keeps at least 3 prepared topics waiting",
+  "drafts keeps as many as were begun in a week, but no more than 20",
+  "drafts makes at most three a day, and none for hidden or begun topics"
+ ],
+ "faults": [
+  {
+   "id": "16-gaps-hidden",
+   "noticedBy": [
+    "what the second look answers says which are missing: one line is missing"
+   ],
+   "files": [
+    "tests/16-look.test.ts"
+   ]
+  }
+ ]
+}

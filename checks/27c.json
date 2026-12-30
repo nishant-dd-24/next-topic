@@ -1,0 +1,51 @@
+{
+ "title": "The laptop's script: check, publish, begin",
+ "files": [
+  "tools/laptop/publish.ts"
+ ],
+ "testFiles": [
+  "tests/27c-publish.test.ts"
+ ],
+ "tests": [
+  "the first time fills the empty repository, and every file can be read by the app",
+  "the first time is refused when list/ is there already",
+  "the first time nothing new: no commit",
+  "publishing works in what the app changed, once",
+  "publishing puts every file it read into the history, without texts",
+  "publishing a file it can't read is named, left out of the history and stops nothing",
+  "publishing a line in own words becomes a topic with an identifier",
+  "publishing a deleted line drops the topic, and a line that comes back takes it up again",
+  "publishing a draft from the app becomes a topic file, not checked",
+  "publishing a topic with its permanent name keeps the old one beside it, through a second change too",
+  "publishing asks when both sides changed the same thing",
+  "publishing drop means dropped, whatever the app did before",
+  "publishing both dropped it: nothing to ask",
+  "publishing a change that was undone does nothing",
+  "publishing a title or a note with line ends can't write other lines into a topic file",
+  "publishing questions of the app that no topic file can hold are left out and named, and stop nothing",
+  "publishing a topic of the syllabus in order.txt gets its file, with the title, subject and needs of the table",
+  "publishing a topic with lessons is in the list without standing in the order",
+  "publishing says in quoted lines what came from the app",
+  "publishing a day that has passed is taken out",
+  "publishing the phone sends something at the same moment: it reads again",
+  "publishing GitHub refuses it: a Stop with the reason, and everything is as before",
+  "publishing the connection breaks while sending: the next run finds out by itself what arrived",
+  "publishing it stopped right after sending: the next run knows its own commit",
+  "publishing programs that lie in the folder are never started",
+  "what it refuses someone else changed the repository: nothing is read or sent",
+  "what it refuses a list with problems: check names them and says no, and publish changes nothing",
+  "what it refuses a good list passes the check, and check itself changes nothing and asks nothing",
+  "what it refuses a row of the syllabus table that no app can read is a problem before anything is written"
+ ],
+ "faults": [
+  {
+   "id": "27c-decides-alone",
+   "noticedBy": [
+    "publishing asks when both sides changed the same thing"
+   ],
+   "files": [
+    "tests/27c-publish.test.ts"
+   ]
+  }
+ ]
+}

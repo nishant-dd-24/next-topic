@@ -1,0 +1,34 @@
+{
+ "title": "What the pages show",
+ "files": [
+  "src/app/pages.ts"
+ ],
+ "testFiles": [
+  "tests/31-pages.test.ts"
+ ],
+ "tests": [
+  "the notebook has every answer, newest first, with the word that counts now",
+  "the notebook a text that isn't here is missing, not empty, and the same answer never stands there twice",
+  "the notebook pasted answers wait for a judgement",
+  "the notebook is searched by all words, in any order and any case",
+  "the topic page shows each part, but never the name of one that isn't done",
+  "the topic page names a part that is done, with the tutor and the level that judged it",
+  "the topic page works for a topic of the syllabus that isn't on the list, and says no to an unknown one",
+  "the month counts the time spent, without long gaps",
+  "the month the longest sitting goes over topics, and an hour away ends it",
+  "the month names what is ready for the laptop: every part done, each with a second look or the laptop agreeing",
+  "finding topics by subject, in the order of the syllabus",
+  "finding topics by a few letters"
+ ],
+ "faults": [
+  {
+   "id": "31-empty-is-not-missing",
+   "noticedBy": [
+    "the notebook a text that isn't here is missing, not empty, and the same answer never stands there twice"
+   ],
+   "files": [
+    "tests/31-pages.test.ts"
+   ]
+  }
+ ]
+}

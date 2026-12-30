@@ -1,0 +1,32 @@
+{
+ "title": "Writing files and closing parts",
+ "files": [
+  "src/app/saving.ts"
+ ],
+ "testFiles": [
+  "tests/25b-saving.test.ts"
+ ],
+ "tests": [
+  "times and codes every time is later than the last one, whatever the clock says",
+  "times and codes a new code is none that a file, an open answer or the open lesson has",
+  "writing a file lies in both places before anybody is told",
+  "writing a file costs that no file holds wait for the next list of models, and go along once",
+  "closing a part holds all finished answers in their order, and an unfinished one stays open",
+  "closing a part nothing finished: no file, and nothing else changes",
+  "closing a part gets the next free number, from the files here or from the answers themselves",
+  "answers that an earlier lesson left open become closed parts, one for each lesson, except those of the topic that goes on",
+  "answers that an earlier lesson left open an answer without a reply is kept, and uses no try",
+  "answers that an earlier lesson left open the open lesson brings its costs along, also those of a request that was out, and is over then"
+ ],
+ "faults": [
+  {
+   "id": "25b-one-place-only",
+   "noticedBy": [
+    "writing a file lies in both places before anybody is told"
+   ],
+   "files": [
+    "tests/25b-saving.test.ts"
+   ]
+  }
+ ]
+}

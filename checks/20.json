@@ -1,0 +1,37 @@
+{
+ "title": "The second copy of unsent answers",
+ "files": [
+  "src/io/unsent.ts"
+ ],
+ "testFiles": [
+  "tests/20-unsent.test.ts"
+ ],
+ "tests": [
+  "the second copy of unsent answers has a name that Android accepts and holds everything",
+  "the second copy of unsent answers goes away only when told",
+  "the second copy of unsent answers a full phone is an error, not a quiet loss",
+  "the second copy of unsent answers the laptop has none, and that is fine",
+  "at every start Android emptied the database: everything comes back",
+  "at every start the copies are missing: they are written again",
+  "at every start the app closed between closing the part and clearing up: no answer comes back twice",
+  "at every start the same when only the copy of the closed part is left",
+  "at every start a file GitHub has already is not sent again",
+  "at every start the newer of two versions of one answer wins: the one with the reply",
+  "at every start a copy that can't be read is named and kept, and spoils nothing",
+  "at every start the same number in another lesson closes nothing",
+  "at every start a part that was sent already still closes its answers",
+  "at every start an old copy of a file that got a new code doesn't come back as a second lesson",
+  "at every start a broken copy whose original is there is written anew, and a strange name is only named"
+ ],
+ "faults": [
+  {
+   "id": "20-quiet-loss",
+   "noticedBy": [
+    "the second copy of unsent answers a full phone is an error, not a quiet loss"
+   ],
+   "files": [
+    "tests/20-unsent.test.ts"
+   ]
+  }
+ ]
+}

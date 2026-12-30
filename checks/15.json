@@ -1,0 +1,94 @@
+{
+ "title": "Models, refusals and money",
+ "files": [
+  "src/core/models.ts",
+  "src/core/refusal.ts",
+  "src/core/money.ts"
+ ],
+ "testFiles": [
+  "tests/15-models.test.ts"
+ ],
+ "tests": [
+  "one list of models from two devices without files it is the one that comes with the app",
+  "one list of models from two devices takes each model from its own newest entry, and the order from the newest file",
+  "one list of models from two devices a removed model is gone everywhere",
+  "one list of models from two devices a test result survives a change made on the other device, but not another model identifier",
+  "one list of models from two devices of two results of one day the one from the later version counts, and nothing is lost",
+  "one list of models from two devices a change gives only the changed model a new time",
+  "one list of models from two devices knows the next lower level that really exists",
+  "who teaches the first one that can",
+  "who teaches the month's money is gone: the next free one, never a paid one",
+  "who teaches down to a paid one only after asking, once a day",
+  "who teaches a model without a key doesn't count, so the paid one after it needs no question",
+  "who teaches stays with the one that teaches until the next break",
+  "who teaches back up the list needs no question, only down to a paid one does",
+  "who teaches a paid one that was declined still means that a question is due for the next one",
+  "who teaches a paid one without prices never answers, because nobody could count it",
+  "who teaches who checks only a model that passed, on the level it passed on",
+  "who teaches who checks never the one that taught, but another free one that passed",
+  "who teaches who checks of several levels its own one, else the lowest",
+  "who teaches who checks not while it is paused or without a key",
+  "who teaches who checks a paid one only if it was chosen for it, and within the limit",
+  "when a service says no OpenRouter: wrong key",
+  "when a service says no Google: wrong key comes as 400",
+  "when a service says no Google: leaked key",
+  "when a service says no OpenRouter: no credit",
+  "when a service says no OpenRouter: limit of the key",
+  "when a service says no OpenRouter: a budget",
+  "when a service says no OpenRouter: content",
+  "when a service says no Google: credit used up comes as 400",
+  "when a service says no too many, with a time",
+  "when a service says no too many, without a time",
+  "when a service says no Google: too many, time inside",
+  "when a service says no Google: the day is used up",
+  "when a service says no OpenRouter: free models used up",
+  "when a service says no no such model",
+  "when a service says no OpenRouter: no such model comes as 400",
+  "when a service says no a level it doesn't have",
+  "when a service says no down",
+  "when a service says no down, and not even JSON",
+  "when a service says no a timeout there",
+  "when a service says no an error inside a 200",
+  "when a service says no anything else",
+  "when a service says no a time beyond reason",
+  "when a service says no a date in place of seconds",
+  "when a service says no no time at all",
+  "when a service says no Google: a time with decimals",
+  "when a service says no credit used up, told as too many",
+  "when a service says no their own words decide nothing",
+  "when a service says no an error that is only a text",
+  "money works out the design's example",
+  "money adds by kind and remembers when one figure was estimated",
+  "money sums a month by the day in each file, checks and drafts too",
+  "money warns at 80% and stops before the limit is passed"
+ ],
+ "faults": [
+  {
+   "id": "15-a-minute-is-a-day",
+   "noticedBy": [
+    "when a service says no too many, without a time"
+   ],
+   "files": [
+    "tests/15-models.test.ts"
+   ]
+  },
+  {
+   "id": "15-anyone-checks",
+   "noticedBy": [
+    "who teaches who checks only a model that passed, on the level it passed on"
+   ],
+   "files": [
+    "tests/15-models.test.ts"
+   ]
+  },
+  {
+   "id": "15-pays-without-asking",
+   "noticedBy": [
+    "who teaches down to a paid one only after asking, once a day"
+   ],
+   "files": [
+    "tests/15-models.test.ts"
+   ]
+  }
+ ]
+}

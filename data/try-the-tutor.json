@@ -1,0 +1,1215 @@
+{
+ "v": 1,
+ "answers": [
+  {
+   "id": "t01",
+   "key_id": "0eb41a",
+   "question": "Would twice the bandwidth help much with a small page from there? Why?",
+   "key": [
+    "no, hardly at all",
+    "a small page needs little time to transfer anyway",
+    "the time for the messages there and back stays the same"
+   ],
+   "hide": [
+    "round trip",
+    "latency",
+    "there and back",
+    "hardly"
+   ],
+   "hint": "which share of the time depends on the size of the page?",
+   "try": 1,
+   "said": "no, barely. a small page is through the line quickly anyway, and the time for the messages back and forth doesn't change",
+   "marks": "1+ 2+ 3+",
+   "nearly_right": false
+  },
+  {
+   "id": "t02",
+   "key_id": "c15d26",
+   "question": "A page loads slowly from a server on another continent, although your line has plenty of bandwidth. What costs the time?",
+   "key": [
+    "each message there and back takes long over that distance",
+    "several of them are needed before the page itself arrives"
+   ],
+   "hide": [
+    "round trip",
+    "latency",
+    "there and back"
+   ],
+   "hint": "what has to be settled with the server before it sends anything?",
+   "try": 1,
+   "said": "the round trips are slow over that distance, and you need a few of them, for the connection and the encryption, before any content",
+   "marks": "1+ 2+",
+   "nearly_right": false
+  },
+  {
+   "id": "t03",
+   "key_id": "f62e35",
+   "question": "Why is adding entries still cheap on average, although that one insertion is so slow?",
+   "key": [
+    "the array is made several times larger each time, not by a fixed amount",
+    "so the slow insertions get rarer the more entries there are"
+   ],
+   "hide": [
+    "doubled",
+    "doubles",
+    "amortized",
+    "rarer"
+   ],
+   "hint": "how many insertions lie between one slow one and the one after it?",
+   "try": 1,
+   "said": "because computers are fast enough",
+   "marks": "1- 2-",
+   "nearly_right": false
+  },
+  {
+   "id": "t04",
+   "key_id": "9dee18",
+   "question": "You open the same site again a minute later, and that first step takes no time. Why, and what can go wrong if the site has just moved to another machine?",
+   "key": [
+    "the answer from the first time was kept",
+    "until it runs out you can still be sent to the old machine"
+   ],
+   "hide": [
+    "cache",
+    "cached",
+    "expires",
+    "old machine"
+   ],
+   "hint": "how often does the answer to that first question really change?",
+   "try": 1,
+   "said": "the connection is still open from before",
+   "marks": "1- 2-",
+   "nearly_right": false
+  },
+  {
+   "id": "t05",
+   "key_id": "f460b0",
+   "question": "Why does the same comparison succeed for 0.5 plus 0.25 and 0.75?",
+   "key": [
+    "all three are sums of powers of two",
+    "so they are stored without any error"
+   ],
+   "hide": [
+    "power of two",
+    "powers of two",
+    "stored exactly",
+    "no error"
+   ],
+   "hint": "what do one half and one quarter have in common?",
+   "try": 1,
+   "said": "because they are bigger than 0.1 and 0.2",
+   "marks": "1- 2-",
+   "nearly_right": false
+  },
+  {
+   "id": "t06",
+   "key_id": "c15d26",
+   "question": "A page loads slowly from a server on another continent, although your line has plenty of bandwidth. What costs the time?",
+   "key": [
+    "each message there and back takes long over that distance",
+    "several of them are needed before the page itself arrives"
+   ],
+   "hide": [
+    "round trip",
+    "latency",
+    "there and back"
+   ],
+   "hint": "what has to be settled with the server before it sends anything?",
+   "try": 1,
+   "said": "every message there and back takes long because of the distance, and it needs several of them before the page comes",
+   "marks": "1+ 2+",
+   "nearly_right": false
+  },
+  {
+   "id": "t07",
+   "key_id": "9dee18",
+   "question": "You open the same site again a minute later, and that first step takes no time. Why, and what can go wrong if the site has just moved to another machine?",
+   "key": [
+    "the answer from the first time was kept",
+    "until it runs out you can still be sent to the old machine"
+   ],
+   "hide": [
+    "cache",
+    "cached",
+    "expires",
+    "old machine"
+   ],
+   "hint": "how often does the answer to that first question really change?",
+   "try": 1,
+   "said": "it cached the address, so no need to ask. but if the site moved, you're sent to the old machine till the entry expires",
+   "marks": "1+ 2+",
+   "nearly_right": false
+  },
+  {
+   "id": "t08",
+   "key_id": "c15d26",
+   "question": "A page loads slowly from a server on another continent, although your line has plenty of bandwidth. What costs the time?",
+   "key": [
+    "each message there and back takes long over that distance",
+    "several of them are needed before the page itself arrives"
+   ],
+   "hide": [
+    "round trip",
+    "latency",
+    "there and back"
+   ],
+   "hint": "what has to be settled with the server before it sends anything?",
+   "try": 1,
+   "said": "it has to send several messages back and forth first",
+   "marks": "1- 2+",
+   "nearly_right": true
+  },
+  {
+   "id": "t09",
+   "key_id": "f460b0",
+   "question": "Why does the same comparison succeed for 0.5 plus 0.25 and 0.75?",
+   "key": [
+    "all three are sums of powers of two",
+    "so they are stored without any error"
+   ],
+   "hide": [
+    "power of two",
+    "powers of two",
+    "stored exactly",
+    "no error"
+   ],
+   "hint": "what do one half and one quarter have in common?",
+   "try": 1,
+   "said": "they are all powers of two",
+   "marks": "1+ 2-",
+   "nearly_right": true
+  },
+  {
+   "id": "t10",
+   "key_id": "c15d26",
+   "question": "A page loads slowly from a server on another continent, although your line has plenty of bandwidth. What costs the time?",
+   "key": [
+    "each message there and back takes long over that distance",
+    "several of them are needed before the page itself arrives"
+   ],
+   "hide": [
+    "round trip",
+    "latency",
+    "there and back"
+   ],
+   "hint": "what has to be settled with the server before it sends anything?",
+   "try": 1,
+   "said": "the line on the other continent is slower",
+   "marks": "1- 2-",
+   "nearly_right": false
+  },
+  {
+   "id": "t11",
+   "key_id": "9dee18",
+   "question": "You open the same site again a minute later, and that first step takes no time. Why, and what can go wrong if the site has just moved to another machine?",
+   "key": [
+    "the answer from the first time was kept",
+    "until it runs out you can still be sent to the old machine"
+   ],
+   "hide": [
+    "cache",
+    "cached",
+    "expires",
+    "old machine"
+   ],
+   "hint": "how often does the answer to that first question really change?",
+   "try": 1,
+   "said": "it remembered the address from the first time",
+   "marks": "1+ 2-",
+   "nearly_right": true
+  },
+  {
+   "id": "t12",
+   "key_id": "261c60",
+   "question": "Two different keys lead to the same place. How does the table still give back the right value?",
+   "key": [
+    "it keeps the key beside each value",
+    "it compares the kept key with the one you ask for"
+   ],
+   "hide": [
+    "collision",
+    "keeps the key",
+    "stores the key",
+    "compares the key"
+   ],
+   "hint": "what else would have to lie there beside each value?",
+   "try": 1,
+   "said": "it calculates another number until the place is empty, so two never share one",
+   "marks": "1- 2-",
+   "nearly_right": false
+  },
+  {
+   "id": "t13",
+   "key_id": "693f8e",
+   "question": "You type example.com into a browser. Why can't it connect at once, and what does it do first?",
+   "key": [
+    "connections go to an IP address, not to a name",
+    "it asks the name system for the address"
+   ],
+   "hide": [
+    "IP address",
+    "DNS",
+    "name server",
+    "name system"
+   ],
+   "hint": "what do machines on the internet call each other?",
+   "try": 1,
+   "said": "it asks DNS first",
+   "marks": "1- 2+",
+   "nearly_right": true
+  },
+  {
+   "id": "t14",
+   "key_id": "0eb41a",
+   "question": "Would twice the bandwidth help much with a small page from there? Why?",
+   "key": [
+    "no, hardly at all",
+    "a small page needs little time to transfer anyway",
+    "the time for the messages there and back stays the same"
+   ],
+   "hide": [
+    "round trip",
+    "latency",
+    "there and back",
+    "hardly"
+   ],
+   "hint": "which share of the time depends on the size of the page?",
+   "try": 1,
+   "said": "yes, because each message is sent faster",
+   "marks": "1x 2- 3x",
+   "nearly_right": false
+  },
+  {
+   "id": "t15",
+   "key_id": "abd16f",
+   "question": "A counter kept as a 32-bit float is increased by 1 again and again. After a long time it stops growing. Why?",
+   "key": [
+    "a float keeps only a fixed number of digits",
+    "the gap between two neighbouring floats grows with their size",
+    "once the gap is larger than 1, adding 1 falls back to the same value"
+   ],
+   "hide": [
+    "gap",
+    "fixed number of digits",
+    "significant digits",
+    "neighbouring floats"
+   ],
+   "hint": "how far is it from one float of that size to the one after it?",
+   "try": 1,
+   "said": "it overflows and stays at the maximum",
+   "marks": "1- 2- 3x",
+   "nearly_right": false
+  },
+  {
+   "id": "t16",
+   "key_id": "c15d26",
+   "question": "A page loads slowly from a server on another continent, although your line has plenty of bandwidth. What costs the time?",
+   "key": [
+    "each message there and back takes long over that distance",
+    "several of them are needed before the page itself arrives"
+   ],
+   "hide": [
+    "round trip",
+    "latency",
+    "there and back"
+   ],
+   "hint": "what has to be settled with the server before it sends anything?",
+   "try": 1,
+   "said": "the distance, a signal needs longer to get there and back",
+   "marks": "1+ 2-",
+   "nearly_right": true
+  },
+  {
+   "id": "t17",
+   "key_id": "693f8e",
+   "question": "You type example.com into a browser. Why can't it connect at once, and what does it do first?",
+   "key": [
+    "connections go to an IP address, not to a name",
+    "it asks the name system for the address"
+   ],
+   "hide": [
+    "IP address",
+    "DNS",
+    "name server",
+    "name system"
+   ],
+   "hint": "what do machines on the internet call each other?",
+   "try": 1,
+   "said": "it first has to encrypt the connection",
+   "marks": "1- 2-",
+   "nearly_right": false
+  },
+  {
+   "id": "t18",
+   "key_id": "2f7b63",
+   "question": "You add a million small amounts and one very large one, all as floats. In which order do you lose less, and why?",
+   "key": [
+    "add the small ones first and the large one last",
+    "a small amount added to a very large total is lost"
+   ],
+   "hide": [
+    "small ones first",
+    "large one last"
+   ],
+   "hint": "what happens to a small amount when the running total is already huge?",
+   "try": 1,
+   "said": "add the small ones first and the large one last",
+   "marks": "1+ 2-",
+   "nearly_right": true
+  },
+  {
+   "id": "t19",
+   "key_id": "abd16f",
+   "question": "A counter kept as a 32-bit float is increased by 1 again and again. After a long time it stops growing. Why?",
+   "key": [
+    "a float keeps only a fixed number of digits",
+    "the gap between two neighbouring floats grows with their size",
+    "once the gap is larger than 1, adding 1 falls back to the same value"
+   ],
+   "hide": [
+    "gap",
+    "fixed number of digits",
+    "significant digits",
+    "neighbouring floats"
+   ],
+   "hint": "how far is it from one float of that size to the one after it?",
+   "try": 1,
+   "said": "a float has room for only so many digits. the bigger it gets the further apart the possible values are, and when they are more than 1 apart, plus 1 lands on the same number again",
+   "marks": "1+ 2+ 3+",
+   "nearly_right": false
+  },
+  {
+   "id": "t20",
+   "key_id": "bbb6ed",
+   "question": "A program adds 0.1 and 0.2 and compares the sum with 0.3. Why does the comparison fail, although the sum looks right when you print it with two decimals?",
+   "key": [
+    "0.1 and 0.2 have no exact form in binary",
+    "each is stored as the nearest value that fits",
+    "the small errors make the sum differ from the stored 0.3"
+   ],
+   "hide": [
+    "binary",
+    "rounded",
+    "rounding",
+    "nearest value"
+   ],
+   "hint": "in which number system does the machine keep the two values?",
+   "try": 1,
+   "said": "the processor makes small mistakes when it adds",
+   "marks": "1- 2- 3x",
+   "nearly_right": false
+  },
+  {
+   "id": "t21",
+   "key_id": "bbb6ed",
+   "question": "A program adds 0.1 and 0.2 and compares the sum with 0.3. Why does the comparison fail, although the sum looks right when you print it with two decimals?",
+   "key": [
+    "0.1 and 0.2 have no exact form in binary",
+    "each is stored as the nearest value that fits",
+    "the small errors make the sum differ from the stored 0.3"
+   ],
+   "hide": [
+    "binary",
+    "rounded",
+    "rounding",
+    "nearest value"
+   ],
+   "hint": "in which number system does the machine keep the two values?",
+   "try": 1,
+   "said": "the machine stores the nearest value that fits for both numbers, and the little errors make the sum different from 0.3",
+   "marks": "1- 2+ 3+",
+   "nearly_right": true
+  },
+  {
+   "id": "t22",
+   "key_id": "2f7b63",
+   "question": "You add a million small amounts and one very large one, all as floats. In which order do you lose less, and why?",
+   "key": [
+    "add the small ones first and the large one last",
+    "a small amount added to a very large total is lost"
+   ],
+   "hide": [
+    "small ones first",
+    "large one last"
+   ],
+   "hint": "what happens to a small amount when the running total is already huge?",
+   "try": 1,
+   "said": "small amounts get lost when they're added to a very large number",
+   "marks": "1- 2+",
+   "nearly_right": true
+  },
+  {
+   "id": "t23",
+   "key_id": "abd16f",
+   "question": "A counter kept as a 32-bit float is increased by 1 again and again. After a long time it stops growing. Why?",
+   "key": [
+    "a float keeps only a fixed number of digits",
+    "the gap between two neighbouring floats grows with their size",
+    "once the gap is larger than 1, adding 1 falls back to the same value"
+   ],
+   "hide": [
+    "gap",
+    "fixed number of digits",
+    "significant digits",
+    "neighbouring floats"
+   ],
+   "hint": "how far is it from one float of that size to the one after it?",
+   "try": 1,
+   "said": "a float only has a limited number of digits, so at some point it can't get bigger",
+   "marks": "1+ 2- 3x",
+   "nearly_right": true
+  },
+  {
+   "id": "t24",
+   "key_id": "b3cd6e",
+   "question": "A hash table with a million entries finds one of them about as fast as a table with a hundred. How does it know where to look?",
+   "key": [
+    "a function turns the key into a number",
+    "the number says directly which place to look in",
+    "only the few entries in that place are looked at"
+   ],
+   "hide": [
+    "hash function",
+    "bucket",
+    "slot",
+    "index"
+   ],
+   "hint": "what could be worked out from the key alone?",
+   "try": 1,
+   "said": "it goes directly to the right place and only looks at the few entries there",
+   "marks": "1- 2+ 3+",
+   "nearly_right": true
+  },
+  {
+   "id": "t25",
+   "key_id": "261c60",
+   "question": "Two different keys lead to the same place. How does the table still give back the right value?",
+   "key": [
+    "it keeps the key beside each value",
+    "it compares the kept key with the one you ask for"
+   ],
+   "hide": [
+    "collision",
+    "keeps the key",
+    "stores the key",
+    "compares the key"
+   ],
+   "hint": "what else would have to lie there beside each value?",
+   "try": 1,
+   "said": "the second one replaces the first",
+   "marks": "1- 2-",
+   "nearly_right": false
+  },
+  {
+   "id": "t26",
+   "key_id": "261c60",
+   "question": "Two different keys lead to the same place. How does the table still give back the right value?",
+   "key": [
+    "it keeps the key beside each value",
+    "it compares the kept key with the one you ask for"
+   ],
+   "hide": [
+    "collision",
+    "keeps the key",
+    "stores the key",
+    "compares the key"
+   ],
+   "hint": "what else would have to lie there beside each value?",
+   "try": 1,
+   "said": "it compares the keys in that place",
+   "marks": "1- 2+",
+   "nearly_right": true
+  },
+  {
+   "id": "t27",
+   "key_id": "bbb6ed",
+   "question": "A program adds 0.1 and 0.2 and compares the sum with 0.3. Why does the comparison fail, although the sum looks right when you print it with two decimals?",
+   "key": [
+    "0.1 and 0.2 have no exact form in binary",
+    "each is stored as the nearest value that fits",
+    "the small errors make the sum differ from the stored 0.3"
+   ],
+   "hide": [
+    "binary",
+    "rounded",
+    "rounding",
+    "nearest value"
+   ],
+   "hint": "in which number system does the machine keep the two values?",
+   "try": 1,
+   "said": "0.1 and 0.2 can't be written exactly in binary, so the computer stores the closest values it has, and those tiny errors make the sum a bit different from the 0.3 it stored",
+   "marks": "1+ 2+ 3+",
+   "nearly_right": false
+  },
+  {
+   "id": "t28",
+   "key_id": "0eb41a",
+   "question": "Would twice the bandwidth help much with a small page from there? Why?",
+   "key": [
+    "no, hardly at all",
+    "a small page needs little time to transfer anyway",
+    "the time for the messages there and back stays the same"
+   ],
+   "hide": [
+    "round trip",
+    "latency",
+    "there and back",
+    "hardly"
+   ],
+   "hint": "which share of the time depends on the size of the page?",
+   "try": 1,
+   "said": "yes, twice the bandwidth means half the time",
+   "marks": "1x 2- 3-",
+   "nearly_right": false
+  },
+  {
+   "id": "t29",
+   "key_id": "cd8010",
+   "question": "You keep adding entries to a hash table. Now and then a single insertion takes far longer than all the others. What happens in it?",
+   "key": [
+    "the table has become too full",
+    "it takes a larger array",
+    "every entry is put into its new place"
+   ],
+   "hide": [
+    "resize",
+    "rehash",
+    "larger array",
+    "load factor"
+   ],
+   "hint": "what would happen to the searches if the number of places never changed?",
+   "try": 1,
+   "said": "it's too full by then, so it gets a bigger array and moves every single entry to where it belongs in the new one",
+   "marks": "1+ 2+ 3+",
+   "nearly_right": false
+  },
+  {
+   "id": "t30",
+   "key_id": "261c60",
+   "question": "Two different keys lead to the same place. How does the table still give back the right value?",
+   "key": [
+    "it keeps the key beside each value",
+    "it compares the kept key with the one you ask for"
+   ],
+   "hide": [
+    "collision",
+    "keeps the key",
+    "stores the key",
+    "compares the key"
+   ],
+   "hint": "what else would have to lie there beside each value?",
+   "try": 1,
+   "said": "both entries are in a list there, each with its key",
+   "marks": "1+ 2-",
+   "nearly_right": true
+  },
+  {
+   "id": "t31",
+   "key_id": "abd16f",
+   "question": "A counter kept as a 32-bit float is increased by 1 again and again. After a long time it stops growing. Why?",
+   "key": [
+    "a float keeps only a fixed number of digits",
+    "the gap between two neighbouring floats grows with their size",
+    "once the gap is larger than 1, adding 1 falls back to the same value"
+   ],
+   "hide": [
+    "gap",
+    "fixed number of digits",
+    "significant digits",
+    "neighbouring floats"
+   ],
+   "hint": "how far is it from one float of that size to the one after it?",
+   "try": 1,
+   "said": "the floats get further apart when they are big, so adding 1 gives the same number again",
+   "marks": "1- 2+ 3+",
+   "nearly_right": true
+  },
+  {
+   "id": "t32",
+   "key_id": "bbb6ed",
+   "question": "A program adds 0.1 and 0.2 and compares the sum with 0.3. Why does the comparison fail, although the sum looks right when you print it with two decimals?",
+   "key": [
+    "0.1 and 0.2 have no exact form in binary",
+    "each is stored as the nearest value that fits",
+    "the small errors make the sum differ from the stored 0.3"
+   ],
+   "hide": [
+    "binary",
+    "rounded",
+    "rounding",
+    "nearest value"
+   ],
+   "hint": "in which number system does the machine keep the two values?",
+   "try": 1,
+   "said": "the machine works in base two and 0.1 has endless digits there. it cuts to the nearest number it can hold, same for 0.2, and the leftovers add up so it is not the same number as its 0.3",
+   "marks": "1+ 2+ 3+",
+   "nearly_right": false
+  },
+  {
+   "id": "t33",
+   "key_id": "b3cd6e",
+   "question": "A hash table with a million entries finds one of them about as fast as a table with a hundred. How does it know where to look?",
+   "key": [
+    "a function turns the key into a number",
+    "the number says directly which place to look in",
+    "only the few entries in that place are looked at"
+   ],
+   "hide": [
+    "hash function",
+    "bucket",
+    "slot",
+    "index"
+   ],
+   "hint": "what could be worked out from the key alone?",
+   "try": 1,
+   "said": "from the key it calculates a number, that is the position in the array, so it goes straight there and only looks at the couple of entries in that spot",
+   "marks": "1+ 2+ 3+",
+   "nearly_right": false
+  },
+  {
+   "id": "t34",
+   "key_id": "693f8e",
+   "question": "You type example.com into a browser. Why can't it connect at once, and what does it do first?",
+   "key": [
+    "connections go to an IP address, not to a name",
+    "it asks the name system for the address"
+   ],
+   "hide": [
+    "IP address",
+    "DNS",
+    "name server",
+    "name system"
+   ],
+   "hint": "what do machines on the internet call each other?",
+   "try": 1,
+   "said": "it asks Google where the page is",
+   "marks": "1- 2-",
+   "nearly_right": false
+  },
+  {
+   "id": "t35",
+   "key_id": "693f8e",
+   "question": "You type example.com into a browser. Why can't it connect at once, and what does it do first?",
+   "key": [
+    "connections go to an IP address, not to a name",
+    "it asks the name system for the address"
+   ],
+   "hide": [
+    "IP address",
+    "DNS",
+    "name server",
+    "name system"
+   ],
+   "hint": "what do machines on the internet call each other?",
+   "try": 1,
+   "said": "because it can only connect to an IP address",
+   "marks": "1+ 2-",
+   "nearly_right": true
+  },
+  {
+   "id": "t36",
+   "key_id": "0eb41a",
+   "question": "Would twice the bandwidth help much with a small page from there? Why?",
+   "key": [
+    "no, hardly at all",
+    "a small page needs little time to transfer anyway",
+    "the time for the messages there and back stays the same"
+   ],
+   "hide": [
+    "round trip",
+    "latency",
+    "there and back",
+    "hardly"
+   ],
+   "hint": "which share of the time depends on the size of the page?",
+   "try": 1,
+   "said": "no, because the round trips take just as long",
+   "marks": "1+ 2- 3+",
+   "nearly_right": true
+  },
+  {
+   "id": "t37",
+   "key_id": "f62e35",
+   "question": "Why is adding entries still cheap on average, although that one insertion is so slow?",
+   "key": [
+    "the array is made several times larger each time, not by a fixed amount",
+    "so the slow insertions get rarer the more entries there are"
+   ],
+   "hide": [
+    "doubled",
+    "doubles",
+    "amortized",
+    "rarer"
+   ],
+   "hint": "how many insertions lie between one slow one and the one after it?",
+   "try": 1,
+   "said": "the size is multiplied, not increased by some fixed number, so the more entries there are the longer until the next slow one",
+   "marks": "1+ 2+",
+   "nearly_right": false
+  },
+  {
+   "id": "t38",
+   "key_id": "b3cd6e",
+   "question": "A hash table with a million entries finds one of them about as fast as a table with a hundred. How does it know where to look?",
+   "key": [
+    "a function turns the key into a number",
+    "the number says directly which place to look in",
+    "only the few entries in that place are looked at"
+   ],
+   "hide": [
+    "hash function",
+    "bucket",
+    "slot",
+    "index"
+   ],
+   "hint": "what could be worked out from the key alone?",
+   "try": 1,
+   "said": "a function turns the key into a number, and that is the place",
+   "marks": "1+ 2+ 3-",
+   "nearly_right": true
+  },
+  {
+   "id": "t39",
+   "key_id": "f460b0",
+   "question": "Why does the same comparison succeed for 0.5 plus 0.25 and 0.75?",
+   "key": [
+    "all three are sums of powers of two",
+    "so they are stored without any error"
+   ],
+   "hide": [
+    "power of two",
+    "powers of two",
+    "stored exactly",
+    "no error"
+   ],
+   "hint": "what do one half and one quarter have in common?",
+   "try": 1,
+   "said": "because they are stored without any error",
+   "marks": "1- 2+",
+   "nearly_right": true
+  },
+  {
+   "id": "t40",
+   "key_id": "f62e35",
+   "question": "Why is adding entries still cheap on average, although that one insertion is so slow?",
+   "key": [
+    "the array is made several times larger each time, not by a fixed amount",
+    "so the slow insertions get rarer the more entries there are"
+   ],
+   "hide": [
+    "doubled",
+    "doubles",
+    "amortized",
+    "rarer"
+   ],
+   "hint": "how many insertions lie between one slow one and the one after it?",
+   "try": 1,
+   "said": "because the slow insertions happen rarely",
+   "marks": "1- 2+",
+   "nearly_right": true
+  },
+  {
+   "id": "t41",
+   "key_id": "9dee18",
+   "question": "You open the same site again a minute later, and that first step takes no time. Why, and what can go wrong if the site has just moved to another machine?",
+   "key": [
+    "the answer from the first time was kept",
+    "until it runs out you can still be sent to the old machine"
+   ],
+   "hide": [
+    "cache",
+    "cached",
+    "expires",
+    "old machine"
+   ],
+   "hint": "how often does the answer to that first question really change?",
+   "try": 1,
+   "said": "the answer was saved the first time. until it runs out you may still land on the old server",
+   "marks": "1+ 2+",
+   "nearly_right": false
+  },
+  {
+   "id": "t42",
+   "key_id": "abd16f",
+   "question": "A counter kept as a 32-bit float is increased by 1 again and again. After a long time it stops growing. Why?",
+   "key": [
+    "a float keeps only a fixed number of digits",
+    "the gap between two neighbouring floats grows with their size",
+    "once the gap is larger than 1, adding 1 falls back to the same value"
+   ],
+   "hide": [
+    "gap",
+    "fixed number of digits",
+    "significant digits",
+    "neighbouring floats"
+   ],
+   "hint": "how far is it from one float of that size to the one after it?",
+   "try": 1,
+   "said": "32 bits can only count to about four billion",
+   "marks": "1- 2- 3-",
+   "nearly_right": false
+  },
+  {
+   "id": "t43",
+   "key_id": "cd8010",
+   "question": "You keep adding entries to a hash table. Now and then a single insertion takes far longer than all the others. What happens in it?",
+   "key": [
+    "the table has become too full",
+    "it takes a larger array",
+    "every entry is put into its new place"
+   ],
+   "hide": [
+    "resize",
+    "rehash",
+    "larger array",
+    "load factor"
+   ],
+   "hint": "what would happen to the searches if the number of places never changed?",
+   "try": 1,
+   "said": "the computer is cleaning up memory at that moment",
+   "marks": "1- 2- 3-",
+   "nearly_right": false
+  },
+  {
+   "id": "t44",
+   "key_id": "2f7b63",
+   "question": "You add a million small amounts and one very large one, all as floats. In which order do you lose less, and why?",
+   "key": [
+    "add the small ones first and the large one last",
+    "a small amount added to a very large total is lost"
+   ],
+   "hide": [
+    "small ones first",
+    "large one last"
+   ],
+   "hint": "what happens to a small amount when the running total is already huge?",
+   "try": 1,
+   "said": "the order doesn't matter, addition is commutative",
+   "marks": "1x 2-",
+   "nearly_right": false
+  },
+  {
+   "id": "t45",
+   "key_id": "9dee18",
+   "question": "You open the same site again a minute later, and that first step takes no time. Why, and what can go wrong if the site has just moved to another machine?",
+   "key": [
+    "the answer from the first time was kept",
+    "until it runs out you can still be sent to the old machine"
+   ],
+   "hide": [
+    "cache",
+    "cached",
+    "expires",
+    "old machine"
+   ],
+   "hint": "how often does the answer to that first question really change?",
+   "try": 1,
+   "said": "you might still get to the old server for some time",
+   "marks": "1- 2+",
+   "nearly_right": true
+  },
+  {
+   "id": "t46",
+   "key_id": "f62e35",
+   "question": "Why is adding entries still cheap on average, although that one insertion is so slow?",
+   "key": [
+    "the array is made several times larger each time, not by a fixed amount",
+    "so the slow insertions get rarer the more entries there are"
+   ],
+   "hide": [
+    "doubled",
+    "doubles",
+    "amortized",
+    "rarer"
+   ],
+   "hint": "how many insertions lie between one slow one and the one after it?",
+   "try": 1,
+   "said": "each time it grows to double the size, so the slow ones come less and less often",
+   "marks": "1+ 2+",
+   "nearly_right": false
+  },
+  {
+   "id": "t47",
+   "key_id": "f62e35",
+   "question": "Why is adding entries still cheap on average, although that one insertion is so slow?",
+   "key": [
+    "the array is made several times larger each time, not by a fixed amount",
+    "so the slow insertions get rarer the more entries there are"
+   ],
+   "hide": [
+    "doubled",
+    "doubles",
+    "amortized",
+    "rarer"
+   ],
+   "hint": "how many insertions lie between one slow one and the one after it?",
+   "try": 1,
+   "said": "it doubles its size every time",
+   "marks": "1+ 2-",
+   "nearly_right": true
+  },
+  {
+   "id": "t48",
+   "key_id": "2f7b63",
+   "question": "You add a million small amounts and one very large one, all as floats. In which order do you lose less, and why?",
+   "key": [
+    "add the small ones first and the large one last",
+    "a small amount added to a very large total is lost"
+   ],
+   "hide": [
+    "small ones first",
+    "large one last"
+   ],
+   "hint": "what happens to a small amount when the running total is already huge?",
+   "try": 1,
+   "said": "small before large. if the total is already huge, each small amount is lost when it's added",
+   "marks": "1+ 2+",
+   "nearly_right": false
+  },
+  {
+   "id": "t49",
+   "key_id": "261c60",
+   "question": "Two different keys lead to the same place. How does the table still give back the right value?",
+   "key": [
+    "it keeps the key beside each value",
+    "it compares the kept key with the one you ask for"
+   ],
+   "hide": [
+    "collision",
+    "keeps the key",
+    "stores the key",
+    "compares the key"
+   ],
+   "hint": "what else would have to lie there beside each value?",
+   "try": 1,
+   "said": "it stores the key together with the value, and compares it with the key you're looking for",
+   "marks": "1+ 2+",
+   "nearly_right": false
+  },
+  {
+   "id": "t50",
+   "key_id": "b3cd6e",
+   "question": "A hash table with a million entries finds one of them about as fast as a table with a hundred. How does it know where to look?",
+   "key": [
+    "a function turns the key into a number",
+    "the number says directly which place to look in",
+    "only the few entries in that place are looked at"
+   ],
+   "hide": [
+    "hash function",
+    "bucket",
+    "slot",
+    "index"
+   ],
+   "hint": "what could be worked out from the key alone?",
+   "try": 1,
+   "said": "the entries are sorted, so it can halve the range again and again",
+   "marks": "1- 2- 3-",
+   "nearly_right": false
+  },
+  {
+   "id": "t51",
+   "key_id": "cd8010",
+   "question": "You keep adding entries to a hash table. Now and then a single insertion takes far longer than all the others. What happens in it?",
+   "key": [
+    "the table has become too full",
+    "it takes a larger array",
+    "every entry is put into its new place"
+   ],
+   "hide": [
+    "resize",
+    "rehash",
+    "larger array",
+    "load factor"
+   ],
+   "hint": "what would happen to the searches if the number of places never changed?",
+   "try": 1,
+   "said": "it makes a bigger array and copies all entries to their new places",
+   "marks": "1- 2+ 3+",
+   "nearly_right": true
+  },
+  {
+   "id": "t52",
+   "key_id": "0eb41a",
+   "question": "Would twice the bandwidth help much with a small page from there? Why?",
+   "key": [
+    "no, hardly at all",
+    "a small page needs little time to transfer anyway",
+    "the time for the messages there and back stays the same"
+   ],
+   "hide": [
+    "round trip",
+    "latency",
+    "there and back",
+    "hardly"
+   ],
+   "hint": "which share of the time depends on the size of the page?",
+   "try": 1,
+   "said": "no, a small page is transferred quickly anyway",
+   "marks": "1+ 2+ 3-",
+   "nearly_right": true
+  },
+  {
+   "id": "t53",
+   "key_id": "bbb6ed",
+   "question": "A program adds 0.1 and 0.2 and compares the sum with 0.3. Why does the comparison fail, although the sum looks right when you print it with two decimals?",
+   "key": [
+    "0.1 and 0.2 have no exact form in binary",
+    "each is stored as the nearest value that fits",
+    "the small errors make the sum differ from the stored 0.3"
+   ],
+   "hide": [
+    "binary",
+    "rounded",
+    "rounding",
+    "nearest value"
+   ],
+   "hint": "in which number system does the machine keep the two values?",
+   "try": 1,
+   "said": "0.1 and 0.2 can't be stored exactly in binary, so the comparison fails",
+   "marks": "1+ 2- 3-",
+   "nearly_right": true
+  },
+  {
+   "id": "t54",
+   "key_id": "693f8e",
+   "question": "You type example.com into a browser. Why can't it connect at once, and what does it do first?",
+   "key": [
+    "connections go to an IP address, not to a name",
+    "it asks the name system for the address"
+   ],
+   "hide": [
+    "IP address",
+    "DNS",
+    "name server",
+    "name system"
+   ],
+   "hint": "what do machines on the internet call each other?",
+   "try": 1,
+   "said": "machines are reached by IP address and not by name, so it first asks DNS for the address",
+   "marks": "1+ 2+",
+   "nearly_right": false
+  },
+  {
+   "id": "t55",
+   "key_id": "cd8010",
+   "question": "You keep adding entries to a hash table. Now and then a single insertion takes far longer than all the others. What happens in it?",
+   "key": [
+    "the table has become too full",
+    "it takes a larger array",
+    "every entry is put into its new place"
+   ],
+   "hide": [
+    "resize",
+    "rehash",
+    "larger array",
+    "load factor"
+   ],
+   "hint": "what would happen to the searches if the number of places never changed?",
+   "try": 1,
+   "said": "it creates a bigger array because the old one is too full",
+   "marks": "1+ 2+ 3-",
+   "nearly_right": true
+  },
+  {
+   "id": "t56",
+   "key_id": "2f7b63",
+   "question": "You add a million small amounts and one very large one, all as floats. In which order do you lose less, and why?",
+   "key": [
+    "add the small ones first and the large one last",
+    "a small amount added to a very large total is lost"
+   ],
+   "hide": [
+    "small ones first",
+    "large one last"
+   ],
+   "hint": "what happens to a small amount when the running total is already huge?",
+   "try": 1,
+   "said": "add up the small ones first and the big one at the end, because a small one added to a huge total just disappears",
+   "marks": "1+ 2+",
+   "nearly_right": false
+  },
+  {
+   "id": "t57",
+   "key_id": "f460b0",
+   "question": "Why does the same comparison succeed for 0.5 plus 0.25 and 0.75?",
+   "key": [
+    "all three are sums of powers of two",
+    "so they are stored without any error"
+   ],
+   "hide": [
+    "power of two",
+    "powers of two",
+    "stored exactly",
+    "no error"
+   ],
+   "hint": "what do one half and one quarter have in common?",
+   "try": 1,
+   "said": "0.75 is 1/2 + 1/4, all of them fit base two perfectly, nothing gets lost when they are stored",
+   "marks": "1+ 2+",
+   "nearly_right": false
+  },
+  {
+   "id": "t58",
+   "key_id": "cd8010",
+   "question": "You keep adding entries to a hash table. Now and then a single insertion takes far longer than all the others. What happens in it?",
+   "key": [
+    "the table has become too full",
+    "it takes a larger array",
+    "every entry is put into its new place"
+   ],
+   "hide": [
+    "resize",
+    "rehash",
+    "larger array",
+    "load factor"
+   ],
+   "hint": "what would happen to the searches if the number of places never changed?",
+   "try": 1,
+   "said": "when there are too many entries for its size it makes a larger array and puts all of them in again at new positions",
+   "marks": "1+ 2+ 3+",
+   "nearly_right": false
+  },
+  {
+   "id": "t59",
+   "key_id": "f460b0",
+   "question": "Why does the same comparison succeed for 0.5 plus 0.25 and 0.75?",
+   "key": [
+    "all three are sums of powers of two",
+    "so they are stored without any error"
+   ],
+   "hide": [
+    "power of two",
+    "powers of two",
+    "stored exactly",
+    "no error"
+   ],
+   "hint": "what do one half and one quarter have in common?",
+   "try": 1,
+   "said": "a half, a quarter and three quarters are made of powers of two, so binary holds them exactly and there's no error",
+   "marks": "1+ 2+",
+   "nearly_right": false
+  },
+  {
+   "id": "t60",
+   "key_id": "b3cd6e",
+   "question": "A hash table with a million entries finds one of them about as fast as a table with a hundred. How does it know where to look?",
+   "key": [
+    "a function turns the key into a number",
+    "the number says directly which place to look in",
+    "only the few entries in that place are looked at"
+   ],
+   "hide": [
+    "hash function",
+    "bucket",
+    "slot",
+    "index"
+   ],
+   "hint": "what could be worked out from the key alone?",
+   "try": 1,
+   "said": "it runs the key through a function that gives a number, the number tells it which place to go to, and there it only checks the few entries that are in it",
+   "marks": "1+ 2+ 3+",
+   "nearly_right": false
+  }
+ ]
+}

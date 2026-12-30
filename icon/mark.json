@@ -1,0 +1,10 @@
+{
+  "note": "The mark, drawn on Android's grid of 108. An n for 'next' with one dot: one topic at a time. checks/build.mjs writes every icon file from here.",
+  "path": "M30 36a5.5 5.5 0 0 1 11 0v1.2A22 22 0 0 1 78 54v18.5a5.5 5.5 0 0 1-11 0V54a11 11 0 0 0-26 0v18.5a5.5 5.5 0 0 1-11 0Z",
+  "dot": { "x": 54, "y": 71, "r": 6.5 },
+  "middle": [54, 54.5],
+  "launcherScale": 0.84,
+  "openingScale": 2,
+  "ground": "#303030",
+  "mark": "#E2E2E2"
+}

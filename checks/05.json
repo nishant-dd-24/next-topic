@@ -1,0 +1,92 @@
+{
+ "title": "Text from outside, and hidden words",
+ "files": [
+  "src/core/text.ts",
+  "src/core/hidden.ts"
+ ],
+ "testFiles": [
+  "tests/05-text.test.ts"
+ ],
+ "tests": [
+  "text from outside has one kind of line end and no hidden signs",
+  "text from outside keeps the joiners that Hindi needs",
+  "text from outside repairs half signs",
+  "text from outside changes nothing the second time",
+  "text from outside counts one token for three bytes",
+  "text from outside finds the first sentence",
+  "text from outside takes the question off the end of a reply",
+  "text from outside finds the words that a reply quotes from the answer",
+  "text from outside knows the same question in other clothes",
+  "hidden words finds it in: The page is read-only now.",
+  "hidden words finds it in: It is **read** only.",
+  "hidden words finds it in: READONLY pages",
+  "hidden words finds it in: a Read Only page",
+  "hidden words finds it in: read‑only",
+  "hidden words finds it in: read_only",
+  "hidden words finds it in: read - only",
+  "hidden words finds it in: It raises a page fault.",
+  "hidden words finds it in: two page faults",
+  "hidden words finds it in: page-faults happen",
+  "hidden words finds it in: \"page fault\"",
+  "hidden words finds it in: pagefault",
+  "hidden words finds it in: a (page)(fault)",
+  "hidden words finds it in: the page tables",
+  "hidden words finds it in: Page-Table entry",
+  "hidden words finds it in: This is copy on write.",
+  "hidden words finds it in: copy‑on‑write",
+  "hidden words finds it in: copy_on_write",
+  "hidden words finds it in: CopyOnWrite",
+  "hidden words finds it in: copy, on write",
+  "hidden words finds it in: page\nfault",
+  "hidden words finds it in: page\tfault",
+  "hidden words finds it in: page  fault",
+  "hidden words finds it in: p­age fault",
+  "hidden words finds it in: ｐａｇｅ fault",
+  "hidden words finds it in: page fault's",
+  "hidden words finds it in: page faulting",
+  "hidden words finds it in: page faulted",
+  "hidden words finds it in: `page fault`",
+  "hidden words finds it in: …page fault…",
+  "hidden words leaves alone: Who notices the first write?",
+  "hidden words leaves alone: The page is yours, but whose fault is it?",
+  "hidden words leaves alone: Read it once more. Only then answer.",
+  "hidden words leaves alone: By default the pages are shared.",
+  "hidden words leaves alone: What does the web page show?",
+  "hidden words leaves alone: A table is not a page.",
+  "hidden words leaves alone: on write",
+  "hidden words leaves alone: ",
+  "hidden words allows a word that the person has used",
+  "hidden words does not mix up default and fault, or tablet and table",
+  "hidden words knows the usual forms: process in \"Two processes run.\"",
+  "hidden words knows the usual forms: processes in \"The process waits.\"",
+  "hidden words knows the usual forms: address in \"the addresses\"",
+  "hidden words knows the usual forms: addresses in \"an address\"",
+  "hidden words knows the usual forms: cache in \"Caching helps.\"",
+  "hidden words knows the usual forms: caches in \"it is cached\"",
+  "hidden words knows the usual forms: caches in \"the cache\"",
+  "hidden words knows the usual forms: boxes in \"a box\"",
+  "hidden words knows the usual forms: map in \"mapped pages\"",
+  "hidden words knows the usual forms: page in \"paging\"",
+  "hidden words knows the usual forms: swap in \"swapping\"",
+  "hidden words knows the usual forms: switches in \"a switch\"",
+  "hidden words knows the usual forms: kernel modes in \"in kernel mode\"",
+  "hidden words does not take process for \"the processor\"",
+  "hidden words does not take map for \"a maple\"",
+  "hidden words does not take page for \"a pageant\"",
+  "hidden words does not take cache for \"a cachet\"",
+  "hidden words does not take bus for \"a bush\"",
+  "hidden words works in Hindi and ignores an empty entry"
+ ],
+ "faults": [
+  {
+   "id": "05-text-in-text",
+   "noticedBy": [
+    "hidden words finds it in: READONLY pages",
+    "hidden words finds it in: Page-Table entry"
+   ],
+   "files": [
+    "tests/05-text.test.ts"
+   ]
+  }
+ ]
+}

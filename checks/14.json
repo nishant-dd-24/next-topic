@@ -1,0 +1,35 @@
+{
+ "title": "What the tutor gets",
+ "files": [
+  "src/core/request.ts"
+ ],
+ "testFiles": [
+  "tests/14-request.test.ts"
+ ],
+ "tests": [
+  "one request to the tutor has the rules in one place and the case in the other",
+  "one request to the tutor leaves out every line that has nothing to say",
+  "one request to the tutor says when it must decide, when it has to write a hint, and what didn't help last time",
+  "one request to the tutor shows the talk with their words marked line by line",
+  "one request to the tutor no text of the tutor or of a file can look like a line of the app",
+  "one request to the tutor sends an answer that was a tap as such",
+  "one request to the tutor names the reason when it asks once more",
+  "one request to the tutor takes only the last 12 answers and two earlier ideas",
+  "the ceiling of 4,000 tokens holds in every language, and the oldest talk goes first",
+  "the ceiling of 4,000 tokens counts whole answers: the newest stays, the older one goes",
+  "the ceiling of 4,000 tokens an answer of 2,000 Hindi letters still fits",
+  "the ceiling of 4,000 tokens then the older ideas go, then the old explanation, then what was learned. The question never",
+  "the ceiling of 4,000 tokens without any talk left the line above it goes too"
+ ],
+ "faults": [
+  {
+   "id": "14-words-unmarked",
+   "noticedBy": [
+    "one request to the tutor shows the talk with their words marked line by line"
+   ],
+   "files": [
+    "tests/14-request.test.ts"
+   ]
+  }
+ ]
+}

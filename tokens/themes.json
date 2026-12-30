@@ -1,0 +1,64 @@
+{
+  "note": "The only place where a colour, a size of type, a radius or a duration is written down. Run `node checks/build.mjs` after a change.",
+  "default": { "theme": "charcoal", "light": "night" },
+  "colorRoles": {
+    "ground": "Page background, the status bar and the opening screen",
+    "surface": "Lists and cards",
+    "field": "Where the person writes, and the selected page in the bar",
+    "raised": "Sheets, menus and toasts, which lie over a page",
+    "track": "The empty part of a meter, a part not begun, a switch that is off",
+    "line": "Hairlines between rows. Carries no meaning",
+    "edge": "The outline of the free answer box",
+    "text-1": "The question, titles, names of rows, what the person types",
+    "text-2": "Everything else that is meant to be read",
+    "text-3": "Reasons, times, placeholders",
+    "action": "The one main button, a switch that is on",
+    "on-action": "Text on action",
+    "mark": "The caret, the underline on the person's own words, the focus ring",
+    "problem": "Something needs the person. Always with a sign and words"
+  },
+  "themes": {
+    "charcoal": {
+      "name": "Charcoal",
+      "about": "The shade of your app icons",
+      "layout": "open",
+      "font": "ubuntu",
+      "night": { "ground": "#111013", "surface": "#1B1A1D", "field": "#242326", "raised": "#212024", "track": "#38363B", "line": "#2C2B2F", "edge": "#38363B", "text-1": "#F6F2EC", "text-2": "#CBC8C9", "text-3": "#9C999E", "action": "#F1ECE4", "on-action": "#19181B", "mark": "#F1ECE4", "problem": "#E3A95C" },
+      "day": { "ground": "#EFEEF0", "surface": "#FDFCFD", "field": "#E1DFE3", "raised": "#FDFCFD", "track": "#CDCAD0", "line": "#E4E2E6", "edge": "#C9C6CD", "text-1": "#17161A", "text-2": "#3B393F", "text-3": "#5F5C64", "action": "#232227", "on-action": "#F7F5F8", "mark": "#232227", "problem": "#874A00" },
+      "shape": { "page-x": 24, "group-x": 12, "row-x": 12, "group-radius": 22, "card-radius": 26, "button-radius": 18, "tab-radius": 17, "rule": 0, "group-gap": 24 },
+      "type": { "title": [30, 38, 600, -0.015], "ask": [26, 35, 500, -0.011], "ask-next": [24, 32, 500, -0.01], "row-weight": 500, "section-weight": 600 }
+    },
+    "rosewood": {
+      "name": "Rosewood",
+      "about": "The colours of your laptop. The question and your answer share one card",
+      "layout": "card",
+      "font": "ubuntu",
+      "night": { "ground": "#201517", "surface": "#2B1F22", "field": "#372A2D", "raised": "#322528", "track": "#4C3D40", "line": "#3D2F32", "edge": "#4C3D40", "text-1": "#F4EBED", "text-2": "#D3C8CA", "text-3": "#AA9FA1", "action": "#BE3D4E", "on-action": "#FCF2F4", "mark": "#E0707D", "problem": "#F68A4F" },
+      "day": { "ground": "#F1EBEC", "surface": "#FEFCFC", "field": "#E4D9DC", "raised": "#FEFCFC", "track": "#D6C9CD", "line": "#E9E0E2", "edge": "#CDBFC3", "text-1": "#1C1113", "text-2": "#41353A", "text-3": "#655A5E", "action": "#A82C40", "on-action": "#FFF7F8", "mark": "#A82C40", "problem": "#8F3E08" },
+      "shape": { "page-x": 26, "group-x": 12, "row-x": 14, "group-radius": 22, "card-radius": 26, "button-radius": 16, "tab-radius": 17, "rule": 0, "group-gap": 24 },
+      "type": { "title": [27, 34, 700, -0.012], "ask": [24, 33, 500, -0.008], "ask-next": [22, 30, 500, -0.006], "row-weight": 500, "section-weight": 600 }
+    },
+    "gold": {
+      "name": "Gold",
+      "about": "Black and pale gold, with lines instead of boxes",
+      "layout": "open",
+      "font": "plex",
+      "night": { "ground": "#12100E", "surface": "#12100E", "field": "#1E1B18", "raised": "#1E1B18", "track": "#38332D", "line": "#2F2B26", "edge": "#8A8377", "text-1": "#F3EDE3", "text-2": "#CCC5BA", "text-3": "#9C958A", "action": "#DCC08C", "on-action": "#1C1710", "mark": "#DCC08C", "problem": "#E98B5E" },
+      "day": { "ground": "#EFEDE9", "surface": "#EFEDE9", "field": "#E1DDD5", "raised": "#F8F6F3", "track": "#CBC5BA", "line": "#D8D3C9", "edge": "#7A7365", "text-1": "#1A1712", "text-2": "#3F3A32", "text-3": "#625C50", "action": "#6A5016", "on-action": "#FFF9EC", "mark": "#6A5016", "problem": "#973A10" },
+      "shape": { "page-x": 24, "group-x": 24, "row-x": 0, "group-radius": 0, "card-radius": 0, "button-radius": 6, "tab-radius": 6, "rule": 1, "group-gap": 28 },
+      "type": { "title": [33, 40, 400, -0.022], "ask": [29, 38, 400, -0.018], "ask-next": [27, 35, 400, -0.015], "row-weight": 500, "section-weight": 600 }
+    }
+  },
+  "shared": {
+    "fonts": {
+      "ubuntu": { "family": "Ubuntu Sans", "file": "UbuntuSans.ttf", "weights": "100 800" },
+      "plex": { "family": "IBM Plex Sans", "file": "IBMPlexSansVar-Roman.woff2", "weights": "100 700" },
+      "mono": { "family": "Ubuntu Sans Mono", "file": "UbuntuSansMono.ttf", "weights": "400 700" }
+    },
+    "type": { "body": [16, 24], "small": [15, 22], "note": [14, 20], "tab": [12, 16], "code": [14, 21] },
+    "space": [4, 8, 12, 16, 24, 32, 48],
+    "target": 48,
+    "veil": "rgb(0 0 0 / .56)",
+    "motion": { "quick": 120, "move": 200, "ease": "cubic-bezier(.2, 0, 0, 1)" }
+  }
+}

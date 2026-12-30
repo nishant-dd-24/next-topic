@@ -1,0 +1,18 @@
+{
+ "title": "Settings, models and tests",
+ "files": [
+  "src/ui/show/settings.ts"
+ ],
+ "testFiles": [
+  "tests/37b-drawn.test.ts",
+  "tests/37b-settings-and-models.test.ts"
+ ],
+ "tests": [
+  "pages of the real app pages of the real app are drawn as well, not only the samples",
+  "settings the first page, look, connection and keys",
+  "models who teaches, who checks, and what it cost",
+  "models one model",
+  "models the two tests"
+ ],
+ "faults": []
+}

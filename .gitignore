@@ -1,0 +1,22 @@
+node_modules/
+dist/
+test-results/
+playwright-report/
+shots/
+# Never in this repository
+*.apk
+*.aab
+*.p12
+*.jks
+*.keystore
+*.pem
+.env*
+local.properties
+forbidden.txt
+# Folders of tools on the laptop
+.claude/
+.codex/
+.cursor/
+.gemini/
+.idea/
+.vscode/

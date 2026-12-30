@@ -1,0 +1,50 @@
+{
+ "title": "One lesson, step by step",
+ "files": [
+  "src/core/lesson.ts"
+ ],
+ "testFiles": [
+  "tests/13-lesson.test.ts"
+ ],
+ "tests": [
+  "opening a lesson begins a new topic with the first question of its first part, word for word",
+  "opening a lesson carries on with the open question at its try, then the untouched parts",
+  "opening a lesson a revision asks only the parts that are due, each as its last result says",
+  "opening a lesson a part that was got before needs a new question from the tutor first",
+  "opening a lesson opened by hand although nothing is due: all parts",
+  "opening a lesson leaves out parts with nothing left to ask",
+  "opening a lesson a part without anything to ask doesn't hide one that is due",
+  "opening a lesson a changed case that was skipped before doesn't come back after the first question",
+  "opening a lesson a topic without key points waits for a question of the tutor or of the person",
+  "one question from start to end right: the changed case, word for word, with a fresh count",
+  "one question from start to end first miss: the tutor's question stands there, try 2",
+  "one question from start to end second miss: the hint, try 3, and the file says so",
+  "one question from start to end the app's own \"Not yet.\" on try 1 shows the hint too, so the next answer is try 3",
+  "one question from start to end third miss: explained, then say it back, then the next part. The changed case waits",
+  "one question from start to end the hint button: try 3 at once, and nothing goes into the lesson",
+  "one question from start to end the explain button: a turn without words, at the try it was",
+  "one question from start to end unclear: no try used, remembered for this question only",
+  "one question from start to end a question of theirs: answered, and the open question comes back",
+  "one question from start to end the box for any question: nothing stands there yet, so the question at the end of the reply does",
+  "one question from start to end an objection offers to skip the question",
+  "one question from start to end the end of the last part: nothing more to ask",
+  "questions the tutor makes for a revision: the points of the first question of that part only",
+  "questions the tutor makes numbers that don't exist are left out, and none at all means every point",
+  "questions the tutor makes More: all points of the topic, no prepared hint, and it ends without a changed case",
+  "questions the tutor makes a topic without key points gets questions without points",
+  "the end of a topic Say it back is kept as it is and changes nothing",
+  "the end of a topic an event that doesn't fit is a fault of the app, never silently ignored",
+  "the end of a topic never changes the state it was given"
+ ],
+ "faults": [
+  {
+   "id": "13-hint-is-free",
+   "noticedBy": [
+    "one question from start to end the hint button: try 3 at once, and nothing goes into the lesson"
+   ],
+   "files": [
+    "tests/13-lesson.test.ts"
+   ]
+  }
+ ]
+}

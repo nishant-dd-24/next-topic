@@ -1,0 +1,54 @@
+{
+ "title": "Dates, times and money as words",
+ "files": [
+  "src/ui/format.ts"
+ ],
+ "testFiles": [
+  "tests/32-format.test.ts",
+  "tests/32-outside.test.ts",
+  "tests/32-states.test.ts"
+ ],
+ "tests": [
+  "days 2026-12-27 is today",
+  "days 2026-12-26 is yesterday",
+  "days 2026-12-25 is Friday",
+  "days 2026-12-21 is Monday",
+  "days 2026-12-20 is 20 December",
+  "days 2026-12-28 is 28 December",
+  "days 2025-12-14 is 14 December 2025",
+  "days 2027-12-01 is 1 December 2027",
+  "days in a sentence, as a date and as a heading",
+  "days months",
+  "moments, in the zone of the device the clock has 24 hours",
+  "moments, in the zone of the device what lies behind",
+  "moments, in the zone of the device what comes back",
+  "numbers measured money has two decimals, limits and estimates from one rupee on are whole",
+  "numbers time and seconds",
+  "numbers levels",
+  "texts that stand outside the page are the same ones Android's own: the name under the icon and the shortcuts",
+  "texts that stand outside the page are the same ones the page for a web view that is too old",
+  "the samples of all states there are 178, with the names of the list",
+  "the samples of all states each can be made in each look, and no text has an open place",
+  "the samples of all states one main button at most",
+  "texts fills in values and leaves nothing open",
+  "texts a value with braces or a dollar sign stays as it is",
+  "texts no text has a sign or a word that the rules forbid"
+ ],
+ "given": [
+  "tests/32-states.test.ts",
+  "tests/32-outside.test.ts"
+ ],
+ "faults": [
+  {
+   "id": "32-clock-of-london",
+   "noticedBy": [
+    "moments, in the zone of the device the clock has 24 hours"
+   ],
+   "files": [
+    "tests/32-format.test.ts",
+    "tests/32-outside.test.ts",
+    "tests/32-states.test.ts"
+   ]
+  }
+ ]
+}

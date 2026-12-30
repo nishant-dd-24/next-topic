@@ -1,0 +1,48 @@
+{
+ "title": "The laptop's script: verdicts, and the program itself",
+ "files": [
+  "tools/laptop/settle.ts",
+  "tools/phone.ts"
+ ],
+ "testFiles": [
+  "tests/28b-settle.test.ts"
+ ],
+ "tests": [
+  "settle stores marks as a verdict of the laptop, and the case is closed",
+  "settle an answer the tutor judged wrongly takes the place of a prepared one of its kind",
+  "settle a verdict that agrees with the tutor, a third try or a verdict without marks changes no test",
+  "settle a statement: no marks, and no example for the tutor",
+  "settle refuses an unknown lesson and writes nothing",
+  "settle refuses an unknown answer and writes nothing",
+  "settle refuses marks for another number of points and writes nothing",
+  "settle refuses a word where marks are needed and writes nothing",
+  "settle refuses no reason and writes nothing",
+  "the words in the terminal are read",
+  "the words in the terminal refuses []",
+  "the words in the terminal refuses [\"push\"]",
+  "the words in the terminal refuses [\"publish\",\"now\"]",
+  "the words in the terminal refuses [\"settle\"]",
+  "the words in the terminal refuses [\"settle\",\"k3f9wt\",\"3=good\",\"--why\",\"x\"]",
+  "the words in the terminal refuses [\"settle\",\"k3f9wt\",\"3=right\"]",
+  "the words in the terminal refuses [\"settle\",\"../x\",\"3=right\",\"--why\",\"x\"]",
+  "the words in the terminal refuses [\"settle\",\"k3f9wt\",\"3=1+ 2-\",\"3=1+ 2+\",\"--why\",\"x\"]",
+  "the words in the terminal refuses [\"settle\",\"k3f9wt\",\"3=1+\",\"--statement\",\"--why\",\"x\"]",
+  "the words in the terminal refuses [\"settle\",\"k3f9wt\",\"0=right\",\"--why\",\"x\"]",
+  "the words in the terminal refuses [\"settle\",\"k3f9wt\",\"3=right\",\"--why\"]",
+  "the program itself starts with Node alone, and without a command it prints the commands and ends with 1",
+  "the program itself says which file is missing or broken",
+  "the program itself check ends with 0 for a good list and with 1 for a bad one",
+  "the program itself a question that only the owner can answer stops it when nobody sits at the terminal"
+ ],
+ "faults": [
+  {
+   "id": "28b-no-reason-needed",
+   "noticedBy": [
+    "settle refuses no reason and writes nothing"
+   ],
+   "files": [
+    "tests/28b-settle.test.ts"
+   ]
+  }
+ ]
+}

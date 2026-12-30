@@ -1,0 +1,471 @@
+{
+ "lesson": {
+  "path": "phone/2026-12/27-0834-k3f9wt-1",
+  "file": {
+   "v": 1,
+   "kind": "lesson",
+   "code": "k3f9wt-1",
+   "topic": "os.vm.paging",
+   "where": "app",
+   "day": "2026-12-27",
+   "from": "2026-12-27T08:34:12+05:30",
+   "to": "2026-12-27T08:37:40+05:30",
+   "tutor": {
+    "model": "meta/muse-ember-1.1",
+    "thinking": "high"
+   },
+   "turns": [
+    {
+     "n": 1,
+     "at": "2026-12-27T08:35:02+05:30",
+     "asked": "A process using 4 GB calls fork ...",
+     "said": "the child gets the same pages as the parent",
+     "reply": "Not yet: \"the same pages\" is right, but it isn't finished. The child writes to one of them, so what must not happen to the parent?",
+     "about": "Copy-on-write",
+     "question": "first",
+     "key_id": "008645",
+     "try": 1,
+     "marks": "1+ 2- 3- 4-",
+     "result": "not yet",
+     "judged_by": "tutor",
+     "asked_again": 0,
+     "seems_wrong": false
+    },
+    {
+     "n": 2,
+     "at": "2026-12-27T08:37:21+05:30",
+     "asked": "The child writes to one of them, so what must not happen to the parent?",
+     "said": "it should not see the change, so it needs its own copy",
+     "reply": "Not yet.",
+     "about": "Copy-on-write",
+     "question": "first",
+     "key_id": "008645",
+     "try": 2,
+     "marks": "1+ 2- 3- 4+",
+     "result": "not yet",
+     "then_shown": "hint",
+     "judged_by": "tutor",
+     "asked_again": 0,
+     "seems_wrong": false,
+     "tutor": {
+      "model": "meta/muse-ember-1.1",
+      "thinking": "max"
+     }
+    }
+   ],
+   "stopped": "who notices the first write",
+   "used": {
+    "teach": {
+     "in": 5200,
+     "out": 2400,
+     "usd": 0.0012,
+     "estimated": false
+    }
+   }
+  }
+ },
+ "chatgpt lesson": {
+  "path": "phone/2026-12/28-1702-h7q2xn-1",
+  "file": {
+   "v": 1,
+   "kind": "lesson",
+   "code": "h7q2xn-1",
+   "topic": "os.vm.paging",
+   "where": "chatgpt",
+   "day": "2026-12-28",
+   "from": "2026-12-28T17:02:10+05:30",
+   "to": "2026-12-28T17:20:31+05:30",
+   "back": "pasted",
+   "keys": [
+    "008645",
+    "f60f7d"
+   ],
+   "turns": [
+    {
+     "n": 1,
+     "at": "2026-12-28T17:20:31+05:30",
+     "asked": "A process using 4 GB calls fork ...",
+     "said": "the pages are shared until one of them writes",
+     "question": "first",
+     "key_id": "008645",
+     "try": 1,
+     "chat_app": "asked again",
+     "result": "pasted",
+     "judged_by": "you"
+    }
+   ],
+   "pasted": "NOTES h7q2xn os.vm.paging\nAsked: A process using 4 GB calls fork ..."
+  }
+ },
+ "look": {
+  "path": "phone/2026-12/27-0849-k3f9wt-2-look",
+  "file": {
+   "v": 1,
+   "kind": "look",
+   "code": "k3f9wt-2-look",
+   "at": "2026-12-27T08:49:31+05:30",
+   "lesson": "k3f9wt-2",
+   "by": {
+    "model": "gemini-4-hydrogen",
+    "thinking": "high"
+   },
+   "judged": [
+    {
+     "n": 3,
+     "marks": "1+ 2+ 3- 4+",
+     "sure": true,
+     "why": "They never said what the write causes."
+    }
+   ],
+   "found": [
+    {
+     "n": 4,
+     "what": "wrong",
+     "quote": "The TLB copies the page when the child writes to it.",
+     "better": "The TLB only caches translations. The write causes a page fault, and the kernel copies the page.",
+     "why": "A TLB holds no pages.",
+     "sure": true
+    }
+   ],
+   "used": {
+    "look": {
+     "in": 3100,
+     "out": 1500,
+     "usd": 0,
+     "estimated": false
+    }
+   }
+  }
+ },
+ "settle": {
+  "path": "phone/2026-12/27-1820-s8d2hq",
+  "file": {
+   "v": 1,
+   "kind": "settle",
+   "code": "s8d2hq",
+   "at": "2026-12-27T18:20:44+05:30",
+   "lesson": "k3f9wt",
+   "n": 3,
+   "what": "answer",
+   "verdict": "right",
+   "by": "you",
+   "why": "I said it in the answer before"
+  }
+ },
+ "change edit": {
+  "path": "phone/2026-12/27-0851-p2x7mk",
+  "file": {
+   "v": 1,
+   "kind": "change",
+   "code": "p2x7mk",
+   "at": "2026-12-27T08:51:18+05:30",
+   "do": "edit",
+   "topic": "new-p2x7mk",
+   "was": {
+    "title": "dns"
+   },
+   "now": {
+    "title": "How DNS caching works",
+    "note": "came up in the gateway project"
+   }
+  }
+ },
+ "draft": {
+  "path": "phone/2026-12/27-1342-d8w3ra",
+  "file": {
+   "v": 1,
+   "kind": "draft",
+   "code": "d8w3ra",
+   "at": "2026-12-27T13:42:09+05:30",
+   "topic": "new-p2x7mk",
+   "by": {
+    "model": "gemini-4-hydrogen",
+    "thinking": "high"
+   },
+   "parts": [
+    {
+     "name": "Why ice floats",
+     "first": {
+      "ask": "Why is ice lighter than water?",
+      "key": [
+       "its molecules stand further apart"
+      ],
+      "key_id": "d81bf0",
+      "was": {},
+      "hide": [
+       "further apart"
+      ],
+      "hint": "think of what freezing does to the space between them"
+     },
+     "then": {
+      "ask": "What happens to a full bottle in the freezer?",
+      "key": [
+       "the water expands",
+       "it can burst"
+      ],
+      "key_id": "38fc95",
+      "was": {},
+      "hide": [
+       "expands",
+       "burst"
+      ],
+      "hint": "the same water needs more or less room?"
+     }
+    }
+   ],
+   "used": {
+    "draft": {
+     "in": 600,
+     "out": 2100,
+     "usd": 0,
+     "estimated": false
+    }
+   }
+  }
+ },
+ "models": {
+  "path": "phone/2026-12/27-1310-m4t7vz",
+  "file": {
+   "v": 1,
+   "kind": "models",
+   "code": "m4t7vz",
+   "at": "2026-12-27T13:10:27+05:30",
+   "services": {
+    "openrouter": {
+     "address": "https://openrouter.ai/api/v1",
+     "reports_cost": true
+    },
+    "google": {
+     "address": "https://generativelanguage.googleapis.com/v1beta/openai",
+     "reports_cost": false
+    }
+   },
+   "models": [
+    {
+     "name": "Muse Ember 1.1",
+     "at": "2026-12-27T13:10:27+05:30",
+     "service": "openrouter",
+     "model": "meta/muse-ember-1.1",
+     "mark": "paid",
+     "usd_per_million_in": 0.07,
+     "usd_per_million_out": 0.35,
+     "levels": [
+      "minimal",
+      "low",
+      "medium",
+      "high",
+      "xhigh",
+      "max"
+     ],
+     "thinking": "high",
+     "tried": {
+      "on": "2026-12-27",
+      "wrong_accepted": 2,
+      "right_refused": 1,
+      "hidden_words": 4
+     },
+     "tried_check": []
+    },
+    {
+     "name": "Gemini 4 Hydrogen",
+     "at": "2026-12-27T12:40:03+05:30",
+     "service": "google",
+     "model": "gemini-4-hydrogen",
+     "mark": "free",
+     "replies_a_day": null,
+     "resets": {
+      "at": "00:00",
+      "zone": "America/Los_Angeles"
+     },
+     "levels": [
+      "low",
+      "medium",
+      "high",
+      "xhigh"
+     ],
+     "thinking": "high",
+     "tried": null,
+     "tried_check": [
+      {
+       "thinking": "high",
+       "on": "2026-12-27",
+       "missed": 6,
+       "false_alarms": 1,
+       "gave_away_found": 6,
+       "passed": true
+      }
+     ]
+    }
+   ],
+   "teach": [
+    "Muse Ember 1.1",
+    "Gemini 4 Hydrogen"
+   ],
+   "check": "Gemini 4 Hydrogen",
+   "limit_inr": 500,
+   "inr_per_usd": 132
+  }
+ },
+ "lesson with three texts": {
+  "path": "laptop/2026-12/06-2010-w5n8cd-1",
+  "file": {
+   "v": 1,
+   "kind": "lesson",
+   "code": "w5n8cd-1",
+   "topic": "os.vm.paging",
+   "where": "app",
+   "day": "2026-12-06",
+   "from": "2026-12-06T20:10:00+05:30",
+   "to": "2026-12-06T20:19:30+05:30",
+   "tutor": {
+    "model": "meta/muse-ember-1.1",
+    "thinking": "high"
+   },
+   "turns": [
+    {
+     "n": 1,
+     "at": "2026-12-06T20:12:00+05:30",
+     "asked": "A process using 4 GB calls fork ...",
+     "said": "the parent's pages change too",
+     "reply": "Not yet: the parent keeps its view. Who could notice the write?",
+     "about": "Copy-on-write",
+     "question": "first",
+     "key_id": "008645",
+     "try": 1,
+     "marks": "1x 2- 3- 4-",
+     "result": "not yet",
+     "judged_by": "tutor",
+     "asked_again": 0,
+     "seems_wrong": false
+    },
+    {
+     "n": 2,
+     "at": "2026-12-06T20:15:00+05:30",
+     "asked": "Who could notice the write?",
+     "said": "",
+     "reply": "Here is how it works: both read the same page until one writes. Then the kernel steps in. Say it back.",
+     "about": "Copy-on-write",
+     "question": "first",
+     "key_id": "008645",
+     "try": 3,
+     "result": "explained",
+     "judged_by": "tutor",
+     "asked_again": 0,
+     "seems_wrong": false
+    },
+    {
+     "n": 3,
+     "at": "2026-12-06T20:19:00+05:30",
+     "asked": "Without looking: what is this about, in two sentences?",
+     "said": "fork shares pages. The first write copies one.",
+     "question": "topic",
+     "result": "said back",
+     "judged_by": "you"
+    }
+   ]
+  }
+ },
+ "change add": {
+  "path": "phone/2026-12/27-0850-t6r4xy",
+  "file": {
+   "v": 1,
+   "kind": "change",
+   "code": "t6r4xy",
+   "at": "2026-12-27T08:50:00+05:30",
+   "do": "add",
+   "topic": "new-t6r4xy",
+   "now": {
+    "title": "How DNS caching works",
+    "note": "",
+    "before": null
+   }
+  }
+ },
+ "change move": {
+  "path": "laptop/2026-12/27-0900-v7k3ma",
+  "file": {
+   "v": 1,
+   "kind": "change",
+   "code": "v7k3ma",
+   "at": "2026-12-27T09:00:00+05:30",
+   "do": "move",
+   "topic": "os.vm.paging",
+   "was": {
+    "before": null
+   },
+   "now": {
+    "before": "os.process.switching"
+   }
+  }
+ },
+ "change later": {
+  "path": "phone/2026-12/27-0901-b4c9dz",
+  "file": {
+   "v": 1,
+   "kind": "change",
+   "code": "b4c9dz",
+   "at": "2026-12-27T09:01:00+05:30",
+   "do": "later",
+   "topic": "os.vm.paging",
+   "until": "2027-01-26"
+  }
+ },
+ "change drop": {
+  "path": "phone/2026-12/27-0902-e5f6gh",
+  "file": {
+   "v": 1,
+   "kind": "change",
+   "code": "e5f6gh",
+   "at": "2026-12-27T09:02:00+05:30",
+   "do": "drop",
+   "topic": "os.vm.paging"
+  }
+ },
+ "change undo": {
+  "path": "phone/2026-12/27-0903-j7k8mn",
+  "file": {
+   "v": 1,
+   "kind": "change",
+   "code": "j7k8mn",
+   "at": "2026-12-27T09:03:00+05:30",
+   "do": "undo",
+   "of": "e5f6gh"
+  }
+ },
+ "change service": {
+  "path": "laptop/2026-12/27-0904-q2r3st",
+  "file": {
+   "v": 1,
+   "kind": "change",
+   "code": "q2r3st",
+   "at": "2026-12-27T09:04:00+05:30",
+   "do": "service",
+   "title": "AICredits",
+   "address": "https://aicredits.example/v1"
+  }
+ },
+ "change trust": {
+  "path": "phone/2026-12/29-0900-x4y5zb",
+  "file": {
+   "v": 1,
+   "kind": "change",
+   "code": "x4y5zb",
+   "at": "2026-12-29T09:00:00+05:30",
+   "do": "trust",
+   "model": "meta/muse-ember-1.1",
+   "role": "teach"
+  }
+ },
+ "change distrust": {
+  "path": "phone/2026-12/28-0900-x4y5za",
+  "file": {
+   "v": 1,
+   "kind": "change",
+   "code": "x4y5za",
+   "at": "2026-12-28T09:00:00+05:30",
+   "do": "distrust",
+   "model": "meta/muse-ember-1.1",
+   "role": "teach"
+  }
+ }
+}

@@ -1,0 +1,79 @@
+{
+ "title": "The tutor's marks, and drawings",
+ "files": [
+  "src/core/marks.ts",
+  "src/core/drawing.ts"
+ ],
+ "testFiles": [
+  "tests/08-marks.test.ts"
+ ],
+ "tests": [
+  "the last line is taken off and read",
+  "the last line knows ## right | none",
+  "the last line knows ##right",
+  "the last line knows ## Not yet | x",
+  "the last line knows ## explained |",
+  "the last line knows ## question | y",
+  "the last line knows ## objection",
+  "the last line reads the points of an own question",
+  "the last line forgives two spaces, commas and a minus that is really a dash",
+  "the last line forgives stars around it",
+  "the last line forgives a capital X",
+  "the last line forgives the same mark twice",
+  "the last line is missing: nothing there",
+  "the last line is missing: two different marks for one point",
+  "the last line is missing: marks in the middle only",
+  "the last line is missing: words between the marks",
+  "the last line is missing: an empty reply",
+  "the last line is missing: a made-up word",
+  "the last line counts only at the end, even if the person typed marks and the tutor repeats them",
+  "the last line hides thinking, a code fence and the drawing line",
+  "the last line takes a drawing out also behind the last line, and thinking that lost its beginning",
+  "the last line writes marks the way the files hold them",
+  "what the app makes of the marks every point: right",
+  "what the app makes of the marks one missing on try 1: not yet, with the tutor's question",
+  "what the app makes of the marks one missing on try 2: only \"Not yet.\" and the prepared hint",
+  "what the app makes of the marks try 2 without a prepared hint: the tutor's own hint stays",
+  "what the app makes of the marks one missing on try 3: explained",
+  "what the app makes of the marks a point without a mark counts as missing",
+  "what the app makes of the marks only plus and question marks: unclear, once",
+  "what the app makes of the marks a question mark beside a missing point is no reason to ask for other words",
+  "what the app makes of the marks asks again when the marks do not fit: all plus after \"Not yet\"",
+  "what the app makes of the marks asks again when the marks do not fit: a miss without \"Not yet\"",
+  "what the app makes of the marks asks again when the marks do not fit: a point that does not exist",
+  "what the app makes of the marks after asking again the marks count, with the app's own sentence",
+  "what the app makes of the marks no last line: once more, then the question stays open",
+  "what the app makes of the marks \"right\" without marks is not enough for a question with key points",
+  "what the app makes of the marks marks above the last key point are left out after asking again",
+  "what the app makes of the marks a reply without any words is asked for again",
+  "what the app makes of the marks a hidden word: once more, then \"Not yet.\" and the hint",
+  "what the app makes of the marks a hidden word in an answer that was right does not take the success away",
+  "what the app makes of the marks an explanation may use every word",
+  "what the app makes of the marks questions and objections use no try and lose no text",
+  "what the app makes of the marks a hidden word in an answer to a question of theirs is shown to nobody",
+  "what the app makes of the marks a hidden word while asking for other words is replaced by a plain request",
+  "what the app makes of the marks without key points one word is enough",
+  "what the app makes of the marks one word for a question with key points is understood too",
+  "drawing reads boxes and arrows",
+  "drawing gives none for nothing",
+  "drawing gives none for no arrow",
+  "drawing gives none for an empty box",
+  "drawing gives none for an arrow to itself",
+  "drawing gives none for a name of 21 signs",
+  "drawing gives none for seven boxes",
+  "drawing gives none for page code",
+  "drawing gives none for three in a row",
+  "drawing gives none for the same arrow twice"
+ ],
+ "faults": [
+  {
+   "id": "08-missing-is-there",
+   "noticedBy": [
+    "what the app makes of the marks a point without a mark counts as missing"
+   ],
+   "files": [
+    "tests/08-marks.test.ts"
+   ]
+  }
+ ]
+}

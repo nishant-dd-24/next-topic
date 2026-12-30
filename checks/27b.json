@@ -1,0 +1,64 @@
+{
+ "title": "The laptop's script: reading the list",
+ "files": [
+  "tools/laptop/list.ts"
+ ],
+ "testFiles": [
+  "tests/27b-list.test.ts"
+ ],
+ "tests": [
+  "a good list is read whole",
+  "a good list line ends of Windows make no difference",
+  "a good list what was published is read from the published commit, not from the folder",
+  "a good list before the first time nothing is published",
+  "lines of order.txt net.dns.lookup looks like an id: true",
+  "lines of order.txt new-aaaaa2 looks like an id: true",
+  "lines of order.txt x86-64.registers looks like an id: true",
+  "lines of order.txt How a lock works looks like an id: false",
+  "lines of order.txt recursion looks like an id: false",
+  "lines of order.txt tail-calls looks like an id: false",
+  "lines of order.txt Node.js looks like an id: false",
+  "lines of order.txt ids of topic files, ids of the syllabus and own words are fine",
+  "lines of order.txt an unknown id is a problem",
+  "lines of order.txt a code without a file is a problem",
+  "lines of order.txt a line twice is a problem",
+  "lines of order.txt long own words is a problem",
+  "lines of order.txt a topic with questions whose file is gone: fine without its line, a problem with it",
+  "names that changed the old name in order.txt means the new one, and the questions are compared with those of the old one",
+  "names that changed a name that changed twice leads straight to the present one",
+  "names that changed formerly names a topic that is still there: a problem",
+  "names that changed formerly names itself: a problem",
+  "names that changed formerly stands in two files: a problem",
+  "names that changed the old and the new name both in order.txt",
+  "what is wrong is named, all of it at once a broken topic file",
+  "what is wrong is named, all of it at once a topic file under another name",
+  "what is wrong is named, all of it at once a changed key point without a was line",
+  "what is wrong is named, all of it at once checked without questions",
+  "what is wrong is named, all of it at once empty rules",
+  "what is wrong is named, all of it at once rules that are too long",
+  "what is wrong is named, all of it at once a missing file",
+  "what is wrong is named, all of it at once a spoiled test of the tutor",
+  "what is wrong is named, all of it at once a spoiled test of the checker",
+  "what is wrong is named, all of it at once a file that doesn't belong there",
+  "what is wrong is named, all of it at once dates that make no sense",
+  "what is wrong is named, all of it at once dates that end before they begin",
+  "what is wrong is named, all of it at once a syllabus table with other columns",
+  "what is wrong is named, all of it at once no table and no program for the dates: two problems, no crash",
+  "what is wrong is named, all of it at once a topic it needs that doesn't exist is worth a look, but no problem",
+  "the lessons new ones and old ones, all with their texts",
+  "the lessons one that can't be read is left out and named",
+  "the lessons one that was read before and can't be read now is a problem, because the history would lose it",
+  "the lessons a second file with an answer that exists already is worth a look"
+ ],
+ "faults": [
+  {
+   "id": "27b-problems-swallowed",
+   "noticedBy": [
+    "lines of order.txt an unknown id is a problem"
+   ],
+   "files": [
+    "tests/27b-list.test.ts"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,56 @@
+{
+ "title": "Asking until there is a reply",
+ "files": [
+  "src/app/asking.ts"
+ ],
+ "testFiles": [
+  "tests/25c-asking.test.ts"
+ ],
+ "tests": [
+  "one request takes the key at that moment, and says what it cost",
+  "one request AI_KEY pauses the model",
+  "one request AI_NO_MODEL pauses the model",
+  "one request AI_CREDIT pauses the model",
+  "one request AI_DOWN pauses the model",
+  "one request AI_BUSY pauses the model",
+  "one request OFFLINE pauses nothing",
+  "one request AI_TIMEOUT pauses nothing",
+  "one request AI_CUT_OFF pauses nothing",
+  "one request AI_EMPTY pauses nothing",
+  "one request AI_REFUSED pauses nothing",
+  "one request AI_LEVEL pauses nothing",
+  "one request AI_ADDRESS pauses nothing",
+  "one request the day is used up: until the day of the service ends",
+  "one request busy three times in a row counts as a used-up day, a good reply in between begins again",
+  "one request a free model that charges is stopped, and its reply still counts",
+  "one request counts requests to free models by what shares a limit, and begins again when the day ends",
+  "one request measures the wait and the cost of each level",
+  "one request something unexpected is an error, never a crash",
+  "what the choice is based on keys, pauses, the answers of today, and the chosen one above all others",
+  "what the choice is based on the limit counts what the open part cost already",
+  "what the choice is based on a chosen level counts only for its model, and only if the model has it",
+  "what the choice is based on a refused level leaves the list, and the last one stays",
+  "asking until a reply can be used a good reply at once",
+  "asking until a reply can be used one that can't be used is asked again with the reason, once",
+  "asking until a reply can be used a refusal goes to the next model, which gets the plain question",
+  "asking until a reply can be used never more than three, counted over an answer that goes on",
+  "asking until a reply can be used AI_TIMEOUT: only the person may ask again",
+  "asking until a reply can be used AI_CUT_OFF: only the person may ask again",
+  "asking until a reply can be used AI_EMPTY: only the person may ask again",
+  "asking until a reply can be used AI_ADDRESS: only the person may ask again",
+  "asking until a reply can be used no signal: waits, and asks nobody else",
+  "asking until a reply can be used down to a paid one only after a yes, and nobody left is said",
+  "asking until a reply can be used stopped by the person: the cost is counted, and nothing else goes out"
+ ],
+ "faults": [
+  {
+   "id": "25c-limit-forgotten",
+   "noticedBy": [
+    "what the choice is based on the limit counts what the open part cost already"
+   ],
+   "files": [
+    "tests/25c-asking.test.ts"
+   ]
+  }
+ ]
+}

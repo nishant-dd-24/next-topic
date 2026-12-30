@@ -1,0 +1,37 @@
+{
+ "title": "Moving about, and the lesson",
+ "files": [
+  "src/ui/driver.ts"
+ ],
+ "testFiles": [
+  "tests/38-lesson-taps.test.ts"
+ ],
+ "tests": [
+  "from Now into a lesson the first question stands on Now, and what is typed there goes along",
+  "from Now into a lesson another topic can take the first place",
+  "from Now into a lesson a miss: the tutor's question is the large one, the prepared one folds, and the quoted words are marked",
+  "from Now into a lesson the hint, the explanation and saying it back",
+  "after a right answer the result stays until Next question, then the new case, then the part is told, then the end",
+  "after a right answer a break after 45 minutes, only between two questions",
+  "Undo a skipped question comes back",
+  "Undo a reply is marked as wrong, and not after all. The message goes after ten seconds",
+  "when something is in the way waiting is counted, and after 20 seconds there are two ways",
+  "when something is in the way AI_TIMEOUT",
+  "when something is in the way AI_CUT_OFF",
+  "when something is in the way no signal: the answer waits, and goes out when signal is back",
+  "when something is in the way a refused key: the next model answers and says so",
+  "when something is in the way without any key: another chat app is the main button",
+  "when something is in the way too long: grey, with the number of characters",
+  "model and level the sheet has what each costs, and Next reply counts for one",
+  "model and level From now on changes the order and the level",
+  "Back sheet, page, Now, and out without closing",
+  "Back the screen stays on in a lesson, for five minutes after the last touch",
+  "ask something else a short lesson follows, and one tap keeps it as a topic",
+  "after a while the app was closed while typing, and hours later the question stands again with the last answers",
+  "a quick check three topics, one question each, then the end",
+  "when the app is opened by something Ask something else, and Carry on",
+  "when the app is opened by something nothing here ever rejects: an error is a sentence",
+  "when the app is opened by something what goes wrong outside is said as well"
+ ],
+ "faults": []
+}

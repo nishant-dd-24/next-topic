@@ -1,0 +1,18 @@
+{
+ "title": "Break, corrections, practice, sharing",
+ "files": [
+  "src/ui/show/learn.ts"
+ ],
+ "testFiles": [
+  "tests/36b-around-lessons.test.ts"
+ ],
+ "tests": [
+  "the break and corrections first in their own words, then three ways on",
+  "the break and corrections a quick check ends with the new dates",
+  "the break and corrections one page for each kind, before and after it is decided",
+  "from memory, sharing, other chat apps practice",
+  "from memory, sharing, other chat apps sharing",
+  "from memory, sharing, other chat apps another chat app"
+ ],
+ "faults": []
+}

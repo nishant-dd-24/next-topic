@@ -1,0 +1,70 @@
+{
+ "title": "History without texts",
+ "files": [
+  "src/core/history.ts"
+ ],
+ "testFiles": [
+  "tests/06-files.test.ts"
+ ],
+ "tests": [
+  "files under lessons/ reads the sample: lesson",
+  "files under lessons/ reads the sample: chatgpt lesson",
+  "files under lessons/ reads the sample: look",
+  "files under lessons/ reads the sample: settle",
+  "files under lessons/ reads the sample: change edit",
+  "files under lessons/ reads the sample: draft",
+  "files under lessons/ reads the sample: models",
+  "files under lessons/ reads the sample: lesson with three texts",
+  "files under lessons/ reads the sample: change add",
+  "files under lessons/ reads the sample: change move",
+  "files under lessons/ reads the sample: change later",
+  "files under lessons/ reads the sample: change drop",
+  "files under lessons/ reads the sample: change undo",
+  "files under lessons/ reads the sample: change service",
+  "files under lessons/ reads the sample: change trust",
+  "files under lessons/ reads the sample: change distrust",
+  "files under lessons/ keeps a file from a newer app, without counting it",
+  "files under lessons/ leaves out a file from the future until that day",
+  "files under lessons/ refuses a name that does not fit: another folder",
+  "files under lessons/ refuses a name that does not fit: a way out",
+  "files under lessons/ refuses a name that does not fit: another code",
+  "files under lessons/ refuses a name that does not fit: another month",
+  "files under lessons/ refuses a name that does not fit: another day",
+  "files under lessons/ refuses a name that does not fit: another writer",
+  "files under lessons/ refuses a correction that claims to come from the laptop",
+  "files under lessons/ refuses a lesson with no version",
+  "files under lessons/ refuses a lesson with a version that is text",
+  "files under lessons/ refuses a lesson with a list",
+  "files under lessons/ refuses a lesson with nothing",
+  "files under lessons/ refuses a lesson with an impossible day",
+  "files under lessons/ refuses a lesson with a time without a zone",
+  "files under lessons/ refuses a lesson with a try of 4",
+  "files under lessons/ refuses a lesson with an unknown result",
+  "files under lessons/ refuses a lesson with marks in other words",
+  "files under lessons/ names the place of a fault, never what stands there",
+  "files under lessons/ refuses broken and giant files without failing",
+  "files under lessons/ cleans the texts on the way in",
+  "files under list/ are read",
+  "files under list/ are refused when they are broken or newer",
+  "history keeps every answer without its texts",
+  "history keeps the three texts that the tutor needs later",
+  "history keeps the answers of a pasted lesson, not the pasted text",
+  "history keeps the marks and the cost of a second look",
+  "history only names what phone.ts has worked in",
+  "history keeps distrust, trust, undo and the model list whole",
+  "history keeps every other field, and a correction without its reason",
+  "history is read by the same function as the lessons",
+  "history one broken entry does not spoil the month"
+ ],
+ "faults": [
+  {
+   "id": "06-forgets-the-hint",
+   "noticedBy": [
+    "history keeps every answer without its texts"
+   ],
+   "files": [
+    "tests/06-files.test.ts"
+   ]
+  }
+ ]
+}

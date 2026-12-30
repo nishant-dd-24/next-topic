@@ -1,0 +1,62 @@
+{
+ "title": "Fingerprints, topic files and order.txt",
+ "files": [
+  "src/core/keyid.ts",
+  "src/core/topicfile.ts"
+ ],
+ "testFiles": [
+  "tests/07-topicfile.test.ts"
+ ],
+ "tests": [
+  "fingerprint is the one in the design",
+  "topic file reads a good file",
+  "topic file writes it back word for word",
+  "topic file reads Windows line ends, comments and a topic that needs nothing",
+  "topic file a topic without questions has only its first five lines",
+  "topic file knows a draft and an old name",
+  "topic file refuses: no hint",
+  "topic file refuses: no changed case",
+  "topic file refuses: empty key",
+  "topic file refuses: unknown line",
+  "topic file refuses: hidden word in its question",
+  "topic file refuses: hidden word in its hint",
+  "topic file refuses: hidden word in the changed case",
+  "topic file refuses: changed case repeats the question",
+  "topic file refuses: bad identifier",
+  "topic file refuses: bad was line",
+  "topic file refuses: was names the present version",
+  "topic file refuses the same question in two parts",
+  "changed key points are refused until a was line says what became of the old version",
+  "changed key points are accepted with the word reworded",
+  "changed key points are accepted with the word wrong",
+  "changed key points may not lose an older version on the way",
+  "changed key points need no line for a new hint, new hidden words or a new name",
+  "changed key points mention a part that is gone",
+  "draft from a model is read with the same code",
+  "draft from a model may stand in a code block, but not have talk around it",
+  "draft from a model is refused when the topic has that question already, or a line is missing",
+  "order.txt is read and written",
+  "order.txt refuses the same line twice"
+ ],
+ "faults": [
+  {
+   "id": "07-change-unnoticed",
+   "noticedBy": [
+    "changed key points are refused until a was line says what became of the old version",
+    "changed key points may not lose an older version on the way"
+   ],
+   "files": [
+    "tests/07-topicfile.test.ts"
+   ]
+  },
+  {
+   "id": "07-points-dont-count",
+   "noticedBy": [
+    "fingerprint is the one in the design"
+   ],
+   "files": [
+    "tests/07-topicfile.test.ts"
+   ]
+  }
+ ]
+}

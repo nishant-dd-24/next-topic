@@ -1,0 +1,9 @@
+{
+ "title": "The whole app in Chrome, with made-up services",
+ "files": [
+  "tools/ui/whole.mjs"
+ ],
+ "testFiles": [],
+ "tests": [],
+ "faults": []
+}

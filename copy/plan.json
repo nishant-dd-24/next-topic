@@ -1,0 +1,38 @@
+{
+  "one": {
+    "topic": "1 topic",
+    "read": "1 answer read",
+    "notSent": "1 answer not sent yet",
+    "notLoaded": "1 lesson not loaded yet",
+    "refused": "GitHub refused the token. 1 lesson is safe here.",
+    "refusedNone": "GitHub refused the token.",
+    "newDate": "1 topic has a new date.",
+    "back": "1 part comes back, 3 days after its lesson",
+    "backNone": "Its judgements don't count any more",
+    "over": "1 character over the limit of 2,000. Shorten it, and nothing gets lost.",
+    "left": "1 character left"
+  },
+  "more": {
+    "teaches": "{model} teaches, {used} of {limit}",
+    "price": "A price in dollars, like 1.25",
+    "perDay": "A whole number, or leave it empty",
+    "resets": "A time like 05:30, or leave it empty",
+    "id": "Type the model's identifier first",
+    "limit": "A whole number of rupees, at most 100,000",
+    "keyFirst": "There is no key for this service yet",
+    "lastSent": "Last sent {when}",
+    "goesOn": "Goes on at {time}. Today's free replies are used up.",
+    "noReply": "No usable reply came. Try once more.",
+    "noVoice": "There is no English voice on this device"
+  },
+  "drawn": {
+    "parts": "{n} parts: {list}",
+    "f": "without help",
+    "h": "with help",
+    "o": "open",
+    "e": "not yet",
+    "s": "skipped",
+    "leads": "{a} leads to {b}",
+    "to": "{a} to {b}"
+  }
+}

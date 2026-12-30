@@ -1,0 +1,10 @@
+{
+ "title": "All 178 screens in a browser",
+ "files": [
+  "src/ui/parts.tsx",
+  "src/ui/screen.tsx"
+ ],
+ "testFiles": [],
+ "tests": [],
+ "faults": []
+}

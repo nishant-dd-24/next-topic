@@ -1,0 +1,39 @@
+{
+ "title": "Background work",
+ "files": [
+  "src/app/jobs.ts"
+ ],
+ "testFiles": [
+  "tests/26-jobs.test.ts"
+ ],
+ "tests": [
+  "the second look reads the oldest unchecked lesson and writes a file of its own",
+  "the second look a line is missing: it asks once more for that answer alone, then keeps what it has",
+  "the second look nobody checks who hasn't passed, and no model checks itself",
+  "the second look lessons without anything to judge need no look, and those older than seven days belong to the laptop",
+  "the second look gets what they had said in the part before, and only the question's own points",
+  "the second look an answer that is of no use costs a try, a used-up day doesn't",
+  "the second look a paid checker stops at the limit",
+  "the second look only the device that taught asks for it",
+  "limits waits while the person waits for a reply",
+  "limits the day is used up: nothing more until midnight in California",
+  "limits the third \"too many requests\" in a row counts as a used-up day",
+  "limits knows what is left when the limit is known",
+  "the test of the checker 16 requests, one at a time, goes on after a used-up day, and then the model may check",
+  "the test of the checker its requests have the form of a real check",
+  "drafts prepares the next topic when fewer than three are waiting, at most three a day, and throws bad ones away",
+  "drafts three on one day, bad ones included, then no more until tomorrow",
+  "drafts only a free model writes drafts"
+ ],
+ "faults": [
+  {
+   "id": "26-pushes-in",
+   "noticedBy": [
+    "limits waits while the person waits for a reply"
+   ],
+   "files": [
+    "tests/26-jobs.test.ts"
+   ]
+  }
+ ]
+}

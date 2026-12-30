@@ -1,0 +1,44 @@
+name: apk
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: .nvmrc
+      - uses: actions/setup-java@b843ebf9b913146b38da2eaa7aeddf76074ae1ad # v6.1.0
+        with:
+          distribution: temurin
+          java-version: '21'
+      - run: npm ci --ignore-scripts
+      - name: Build the page with the commit inside it
+        run: npx vite build
+        env:
+          BUILD_ID: ${{ github.sha }}
+      - run: npx cap sync android
+      - name: Build without a signature
+        working-directory: android
+        run: ./gradlew assembleRelease assembleDebug --no-daemon --stacktrace
+      - name: Check the file as the laptop will
+        run: |
+          . ./version.properties
+          python3 -I tools/check_apk.py android/app/build/outputs/apk/release/app-release-unsigned.apk \
+            --commit "$GITHUB_SHA" --code "$code" --name "$name"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: apk-${{ github.sha }}
+          path: |
+            android/app/build/outputs/apk/release/app-release-unsigned.apk
+            android/app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
+          retention-days: 30

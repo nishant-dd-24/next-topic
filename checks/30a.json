@@ -1,0 +1,31 @@
+{
+ "title": "Practice from memory, and another chat app",
+ "files": [
+  "src/app/practice.ts"
+ ],
+ "testFiles": [
+  "tests/30a-practice.test.ts"
+ ],
+ "tests": [
+  "practice from memory has the prepared questions, and one tap writes the own judgement",
+  "which cards only parts that are due, when one is",
+  "which cards a question of the tutor becomes the changed case, and a part with nothing left to ask has no card",
+  "which cards an unknown topic has none",
+  "another chat app the prompt goes out with a code, and the notes come home",
+  "another chat app notes with an unknown code are matched by the topic, others wait for the weekly step",
+  "another chat app without notes one tap keeps the place, and \"Didn't start\" writes nothing",
+  "another chat app the prompt says what they got and what is open, and no code is used twice",
+  "another chat app notes can't pretend to belong to a lesson of the app"
+ ],
+ "faults": [
+  {
+   "id": "30a-hint-is-free",
+   "noticedBy": [
+    "practice from memory has the prepared questions, and one tap writes the own judgement"
+   ],
+   "files": [
+    "tests/30a-practice.test.ts"
+   ]
+  }
+ ]
+}

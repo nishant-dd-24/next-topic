@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut
+        android:shortcutId="carry-on"
+        android:enabled="true"
+        android:icon="@mipmap/shortcut_carry_on"
+        android:shortcutLongLabel="@string/shortcut_carry_on_long"
+        android:shortcutShortLabel="@string/shortcut_carry_on">
+        <intent
+            android:action="app.nexttopic.personal.CARRY_ON"
+            android:targetClass="app.nexttopic.personal.MainActivity"
+            android:targetPackage="app.nexttopic.personal" />
+    </shortcut>
+    <shortcut
+        android:shortcutId="ask"
+        android:enabled="true"
+        android:icon="@mipmap/shortcut_ask"
+        android:shortcutLongLabel="@string/shortcut_ask_long"
+        android:shortcutShortLabel="@string/shortcut_ask">
+        <intent
+            android:action="app.nexttopic.personal.ASK"
+            android:targetClass="app.nexttopic.personal.MainActivity"
+            android:targetPackage="app.nexttopic.personal" />
+    </shortcut>
+</shortcuts>

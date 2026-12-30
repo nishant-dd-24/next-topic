@@ -1,0 +1,741 @@
+=== now: first start
+now id="now" key="now" name="Numbers with a point" parts="ee" question="A program adds 0.1 and 0.2 and compares the sum with 0.3. Why does the comparison fail, although the sum looks right when you print it with two decimals?" why="Three topics to start with" quick=false
+  notice: notice words="Nobody checks your answers yet. Connect a tutor, or judge them yourself." plain=true
+    acts:
+      act label="Connect" -> go to=(page="keys")
+  others:
+    topic="start.data.hashtable" name="Hash tables" why="New. Next in Data structures."
+    topic="start.net.loading" name="Loading a web page" why="New. Next in Networks."
+  box: box key="now start.numbers.floats" field="answer" value="" place="Answer roughly, or ask back"
+  menu: -> menu
+=== now: keys, not connected
+now id="now" key="now" name="Numbers with a point" parts="ee" question="A program adds 0.1 and 0.2 and compares the sum with 0.3. Why does the comparison fail, although the sum looks right when you print it with two decimals?" why="Three topics to start with" quick=false
+  others:
+    topic="start.data.hashtable" name="Hash tables" why="New. Next in Data structures."
+    topic="start.net.loading" name="Loading a web page" why="New. Next in Networks."
+  box: box key="now start.numbers.floats" field="answer" value="" place="Answer roughly, or ask back"
+  menu: -> menu
+=== now: three things look wrong
+now id="now" key="now" name="Paging and page faults" parts="ooe" question="A program reads a page that is not in memory. What happens first?" quick=false
+  notice: notice words="3 things from this morning look wrong"
+    acts:
+      act label="See them" -> go to=(page="fixes")
+  others:
+    topic="net.tcp" name="The TCP handshake" why="Due since Friday. Last time you needed help."
+    topic="new-ccccc3" name="Why VLANs exist" why="New. You added it on Friday."
+  box: box key="now os.paging" field="answer" value="" place="Answer roughly, or ask back"
+  menu: -> menu
+=== now: one thing looks wrong
+now id="now" key="now" name="Paging and page faults" parts="ooe" question="A program reads a page that is not in memory. What happens first?" quick=false
+  notice: notice words="One thing from this morning looks wrong"
+    acts:
+      act label="See it" -> go to=(page="fix" lesson="aaaaa5" n=3 kind="refused")
+  others:
+    topic="net.tcp" name="The TCP handshake" why="Due since Friday. Last time you needed help."
+    topic="new-ccccc3" name="Why VLANs exist" why="New. You added it on Friday."
+  box: box key="now os.paging" field="answer" value="" place="Answer roughly, or ask back"
+  menu: -> menu
+=== now: nothing wrong
+now id="now" key="now" name="Paging and page faults" parts="ooe" question="A program reads a page that is not in memory. What happens first?" quick=false
+  others:
+    topic="net.tcp" name="The TCP handshake" why="Due since Friday. Last time you needed help."
+    topic="new-ccccc3" name="Why VLANs exist" why="New. You added it on Friday."
+  box: box key="now os.paging" field="answer" value="" place="Answer roughly, or ask back"
+  menu: -> menu
+=== now: another topic in the first place
+now id="now" key="now" name="The TCP handshake" parts="hf" question="What happens when the third one is lost?" why="Due since Friday. Last time you needed help." quick=false
+  others:
+    topic="os.paging" name="Paging and page faults" why="Open"
+    topic="new-ccccc3" name="Why VLANs exist" why="New. You added it on Friday."
+  box: box key="now net.tcp" field="answer" value="" place="Answer roughly, or ask back"
+  menu: -> menu
+=== now: a topic without questions in the first place
+now id="now" key="now" name="Why VLANs exist" parts="" why="New. You added it on Friday." quick=false
+  others:
+    topic="os.paging" name="Paging and page faults" why="Open"
+    topic="net.tcp" name="The TCP handshake" why="Due since Friday. Last time you needed help."
+  box: choices
+    kids:
+      btn label="Start" -> open lesson topic="new-ccccc3" how="lesson"
+  menu: -> menu
+=== now: quick check offered
+now id="now" key="now" name="Paging and page faults" parts="ooe" question="A program reads a page that is not in memory. What happens first?" quick=true
+  others:
+    topic="net.tcp" name="The TCP handshake" why="Due since Friday. Last time you needed help."
+    topic="new-ccccc3" name="Why VLANs exist" why="New. You added it on Friday."
+  box: box key="now os.paging" field="answer" value="" place="Answer roughly, or ask back"
+  menu: -> menu
+=== now: all candidates were shown
+now id="now" key="now" name="Paging and page faults" parts="ooe" question="A program reads a page that is not in memory. What happens first?" quick=false others=null
+  box: box key="now os.paging" field="answer" value="" place="Answer roughly, or ask back"
+  menu: -> menu
+=== now: nothing on the list
+page id="now" key="now" tab="now"
+  top: open name=""
+    menu: -> menu
+  body:
+    push
+      kids:
+        empty head="Your list is empty" words="Add the first thing you want to understand. One question about it follows at once."
+          kids:
+            btn label="Add a topic" -> go to=(page="topics" list="mine")
+  foot: box key="ask" field="answer" value="" place="Ask anything"
+=== now: the list is on its way
+page id="now" key="now" tab="now" still=true
+  top: open name=""
+    menu: -> menu
+  body:
+    empty head="Loading your list from GitHub" words="Suggestions follow once all lessons are here, so nothing you already know comes up as new."
+      kids: nothing
+    bones count=3
+=== now: the money is used
+now id="now" key="now" name="Paging and page faults" parts="ooe" question="A program reads a page that is not in memory. What happens first?" quick=false
+  notice: notice words="This month's ₹500 is used. The other app costs nothing."
+    acts: nothing
+  others:
+    topic="net.tcp" name="The TCP handshake" why="Due since Friday. Last time you needed help."
+    topic="new-ccccc3" name="Why VLANs exist" why="New. You added it on Friday."
+  box: box key="now os.paging" field="answer" value="" place="Answer roughly, or ask back"
+    left: act label="Practise from memory" -> go to=(page="practise" topic=null)
+    right: btn label="Go on in another chat app" -> other app topic="os.paging"
+  menu: -> menu
+=== now: no signal
+now id="now" key="now" name="Paging and page faults" parts="ooe" question="A program reads a page that is not in memory. What happens first?" quick=false
+  notice: notice words="No signal. Your answers are saved here and go out later."
+    acts: nothing
+  others:
+    topic="net.tcp" name="The TCP handshake" why="Due since Friday. Last time you needed help."
+    topic="new-ccccc3" name="Why VLANs exist" why="New. You added it on Friday."
+  box: box key="now os.paging" field="answer" value="" place="Answer roughly, or ask back"
+    left: act label="Practise from memory" -> go to=(page="practise" topic=null)
+  menu: -> menu
+=== now: carry on
+now id="now" key="now" name="Numbers with a point" parts="oe" question="What does the machine keep?" why="Today you wrote “too few decimals”" quick=false
+  others:
+    topic="start.data.hashtable" name="Hash tables" why="New. Next in Data structures."
+    topic="start.net.loading" name="Loading a web page" why="New. Next in Networks."
+  box: box key="now start.numbers.floats" field="answer" value="half a sen" place="Answer roughly, or ask back"
+  menu: -> menu
+=== lesson: first question
+lesson id="lesson" key="lesson start.numbers.floats 0" title="Part 1 of 2" parts="ee" main_open=false question="A program adds 0.1 and 0.2 and compares the sum with 0.3. Why does the comparison fail, although the sum looks right when you print it with two decimals?"
+  turns: nothing
+  menu: -> menu
+  foot: box key="answer start.numbers.floats 0 0" field="answer" value="" place="Answer roughly, or ask back"
+    left: act label="Hint" small="Back in 3 days" title="A right answer after it counts as with help. It comes back in 3 days instead of 14." -> hint
+=== lesson: something is typed
+lesson id="lesson" key="lesson start.numbers.floats 0" title="Part 1 of 2" parts="ee" main_open=false question="A program adds 0.1 and 0.2 and compares the sum with 0.3. Why does the comparison fail, although the sum looks right when you print it with two decimals?"
+  turns: nothing
+  menu: -> menu
+  foot: box key="answer start.numbers.floats 0 0" field="answer" value="too few" place="Answer roughly, or ask back"
+    left: act label="Hint" -> hint
+    right: btn label="Check my answer" -> send
+=== lesson: 120 characters left
+lesson id="lesson" key="lesson start.numbers.floats 0" title="Part 1 of 2" parts="ee" main_open=false question="A program adds 0.1 and 0.2 and compares the sum with 0.3. Why does the comparison fail, although the sum looks right when you print it with two decimals?"
+  turns: nothing
+  menu: -> menu
+  foot: box key="answer start.numbers.floats 0 0" field="answer" value="xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx... 1880 characters" place="Answer roughly, or ask back" note="120 characters left" calm=true
+    left: act label="Hint" -> hint
+    right: btn label="Check my answer" -> send
+=== lesson: 79 characters too many
+lesson id="lesson" key="lesson start.numbers.floats 0" title="Part 1 of 2" parts="ee" main_open=false question="A program adds 0.1 and 0.2 and compares the sum with 0.3. Why does the comparison fail, although the sum looks right when you print it with two decimals?"
+  turns: nothing
+  menu: -> menu
+  foot: box key="answer start.numbers.floats 0 0" field="answer" value="xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx... 2079 characters" place="Answer roughly, or ask back" note="79 characters over the limit of 2,000. Shorten it, and nothing gets lost."
+    left: act label="Hint" -> hint
+    right: btn label="Check my answer" off=true -> send
+=== lesson: not yet
+lesson id="lesson" key="lesson start.numbers.floats 0" title="Part 1 of 2" parts="oe" main_open=false main="A program adds 0.1 and 0.2 and compares the sum with 0.3. Why does the comparison fail, although the sum looks right when you print it with two decimals?" question="What does the machine keep?"
+  turns:
+    turn
+      kids:
+        mine said="too few decimals" quoted="too few decimals"
+        reply words="Not yet. "too few decimals" isn't the reason."
+  menu: -> menu
+  foot: box key="answer start.numbers.floats 0 1" field="answer" value="" place="Answer roughly, or ask back"
+    left: act label="Hint" small="Back in 3 days" title="A right answer after it counts as with help. It comes back in 3 days instead of 14." -> hint
+=== lesson: not yet, the first question unfolded
+lesson id="lesson" key="lesson start.numbers.floats 0" title="Part 1 of 2" parts="oe" main_open=true main="A program adds 0.1 and 0.2 and compares the sum with 0.3. Why does the comparison fail, although the sum looks right when you print it with two decimals?" question="What does the machine keep?"
+  turns:
+    turn
+      kids:
+        mine said="too few decimals" quoted="too few decimals"
+        reply words="Not yet. "too few decimals" isn't the reason."
+  menu: -> menu
+  foot: box key="answer start.numbers.floats 0 1" field="answer" value="" place="Answer roughly, or ask back"
+    left: act label="Hint" small="Back in 3 days" title="A right answer after it counts as with help. It comes back in 3 days instead of 14." -> hint
+=== lesson: one earlier answer
+lesson id="lesson" key="lesson start.numbers.floats 0" title="Part 1 of 2" parts="oe" main_open=false main="A program adds 0.1 and 0.2 and compares the sum with 0.3. Why does the comparison fail, although the sum looks right when you print it with two decimals?" question="in which number system does the machine keep the two values?" kind="Hint"
+  turns:
+    act label="Earlier: 1 answer" -> earlier open=true
+    turn
+      kids:
+        mine said="binary digits"
+        reply words="Not yet."
+    turn
+      kids:
+        mine said="how long is a number"
+        reply words="Sixty-four digits in all. So what happens to the rest of 0.1?" read=true
+  menu: -> menu
+  foot: box key="answer start.numbers.floats 0 3" field="answer" value="" place="Answer roughly, or ask back"
+    left: act label="Explain" -> explain
+=== lesson: one earlier answer, unfolded
+lesson id="lesson" key="lesson start.numbers.floats 0" title="Part 1 of 2" parts="oe" main_open=false main="A program adds 0.1 and 0.2 and compares the sum with 0.3. Why does the comparison fail, although the sum looks right when you print it with two decimals?" question="in which number system does the machine keep the two values?" kind="Hint"
+  turns:
+    act label="Hide earlier answers" -> earlier open=false
+    turn
+      kids:
+        mine said="too few decimals" quoted="too few decimals"
+        reply words="Not yet. "too few decimals" isn't the reason. What does the machine keep?"
+    turn
+      kids:
+        mine said="binary digits"
+        reply words="Not yet."
+    turn
+      kids:
+        mine said="how long is a number"
+        reply words="Sixty-four digits in all. So what happens to the rest of 0.1?" read=true
+  menu: -> menu
+  foot: box key="answer start.numbers.floats 0 3" field="answer" value="" place="Answer roughly, or ask back"
+    left: act label="Explain" -> explain
+=== lesson: right, the result still stands there
+lesson id="lesson" key="lesson start.numbers.floats 0" title="Part 1 of 2" parts="oe" main_open=false main="A program adds 0.1 and 0.2 and compares the sum with 0.3. Why does the comparison fail, although the sum looks right when you print it with two decimals?"
+  turns:
+    act label="Earlier: 2 answers" -> earlier open=true
+    turn
+      kids:
+        mine said="how long is a number"
+        reply words="Sixty-four digits in all. So what happens to the rest of 0.1?" read=true
+    turn
+      kids:
+        mine said="no, so the nearest value is kept"
+        reply words="Right. The nearest value is kept." read=true
+  menu: -> menu
+  foot: choices
+    kids:
+      btn label="Next question" -> next
+=== lesson: the new case
+lesson id="lesson" key="lesson start.numbers.floats 1" title="Part 1 of 2" parts="oe" main_open=false question="Why does the same comparison succeed for 0.5 plus 0.25 and 0.75?" kind="The same idea, in a new case"
+  turns: nothing
+  menu: -> menu
+  foot: box key="answer start.numbers.floats 1 4" field="answer" value="" place="Answer roughly, or ask back"
+    left: act label="Hint" small="Back in 3 days" title="A right answer after it counts as with help. It comes back in 3 days instead of 14." -> hint
+=== lesson: the first part is done
+lesson id="lesson" key="lesson start.numbers.floats 1" title="Part 1 of 2" parts="he" main_open=false
+  turns:
+    turn
+      kids:
+        mine said="the same"
+        reply words="Right. The nearest value is kept." read=true
+    turn
+      kids:
+        name words="You got it with help: Rounding to binary" arrive=true
+        reply words="Comes back on 31 December."
+  menu: -> menu
+  foot: choices
+    kids:
+      btn label="Next part" -> next
+=== lesson: the topic is done
+lesson id="lesson" key="lesson start.numbers.floats 3" title="Part 2 of 2" parts="hf" main_open=false
+  turns:
+    turn
+      kids:
+        mine said="b"
+        reply words="Right. The nearest value is kept." read=true
+    turn
+      kids:
+        name words="You got it: Running out of digits" arrive=true
+        reply words="Comes back on 11 January."
+  menu: -> menu
+  foot: choices
+    kids:
+      btn label="Finish" -> finish
+      act label="One more question" -> more
+=== lesson: the hint
+lesson id="lesson" key="lesson start.numbers.floats 0" title="Part 1 of 2" parts="ee" main_open=false main="A program adds 0.1 and 0.2 and compares the sum with 0.3. Why does the comparison fail, although the sum looks right when you print it with two decimals?" question="in which number system does the machine keep the two values?" kind="Hint"
+  turns: nothing
+  menu: -> menu
+  foot: box key="answer start.numbers.floats 0 0" field="answer" value="" place="Answer roughly, or ask back"
+    left: act label="Explain" -> explain
+=== lesson: their own question
+lesson id="lesson" key="lesson start.numbers.floats 0" title="Part 1 of 2" parts="oe" main_open=false main="A program adds 0.1 and 0.2 and compares the sum with 0.3. Why does the comparison fail, although the sum looks right when you print it with two decimals?" question="in which number system does the machine keep the two values?" kind="Hint"
+  turns:
+    turn
+      kids:
+        mine said="what is a mantissa"
+        reply words="The digits of the number. What would come after them?" read=true
+  menu: -> menu
+  foot: box key="answer start.numbers.floats 0 1" field="answer" value="" place="Answer roughly, or ask back"
+    left: act label="Explain" -> explain
+=== lesson: their objection
+lesson id="lesson" key="lesson start.numbers.floats 0" title="Part 1 of 2" parts="oe" main_open=false main="A program adds 0.1 and 0.2 and compares the sum with 0.3. Why does the comparison fail, although the sum looks right when you print it with two decimals?" question="in which number system does the machine keep the two values?" kind="Hint"
+  turns:
+    turn
+      kids:
+        mine said="what is a mantissa"
+        reply words="The digits of the number. What would come after them?" read=true
+    turn
+      kids:
+        mine said="this makes no sense"
+        reply words="It is about how numbers are kept." read=true
+  menu: -> menu
+  foot: box key="answer start.numbers.floats 0 2" field="answer" value="" place="Answer roughly, or ask back"
+    left: act label="Skip this question" -> skip
+=== lesson: explained, with a drawing
+lesson id="lesson" key="lesson start.numbers.floats 0" title="Part 1 of 2" parts="he" main_open=false main="A program adds 0.1 and 0.2 and compares the sum with 0.3. Why does the comparison fail, although the sum looks right when you print it with two decimals?" say="Say it back in your own words"
+  turns:
+    act label="Earlier: 1 answer" -> earlier open=true
+    turn
+      kids:
+        mine said="this makes no sense"
+        reply words="It is about how numbers are kept." read=true
+    turn
+      kids:
+        name words="Here is how it works"
+        reply words="The machine keeps binary digits. Say it back." read=true
+  menu: -> menu
+  foot: box key="answer start.numbers.floats 0 3" field="answer" value="" place="In your own words, without looking up"
+=== lesson: said back
+lesson id="lesson" key="lesson start.numbers.floats 0" title="Part 1 of 2" parts="he" main_open=false
+  turns:
+    act label="Earlier: 2 answers" -> earlier open=true
+    turn
+      kids:
+        name words="Here is how it works"
+        reply words="The machine keeps binary digits. Say it back." read=true
+    turn
+      kids:
+        mine said="it keeps the nearest binary value"
+        reply words="Yes, that is it." read=true
+    turn
+      kids:
+        name words="You got it with help: Rounding to binary" arrive=true
+        reply words="Comes back on 31 December."
+  menu: -> menu
+  foot: choices
+    kids:
+      btn label="Next part" -> next
+=== lesson: thinking
+lesson id="lesson" key="lesson start.numbers.floats 0" title="Part 1 of 2" parts="ee" main_open=false question="A program adds 0.1 and 0.2 and compares the sum with 0.3. Why does the comparison fail, although the sum looks right when you print it with two decimals?"
+  turns:
+    turn
+      kids:
+        mine said="x"
+  menu: -> menu
+  foot: waiting words="Thinking, 6 s"
+    acts: nothing
+=== lesson: thinking for long
+lesson id="lesson" key="lesson start.numbers.floats 0" title="Part 1 of 2" parts="ee" main_open=false question="A program adds 0.1 and 0.2 and compares the sum with 0.3. Why does the comparison fail, although the sum looks right when you print it with two decimals?"
+  turns:
+    turn
+      kids:
+        mine said="x"
+  menu: -> menu
+  foot: waiting words="Still thinking, 21 s"
+    acts:
+      act label="Keep waiting" -> keep waiting
+      act label="Change model or level" -> model sheet
+=== lesson: told to keep waiting
+lesson id="lesson" key="lesson start.numbers.floats 0" title="Part 1 of 2" parts="ee" main_open=false question="A program adds 0.1 and 0.2 and compares the sum with 0.3. Why does the comparison fail, although the sum looks right when you print it with two decimals?"
+  turns:
+    turn
+      kids:
+        mine said="x"
+  menu: -> menu
+  foot: waiting words="Thinking, 21 s"
+    acts: nothing
+=== lesson: no reply after 90 seconds
+lesson id="lesson" key="lesson start.numbers.floats 0" title="Part 1 of 2" parts="ee" main_open=false question="A program adds 0.1 and 0.2 and compares the sum with 0.3. Why does the comparison fail, although the sum looks right when you print it with two decimals?"
+  turns:
+    turn
+      kids:
+        mine said="y"
+  menu: -> menu
+  notice: notice words="No reply after 90 seconds. Your answer is saved, and this didn't use a try."
+    acts: nothing
+  foot: box key="again" field="answer" value="" place="Answer roughly, or ask back"
+    left: act label="Change model or level" -> model sheet
+    right: btn label="Ask again" -> ask again
+=== lesson: the reply broke off
+lesson id="lesson" key="lesson start.numbers.floats 0" title="Part 1 of 2" parts="ee" main_open=false question="A program adds 0.1 and 0.2 and compares the sum with 0.3. Why does the comparison fail, although the sum looks right when you print it with two decimals?"
+  turns:
+    turn
+      kids:
+        mine said="y"
+  menu: -> menu
+  notice: notice words="The reply broke off. Your answer is saved, and this didn't use a try."
+    acts: nothing
+  foot: box key="again" field="answer" value="" place="Answer roughly, or ask back"
+    left: act label="Change model or level" -> model sheet
+    right: btn label="Ask again" -> ask again
+=== lesson: an empty reply
+lesson id="lesson" key="lesson start.numbers.floats 0" title="Part 1 of 2" parts="ee" main_open=false question="A program adds 0.1 and 0.2 and compares the sum with 0.3. Why does the comparison fail, although the sum looks right when you print it with two decimals?"
+  turns:
+    turn
+      kids:
+        mine said="y"
+  menu: -> menu
+  notice: notice words="The reply broke off. Your answer is saved, and this didn't use a try."
+    acts: nothing
+  foot: box key="again" field="answer" value="" place="Answer roughly, or ask back"
+    left: act label="Change model or level" -> model sheet
+    right: btn label="Ask again" -> ask again
+=== lesson: no signal
+lesson id="lesson" key="lesson start.numbers.floats 0" title="Part 1 of 2" parts="ee" main_open=false question="A program adds 0.1 and 0.2 and compares the sum with 0.3. Why does the comparison fail, although the sum looks right when you print it with two decimals?"
+  turns:
+    turn
+      kids:
+        mine said="y"
+  menu: -> menu
+  foot: waiting words="Saved. It goes to the tutor when you're online."
+    acts:
+      act label="Practise instead" -> go to=(page="practise" topic="start.numbers.floats")
+=== lesson: a refused key
+lesson id="lesson" key="lesson start.numbers.floats 0" title="Part 1 of 2" parts="oe" main_open=false main="A program adds 0.1 and 0.2 and compares the sum with 0.3. Why does the comparison fail, although the sum looks right when you print it with two decimals?" question="What does the machine keep?"
+  turns:
+    turn
+      kids:
+        mine said="y"
+        reply words="Not yet. "too few decimals" isn't the reason."
+  menu: -> menu
+  foot: box key="answer start.numbers.floats 0 1" field="answer" value="" place="Answer roughly, or ask back"
+    left: act label="Hint" small="Back in 3 days" title="A right answer after it counts as with help. It comes back in 3 days instead of 14." -> hint
+  notice: notice words="Muse Ember 1.1's key was refused, so Gemini 4 Hydrogen answers."
+    acts:
+      act label="Replace key" -> replace key key="ai"
+=== lesson: another model goes on
+lesson id="lesson" key="lesson start.numbers.floats 0" title="Part 1 of 2" parts="oe" main_open=false main="A program adds 0.1 and 0.2 and compares the sum with 0.3. Why does the comparison fail, although the sum looks right when you print it with two decimals?" question="in which number system does the machine keep the two values?" kind="Hint"
+  turns:
+    turn
+      kids:
+        mine said="y"
+        reply words="Not yet. "too few decimals" isn't the reason. What does the machine keep?"
+    turn
+      kids:
+        mine said="z"
+        reply words="Not yet."
+  menu: -> menu
+  foot: box key="answer start.numbers.floats 0 2" field="answer" value="" place="Answer roughly, or ask back"
+    left: act label="Explain" -> explain
+=== lesson: busy for a moment
+lesson id="lesson" key="lesson start.numbers.floats 0" title="Part 1 of 2" parts="ee" main_open=false question="A program adds 0.1 and 0.2 and compares the sum with 0.3. Why does the comparison fail, although the sum looks right when you print it with two decimals?"
+  turns:
+    turn
+      kids:
+        mine said="x"
+  menu: -> menu
+  foot: waiting words="Gemini 4 Hydrogen is busy. Trying again in 40 s."
+    acts:
+      act label="Change model or level" -> model sheet
+=== lesson: nobody until later
+lesson id="lesson" key="lesson start.numbers.floats 0" title="Part 1 of 2" parts="ee" main_open=false question="A program adds 0.1 and 0.2 and compares the sum with 0.3. Why does the comparison fail, although the sum looks right when you print it with two decimals?"
+  turns:
+    turn
+      kids:
+        mine said="x"
+  menu: -> menu
+  notice: notice words="No model can answer just now. Gemini 4 Hydrogen is free again at 13:30."
+    acts: nothing
+  foot: choices
+    kids:
+      btn label="Go on in another chat app" -> other app topic="start.numbers.floats"
+      act label="Practise instead" -> go to=(page="practise" topic="start.numbers.floats")
+=== lesson: no key at all
+lesson id="lesson" key="lesson start.numbers.floats 0" title="Part 1 of 2" parts="ee" main_open=false question="A program adds 0.1 and 0.2 and compares the sum with 0.3. Why does the comparison fail, although the sum looks right when you print it with two decimals?"
+  turns:
+    turn
+      kids:
+        mine said="x"
+  menu: -> menu
+  foot: choices
+    kids:
+      btn label="Go on in another chat app" -> other app topic="start.numbers.floats"
+      act label="Practise instead" -> go to=(page="practise" topic="start.numbers.floats")
+=== lesson: the monthly limit
+lesson id="lesson" key="lesson start.numbers.floats 0" title="Part 1 of 2" parts="ee" main_open=false question="A program adds 0.1 and 0.2 and compares the sum with 0.3. Why does the comparison fail, although the sum looks right when you print it with two decimals?"
+  turns:
+    turn
+      kids:
+        mine said="x"
+  menu: -> menu
+  notice: notice words="This month's ₹500 is used. The other app costs nothing."
+    acts: nothing
+  foot: choices
+    kids:
+      btn label="Go on in another chat app" -> other app topic="start.numbers.floats"
+      act label="Practise instead" -> go to=(page="practise" topic="start.numbers.floats")
+=== lesson: asks before it costs money
+lesson id="lesson" key="lesson start.numbers.floats 0" title="Part 1 of 2" parts="ee" main_open=false question="A program adds 0.1 and 0.2 and compares the sum with 0.3. Why does the comparison fail, although the sum looks right when you print it with two decimals?"
+  turns:
+    turn
+      kids:
+        mine said="x"
+  menu: -> menu
+  notice: notice words="Gemini 4 Hydrogen's free replies are used up. Go on with Muse Ember 1.1, about ₹0.08 a reply?"
+    acts: nothing
+  foot: choices
+    kids:
+      btn label="Go on with Muse Ember 1.1" -> agree yes=true
+      act label="Go on in another chat app" -> other app topic="start.numbers.floats"
+=== lesson: the answer is not saved
+lesson id="lesson" key="lesson start.numbers.floats 0" title="Part 1 of 2" parts="ee" main_open=false question="A program adds 0.1 and 0.2 and compares the sum with 0.3. Why does the comparison fail, although the sum looks right when you print it with two decimals?"
+  turns: nothing
+  menu: -> menu
+  notice: notice words="This answer isn't saved. The phone's storage is full."
+    acts:
+      act label="Copy it" -> copy answer
+  foot: box key="not saved" field="answer" value="x" place="Answer roughly, or ask back"
+    left: act label="Hint" -> hint
+    right: btn label="Check my answer" -> send
+=== lesson: a lower level
+lesson id="lesson" key="lesson start.numbers.floats 0" title="Part 1 of 2" parts="ee" main_open=false question="A program adds 0.1 and 0.2 and compares the sum with 0.3. Why does the comparison fail, although the sum looks right when you print it with two decimals?"
+  turns: nothing
+  menu: -> menu
+  foot: box key="answer start.numbers.floats 0 0" field="answer" value="" place="Answer roughly, or ask back"
+    left: act label="Hint" small="Back in 3 days" title="A right answer after it counts as with help. It comes back in 3 days instead of 14." -> hint
+  notice: notice words="Muse Ember 1.1 didn't take this level. It answers on Medium."
+    acts: nothing
+=== lesson: another model for one reply
+lesson id="lesson" key="lesson start.numbers.floats 0" title="Part 1 of 2" parts="ee" main_open=false question="A program adds 0.1 and 0.2 and compares the sum with 0.3. Why does the comparison fail, although the sum looks right when you print it with two decimals?"
+  turns: nothing
+  menu: -> menu
+  foot: box key="answer start.numbers.floats 0 0" field="answer" value="" place="Answer roughly, or ask back" note="Gemini 4 Hydrogen on Extra high for the next reply" calm=true
+    left: act label="Hint" small="Back in 3 days" title="A right answer after it counts as with help. It comes back in 3 days instead of 14." -> hint
+=== lesson: another model answered
+lesson id="lesson" key="lesson start.numbers.floats 0" title="Part 1 of 2" parts="ee" main_open=false question="A program adds 0.1 and 0.2 and compares the sum with 0.3. Why does the comparison fail, although the sum looks right when you print it with two decimals?"
+  turns:
+    turn
+      kids:
+        mine said="s"
+        reply words="Not yet. Why?"
+        reply words="Answered by meta/other"
+  menu: -> menu
+  foot: box key="answer start.numbers.floats 0 1" field="answer" value="" place="Answer roughly, or ask back"
+    left: act label="Hint" small="Back in 3 days" title="A right answer after it counts as with help. It comes back in 3 days instead of 14." -> hint
+=== lesson: what was typed is back
+lesson id="lesson" key="lesson start.numbers.floats 0" title="Part 1 of 2" parts="oe" main_open=false main="A program adds 0.1 and 0.2 and compares the sum with 0.3. Why does the comparison fail, although the sum looks right when you print it with two decimals?" question="What does the machine keep?"
+  turns:
+    turn
+      kids:
+        mine said="too few decimals" quoted="too few decimals"
+        reply words="Not yet. "too few decimals" isn't the reason."
+  menu: -> menu
+  foot: box key="answer start.numbers.floats 0 1" field="answer" value="half a sen" place="Answer roughly, or ask back" note="Your unfinished answer is back." calm=true
+    left: act label="Hint" -> hint
+    right: btn label="Check my answer" -> send
+=== lesson: three hours later
+lesson id="lesson" key="lesson start.numbers.floats 0" title="Part 1 of 2" parts="oe" main_open=false question="A program adds 0.1 and 0.2 and compares the sum with 0.3. Why does the comparison fail, although the sum looks right when you print it with two decimals?"
+  head: says words="You stopped here this morning at 08:30."
+  turns:
+    turn
+      kids:
+        mine said="too few decimals" quoted="too few decimals"
+        reply words="Not yet. "too few decimals" isn't the reason. What does the machine keep?"
+  menu: -> menu
+  foot: box key="answer start.numbers.floats 0 0" field="answer" value="" place="Answer roughly, or ask back"
+    left: act label="Hint" small="Back in 3 days" title="A right answer after it counts as with help. It comes back in 3 days instead of 14." -> hint
+=== quick check: the second question
+lesson id="lesson" key="lesson os.tables 0" title="Quick check, 2 of 3" parts="f" main_open=false question="What does a switch to another process cost?"
+  turns: nothing
+  menu: -> menu
+  foot: box key="answer os.tables 0 0" field="answer" value="" place="Answer roughly, or ask back"
+    left: act label="Hint" small="Back in 3 days" title="A right answer after it counts as with help. It comes back in 3 days instead of 14." -> hint
+=== ask: empty
+page id="ask" key="ask"
+  top: back title="Ask something else"
+  body: nothing
+  foot: box key="ask" field="answer" value="" place="Ask anything"
+=== ask: something is typed
+page id="ask" key="ask"
+  top: back title="Ask something else"
+  body: nothing
+  foot: box key="ask" field="answer" value="why is /tmp empty after a restart" place="Ask anything"
+    right: btn label="Ask" -> send
+=== ask: the tutor thinks
+lesson id="lesson" key="lesson new-5hm8nn 0" title="Ask something else" main_open=false
+  turns:
+    turn
+      kids:
+        mine said="why is /tmp empty after a restart"
+  menu: -> menu
+  foot: waiting words="Thinking, 0 s"
+    acts: nothing
+=== ask: the first reply
+lesson id="lesson" key="lesson new-5hm8nn 0" title="Ask something else" main_open=false question="What would it cost to keep those files?"
+  turns:
+    turn
+      kids:
+        mine said="why is /tmp empty after a restart"
+        reply words="On many systems /tmp lives in memory." read=true
+  menu: -> menu
+  foot: box key="answer new-5hm8nn 0 1" field="answer" value="" place="Answer roughly, or ask back"
+    left: act label="Keep as a topic" -> keep as topic
+=== ask: no signal
+lesson id="lesson" key="lesson new-6mp6eb 0" title="Ask something else" main_open=false
+  turns:
+    turn
+      kids:
+        mine said="and /var"
+  menu: -> menu
+  foot: waiting words="Your question is saved. It goes out when you're online."
+    acts: nothing
+=== menu: Now
+now id="now" key="now" name="Paging and page faults" parts="ooe" question="A program reads a page that is not in memory. What happens first?" quick=false
+  notice: notice words="3 things from this morning look wrong"
+    acts:
+      act label="See them" -> go to=(page="fixes")
+  others:
+    topic="net.tcp" name="The TCP handshake" why="Due since Friday. Last time you needed help."
+    topic="new-ccccc3" name="Why VLANs exist" why="New. You added it on Friday."
+  box: box key="now os.paging" field="answer" value="" place="Answer roughly, or ask back"
+  menu: -> menu
+  over: head="More actions"
+    kids:
+      group
+        rows:
+          row a="Practise from memory" kind="slim plain" -> go to=(page="practise" topic=null)
+          row a="Paste notes" kind="slim plain" -> go to=(page="paste")
+          row a="Go on in another chat app" kind="slim plain" -> other app topic=null
+          toggle id="daylight" a="Daylight" on=false -> daylight on=true
+    bottom: nothing
+=== menu: a lesson before the first reply
+lesson id="lesson" key="lesson os.tables 0" title="Part 1 of 1" parts="f" main_open=false
+  turns: nothing
+  menu: -> menu
+  foot: waiting words="Thinking, 0 s"
+    acts: nothing
+  over: head="More actions"
+    kids:
+      group
+        rows:
+          row a="Model and level" b="Muse Ember 1.1, High" kind="plain" -> model sheet
+          toggle id="aloud" a="Read replies aloud" on=false -> aloud on=true
+          toggle id="daylight" a="Daylight" on=false -> daylight on=true
+          row a="About this topic" kind="slim plain" -> go to=(page="topic" id="os.tables")
+          row a="Go on in another chat app" kind="slim plain" -> other app topic="os.tables"
+    bottom: nothing
+=== menu: a lesson, in daylight
+lesson id="lesson" key="lesson os.tables 0" title="Part 1 of 1" parts="f" main_open=false
+  turns: nothing
+  menu: -> menu
+  notice: notice words="Three requests brought no usable reply. Your answer is saved, and this didn't use a try."
+    acts: nothing
+  foot: box key="again" field="answer" value="" place="Answer roughly, or ask back"
+    left: act label="Change model or level" -> model sheet
+    right: btn label="Ask again" -> ask again
+  over: head="More actions"
+    kids:
+      group
+        rows:
+          row a="Model and level" b="Muse Ember 1.1, High" kind="plain" -> model sheet
+          toggle id="aloud" a="Read replies aloud" on=false -> aloud on=true
+          toggle id="daylight" a="Daylight" on=true -> daylight on=false
+          row a="About this topic" kind="slim plain" -> go to=(page="topic" id="os.tables")
+          row a="Go on in another chat app" kind="slim plain" -> other app topic="os.tables"
+    bottom: nothing
+=== menu: a lesson on the laptop
+lesson id="lesson" key="lesson os.tables 0" title="Part 1 of 1" parts="f" main_open=false
+  turns: nothing
+  menu: -> menu
+  notice: notice words="Three requests brought no usable reply. Your answer is saved, and this didn't use a try."
+    acts: nothing
+  foot: box key="again" field="answer" value="" place="Answer roughly, or ask back"
+    left: act label="Change model or level" -> model sheet
+    right: btn label="Ask again" -> ask again
+  over: head="More actions"
+    kids:
+      group
+        rows:
+          row a="Model and level" b="Muse Ember 1.1, High" kind="plain" -> model sheet
+          toggle id="daylight" a="Daylight" on=false -> daylight on=true
+          row a="About this topic" kind="slim plain" -> go to=(page="topic" id="os.tables")
+          row a="Go on in another chat app" kind="slim plain" -> other app topic="os.tables"
+    bottom: nothing
+=== model sheet
+page id="x" key="x"
+  body: nothing
+  over: head="Model and level"
+    kids:
+      section text="Muse Ember 1.1"
+      group
+        rows:
+          pick name="model" a="Minimal" on=false b="Not measured" -> pick model model="Muse Ember 1.1" level="minimal"
+          pick name="model" a="Low" on=false b="Not measured" -> pick model model="Muse Ember 1.1" level="low"
+          pick name="model" a="Medium" on=false b="Not measured" -> pick model model="Muse Ember 1.1" level="medium"
+          pick name="model" a="High" on=true b="₹0.08 and 6 s a reply" -> pick model model="Muse Ember 1.1" level="high"
+          pick name="model" a="Extra high" on=false b="₹0.09 and 8 s a reply" -> pick model model="Muse Ember 1.1" level="xhigh"
+          pick name="model" a="Max" on=false b="₹0.10 and 14 s a reply" -> pick model model="Muse Ember 1.1" level="max"
+      section text="Gemini 4 Hydrogen"
+      group
+        rows:
+          pick name="model" a="Low" on=false b="Free, 6 s a reply" -> pick model model="Gemini 4 Hydrogen" level="low"
+          pick name="model" a="Medium" on=false b="Free, 10 s a reply" -> pick model model="Gemini 4 Hydrogen" level="medium"
+          pick name="model" a="High" on=false b="Free, 12 s a reply" -> pick model model="Gemini 4 Hydrogen" level="high"
+          pick name="model" a="Extra high" on=false b="Free, 38 s a reply" -> pick model model="Gemini 4 Hydrogen" level="xhigh"
+    bottom:
+      section text="Use it for"
+      seg name="hold" label="Use it for" on="lesson"
+        items:
+          v="next" words="Next reply" -> pick for for="next"
+          v="lesson" words="This lesson" -> pick for for="lesson"
+          v="always" words="From now on" -> pick for for="always"
+      choices
+        kids:
+          btn label="Use Muse Ember 1.1 on High" -> use model
+          act label="Manage models" -> go to=(page="models")
+=== model sheet: one is used up
+page id="x" key="x"
+  body: nothing
+  over: head="Model and level"
+    kids:
+      section text="Muse Ember 1.1"
+      group
+        rows:
+          pick name="model" a="Minimal" on=false b="Not measured" -> pick model model="Muse Ember 1.1" level="minimal"
+          pick name="model" a="Low" on=false b="Not measured" -> pick model model="Muse Ember 1.1" level="low"
+          pick name="model" a="Medium" on=false b="Not measured" -> pick model model="Muse Ember 1.1" level="medium"
+          pick name="model" a="High" on=true b="₹0.08 and 6 s a reply" -> pick model model="Muse Ember 1.1" level="high"
+          pick name="model" a="Extra high" on=false b="₹0.09 and 8 s a reply" -> pick model model="Muse Ember 1.1" level="xhigh"
+          pick name="model" a="Max" on=false b="₹0.10 and 14 s a reply" -> pick model model="Muse Ember 1.1" level="max"
+      section text="Gemini 4 Hydrogen"
+      group
+        rows:
+          row a="High" b="Free again at 10:30 tomorrow"
+    bottom:
+      section text="Use it for"
+      seg name="hold" label="Use it for" on="lesson"
+        items:
+          v="next" words="Next reply" -> pick for for="next"
+          v="lesson" words="This lesson" -> pick for for="lesson"
+          v="always" words="From now on" -> pick for for="always"
+      choices
+        kids:
+          btn label="Use Muse Ember 1.1 on High" -> use model
+          act label="Manage models" -> go to=(page="models")
+=== model sheet: nothing left
+page id="x" key="x"
+  body: nothing
+  over: head="Model and level"
+    kids:
+      section text="Muse Ember 1.1"
+      group
+        rows:
+          row a="High" b="Paused until 1 January"
+      section text="Gemini 4 Hydrogen"
+      group
+        rows:
+          row a="High" b="Free again at 10:30 tomorrow"
+    bottom:
+      choices
+        kids:
+          btn label="Go on in another chat app" -> other app topic="start.numbers.floats"
+          act label="Manage models" -> go to=(page="models")
+=== elsewhere
+page id="elsewhere" key="elsewhere"
+  body:
+    push
+      kids:
+        empty head="The app is open in another tab" words="Only one tab can work at a time, so no answer is saved twice."
+          kids:
+            btn label="Use here" -> use here
+    push
+      kids: nothing

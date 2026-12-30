@@ -1,0 +1,9 @@
+{
+ "title": "The first real version, signed and installed",
+ "files": [
+  "signing-cert.sha256", "version.properties"
+ ],
+ "testFiles": [],
+ "tests": [],
+ "faults": []
+}

@@ -1,0 +1,616 @@
+=== topics: my list
+page id="topics" key="topics mine" tab="topics"
+  foot: find place="Find or add a topic" value=""
+  body:
+    title text="Topics"
+      act: act label="Change the order" -> go to=(page="move")
+    seg name="list" label="Topics" on="mine"
+      items:
+        v="mine" words="My list" -> go to=(page="topics" list="mine")
+        v="all" words="All subjects" -> go to=(page="topics" list="all")
+    block
+      kids:
+        notice words="This topic also changed on the laptop"
+          acts:
+            act label="Compare" -> go to=(page="compare" topic="net.dns")
+    section text="Memory"
+    group
+      rows:
+        row a="Paging and page faults" b="Open since yesterday" -> go to=(page="topic" id="os.paging")
+          end: parts="ooe"
+        row a="Page tables and the TLB" b="Due since Thursday" -> go to=(page="topic" id="os.tables")
+          end: parts="f"
+    section text="Processes"
+    group
+      rows:
+        row a="Nice values" b="Waits for a changed question" -> go to=(page="topic" id="os.nice")
+          end: parts="s"
+        row a="Signals and signal handlers" b="Due 14 January" -> go to=(page="topic" id="os.signals")
+          end: parts="f"
+    section text="Networking"
+    group
+      rows:
+        row a="Why DNS answers are kept" b="Due 8 January" -> go to=(page="topic" id="net.dns")
+          end: parts="h"
+        row a="The TCP handshake" b="Due since Friday" -> go to=(page="topic" id="net.tcp")
+          end: parts="hf"
+    section text="Added by you"
+    group
+      rows:
+        row a="Why VLANs exist" b="New, added on Friday" -> go to=(page="topic" id="new-ccccc3")
+=== topics: all subjects
+page id="topics" key="topics all" tab="topics"
+  foot: find place="Find or add a topic" value=""
+  body:
+    title text="Topics"
+    seg name="list" label="Topics" on="all"
+      items:
+        v="mine" words="My list" -> go to=(page="topics" list="mine")
+        v="all" words="All subjects" -> go to=(page="topics" list="all")
+    block
+      kids:
+        group
+          rows:
+            row a="Memory" b="4 topics" -> go to=(page="subject" name="Memory")
+            row a="Processes" b="2 topics" -> go to=(page="subject" name="Processes")
+            row a="Networking" b="2 topics" -> go to=(page="subject" name="Networking")
+            row a="C++" b="2 topics" -> go to=(page="subject" name="C++")
+            row a="Added by you" b="1 topic" -> go to=(page="subject" name="Added by you")
+=== topics: a subject
+page id="subject" key="subject Memory" tab="topics"
+  top: back title="Memory"
+  body:
+    group
+      rows:
+        row a="Paging and page faults" b="On your list" -> go to=(page="topic" id="os.paging")
+          end: parts="ooe"
+        row a="Page tables and the TLB" b="On your list" -> go to=(page="topic" id="os.tables")
+          end: parts="f"
+        row a="Swapping and page replacement" b="On your list" -> go to=(page="topic" id="os.swap")
+          end: parts="h"
+        row a="Files in memory" b="New" -> go to=(page="topic" id="os.mmap")
+=== topics: found
+page id="topics" key="topics mine" tab="topics"
+  foot: find place="Find or add a topic" value="page"
+  body:
+    section text="Memory"
+    group
+      rows:
+        row a="Page tables and the TLB" b="On your list" -> go to=(page="topic" id="os.tables")
+        row a="Paging and page faults" b="On your list" -> go to=(page="topic" id="os.paging")
+        row a="Swapping and page replacement" b="Hidden until 26 January" -> go to=(page="topic" id="os.swap")
+    block
+      kids:
+        group
+          rows:
+            row a="Add “page”" b="In your own words. Questions for it are written now." -> add topic title="page"
+=== topics: found a hidden one
+page id="topics" key="topics mine" tab="topics"
+  foot: find place="Find or add a topic" value="swapping"
+  body:
+    section text="Memory"
+    group
+      rows:
+        row a="Swapping and page replacement" b="Hidden until 26 January" -> go to=(page="topic" id="os.swap")
+    block
+      kids:
+        group
+          rows:
+            row a="Add “swapping”" b="In your own words. Questions for it are written now." -> add topic title="swapping"
+=== topics: nothing found
+page id="topics" key="topics mine" tab="topics"
+  foot: find place="Find or add a topic" value=" zfs "
+  body:
+    says words="No topic has “zfs” in its name"
+    group
+      rows:
+        row a="Add “zfs”" b="In your own words. Questions for it are written now." -> add topic title="zfs"
+=== topics: change the order
+page id="move" key="move" tab="topics"
+  top: back title="Change the order"
+  body:
+    says words="Drag a row, or use the arrows"
+    group
+      rows:
+        move topic="os.paging" a="Paging and page faults" up=null down="Move Paging and page faults down"
+        move topic="os.tables" a="Page tables and the TLB" up="Move Page tables and the TLB up" down="Move Page tables and the TLB down"
+        move topic="os.swap" a="Swapping and page replacement" up="Move Swapping and page replacement up" down="Move Swapping and page replacement down"
+        move topic="os.nice" a="Nice values" up="Move Nice values up" down="Move Nice values down"
+        move topic="os.signals" a="Signals and signal handlers" up="Move Signals and signal handlers up" down="Move Signals and signal handlers down"
+        move topic="net.dns" a="Why DNS answers are kept" up="Move Why DNS answers are kept up" down="Move Why DNS answers are kept down"
+        move topic="net.tcp" a="The TCP handshake" up="Move The TCP handshake up" down="Move The TCP handshake down"
+        move topic="new-ccccc3" a="Why VLANs exist" up="Move Why VLANs exist up" down=null
+    choices
+      kids:
+        btn label="Done" -> back
+=== topics: changed on both devices
+page id="compare" key="compare" tab="topics"
+  top: back title="Changed on both devices"
+  body:
+    says words="The newer one counts until you choose."
+    group
+      rows:
+        pick name="version" a="Why DNS answers are kept" on=true b="On the laptop, Saturday at 19:05" -> choose version code="newest"
+        pick name="version" a="DNS caching" on=false b="On the phone, Saturday at 18:20" -> choose version code="other"
+    choices
+      kids:
+        btn label="Use this one" -> use version
+=== topics: changed on both devices, the other one chosen
+page id="compare" key="compare" tab="topics"
+  top: back title="Changed on both devices"
+  body:
+    says words="The newer one counts until you choose."
+    group
+      rows:
+        pick name="version" a="Why DNS answers are kept" on=false b="On the laptop, Saturday at 19:05" -> choose version code="newest"
+        pick name="version" a="DNS caching" on=true b="On the phone, Saturday at 18:20" -> choose version code="other"
+    choices
+      kids:
+        btn label="Use this one" -> use version
+=== topics: after the first start
+page id="topics" key="topics mine" tab="topics"
+  foot: find place="Find or add a topic" value=""
+  body:
+    title text="Topics"
+      act: act label="Change the order" -> go to=(page="move")
+    seg name="list" label="Topics" on="mine"
+      items:
+        v="mine" words="My list" -> go to=(page="topics" list="mine")
+        v="all" words="All subjects" -> go to=(page="topics" list="all")
+    section text="Numbers"
+    group
+      rows:
+        row a="Numbers with a point" b="New" -> go to=(page="topic" id="start.numbers.floats")
+          end: parts="ee"
+    section text="Data structures"
+    group
+      rows:
+        row a="Hash tables" b="New" -> go to=(page="topic" id="start.data.hashtable")
+          end: parts="ee"
+    section text="Networks"
+    group
+      rows:
+        row a="Loading a web page" b="New" -> go to=(page="topic" id="start.net.loading")
+          end: parts="ee"
+=== topics: nothing on the list
+page id="topics" key="topics mine" tab="topics"
+  foot: find place="Find or add a topic" value=""
+  body:
+    title text="Topics"
+    seg name="list" label="Topics" on="mine"
+      items:
+        v="mine" words="My list" -> go to=(page="topics" list="mine")
+        v="all" words="All subjects" -> go to=(page="topics" list="all")
+    empty head="Nothing here yet" words="Type a topic below, or look through all subjects."
+      kids:
+        btn label="All subjects" -> go to=(page="topics" list="all")
+=== topic: os.paging
+page id="topic" key="topic os.paging" tab="topics"
+  top: back title="Topics"
+    menu: -> menu
+  body:
+    head text="Paging and page faults" under="Open since yesterday"
+    section text="Parts"
+    group
+      rows:
+        part parts="o" a="The page table maps pages to frames"
+          lines: "Open again after a correction" | "Back on 30 December"
+        part parts="o" a="Part 2"
+          lines: "Open"
+        part parts="e" a="Part 3"
+          lines: "Not yet"
+    section text="Builds on"
+    group
+      rows:
+        row a="Page tables and the TLB" b="Known" -> go to=(page="topic" id="os.tables")
+    section text="Leads to"
+    group
+      rows:
+        row a="Swapping and page replacement" b="Hidden until 26 January" -> go to=(page="topic" id="os.swap")
+          end: parts="h"
+        row a="Files in memory" b="New" -> go to=(page="topic" id="os.mmap")
+  foot: choices
+    kids:
+      btn label="Carry on" -> open lesson topic="os.paging" how="lesson"
+=== topic: os.tables
+page id="topic" key="topic os.tables" tab="topics"
+  top: back title="Topics"
+    menu: -> menu
+  body:
+    head text="Page tables and the TLB" under="Due since Thursday"
+    section text="In your words"
+    group
+      rows:
+        words said="It translates addresses and remembers the last ones."
+    section text="Parts"
+    group
+      rows:
+        part parts="f" a="The TLB remembers translations"
+          lines: "Without help. No second look yet" | "Judged by Muse Ember 1.1, High. Due since Thursday"
+    section text="Leads to"
+    group
+      rows:
+        row a="Paging and page faults" b="Open since yesterday" -> go to=(page="topic" id="os.paging")
+          end: parts="ooe"
+  foot: choices
+    kids:
+      btn label="Answer what is due" -> open lesson topic="os.tables" how="lesson"
+=== topic: os.swap
+page id="topic" key="topic os.swap" tab="topics"
+  top: back title="Topics"
+    menu: -> menu
+  body:
+    head text="Swapping and page replacement" under="Hidden until 26 January"
+    section text="Parts"
+    group
+      rows:
+        part parts="h" a="The clock algorithm"
+          lines: "Judged by you" | "Back on 29 December"
+    section text="Builds on"
+    group
+      rows:
+        row a="Paging and page faults" b="Open" -> go to=(page="topic" id="os.paging")
+  foot: choices
+    kids:
+      btn label="Carry on" -> open lesson topic="os.swap" how="lesson"
+=== topic: os.nice
+page id="topic" key="topic os.nice" tab="topics"
+  top: back title="Topics"
+    menu: -> menu
+  body:
+    head text="Nice values" under="Waits for a changed question"
+    section text="Parts"
+    group
+      rows:
+        part parts="s" a="Part 1"
+          lines: "Skipped, waits for a changed question"
+  foot: choices
+    kids:
+      btn label="Start" -> open lesson topic="os.nice" how="lesson"
+=== topic: os.signals
+page id="topic" key="topic os.signals" tab="topics"
+  top: back title="Topics"
+    menu: -> menu
+  body:
+    head text="Signals and signal handlers" under="Due 14 January"
+    section text="Parts"
+    group
+      rows:
+        part parts="f" a="A handler interrupts the program"
+          lines: "Confirmed at the laptop" | "Back on 14 January"
+  foot: choices
+    kids:
+      btn label="Carry on" -> open lesson topic="os.signals" how="lesson"
+=== topic: net.dns
+page id="topic" key="topic net.dns" tab="topics"
+  top: back title="Topics"
+    menu: -> menu
+  body:
+    head text="Why DNS answers are kept" under="Due 8 January"
+    notice words="Its key points aren't checked against a source yet." plain=true
+      acts: nothing
+    section text="Parts"
+    group
+      rows:
+        part parts="h" a="The TTL decides"
+          lines: "Judged by you" | "Back on 8 January"
+  foot: choices
+    kids:
+      btn label="Carry on" -> open lesson topic="net.dns" how="lesson"
+=== topic: net.tcp
+page id="topic" key="topic net.tcp" tab="topics"
+  top: back title="Topics"
+    menu: -> menu
+  body:
+    head text="The TCP handshake" under="Due since Friday"
+    section text="Parts"
+    group
+      rows:
+        part parts="h" a="Both sides agree on numbers"
+          lines: "With help" | "Judged by Muse Ember 1.1, High. Due since Friday"
+        part parts="f" a="Closing takes four"
+          lines: "Without help. No second look yet" | "Judged by Muse Ember 1.1, High. Back on 9 January"
+  foot: choices
+    kids:
+      btn label="Answer what is due" -> open lesson topic="net.tcp" how="lesson"
+=== topic: added by the person, renamed
+page id="topic" key="topic new-ccccc3" tab="topics"
+  top: back title="Topics"
+    menu: -> menu
+  body:
+    head text="What a VLAN is for" under="New, added on Friday. Was “Why VLANs exist”"
+  foot: choices
+    kids:
+      btn label="Start" -> open lesson topic="new-ccccc3" how="lesson"
+=== topic: not on the list
+page id="topic" key="topic os.mmap" tab="topics"
+  top: back title="Topics"
+    menu: -> menu
+  body:
+    head text="Files in memory" under="New"
+    section text="Builds on"
+    group
+      rows:
+        row a="Paging and page faults" b="Open" -> go to=(page="topic" id="os.paging")
+  foot: choices
+    kids:
+      btn label="Start" -> put on list topic="os.mmap"
+=== topic: a question was wrong
+page id="topic" key="topic os.tables" tab="topics"
+  top: back title="Topics"
+    menu: -> menu
+  body:
+    head text="Page tables and the TLB" under="Due since Thursday"
+    notice words="Its key points were wrong and are corrected now. The part is due at once." plain=true
+      acts: nothing
+    section text="In your words"
+    group
+      rows:
+        words said="It translates addresses and remembers the last ones."
+    section text="Parts"
+    group
+      rows:
+        part parts="e" a="The TLB remembers translations"
+          lines: "Not yet" | "Due since Thursday"
+    section text="Leads to"
+    group
+      rows:
+        row a="Paging and page faults" b="Open since yesterday" -> go to=(page="topic" id="os.paging")
+          end: parts="ooe"
+  foot: choices
+    kids:
+      btn label="Answer what is due" -> open lesson topic="os.tables" how="lesson"
+=== part: checked by another model
+page id="x" key="x"
+  body:
+    group
+      rows:
+        part parts="f" a="The TLB remembers translations"
+          lines: "Without help. A second look agrees" | "Judged by Muse Ember 1.1, High. Back on 8 January"
+=== part: confirmed at the laptop
+page id="x" key="x"
+  body:
+    group
+      rows:
+        part parts="f" a="The TLB remembers translations"
+          lines: "Confirmed at the laptop" | "Back on 8 January"
+=== part: explained
+page id="x" key="x"
+  body:
+    group
+      rows:
+        part parts="h" a="The TLB remembers translations"
+          lines: "Explained" | "Due today"
+=== part: judged by the person
+page id="x" key="x"
+  body:
+    group
+      rows:
+        part parts="h" a="The TLB remembers translations"
+          lines: "Judged by you" | "Back on 8 January"
+=== topic: the sheet
+page id="topic" key="topic os.paging" tab="topics"
+  top: back title="Topics"
+    menu: -> menu
+  body:
+    head text="Paging and page faults" under="Open since yesterday"
+    section text="Parts"
+    group
+      rows:
+        part parts="o" a="The page table maps pages to frames"
+          lines: "Open again after a correction" | "Back on 30 December"
+        part parts="o" a="Part 2"
+          lines: "Open"
+        part parts="e" a="Part 3"
+          lines: "Not yet"
+    section text="Builds on"
+    group
+      rows:
+        row a="Page tables and the TLB" b="Known" -> go to=(page="topic" id="os.tables")
+    section text="Leads to"
+    group
+      rows:
+        row a="Swapping and page replacement" b="Hidden until 26 January" -> go to=(page="topic" id="os.swap")
+          end: parts="h"
+        row a="Files in memory" b="New" -> go to=(page="topic" id="os.mmap")
+  foot: choices
+    kids:
+      btn label="Carry on" -> open lesson topic="os.paging" how="lesson"
+  over: head="Paging and page faults"
+    kids:
+      group
+        rows:
+          row a="Learn next" kind="slim plain" -> learn next topic="os.paging"
+          row a="Later" b="Hides it for 30 days" kind="slim plain" -> later topic="os.paging"
+          row a="Quick check" kind="slim plain" -> open lesson topic="os.paging" how="one question"
+          row a="Edit" kind="slim plain" -> go to=(page="edit topic" id="os.paging")
+          row a="Drop" b="Off the list. What you learned stays" kind="slim plain" -> drop topic="os.paging"
+    bottom: nothing
+=== topic: the sheet of one that is new
+page id="topic" key="topic new-ccccc3" tab="topics"
+  top: back title="Topics"
+    menu: -> menu
+  body:
+    head text="What a VLAN is for" under="New, added on Friday. Was “Why VLANs exist”"
+  foot: choices
+    kids:
+      btn label="Start" -> open lesson topic="new-ccccc3" how="lesson"
+  over: head="What a VLAN is for"
+    kids:
+      group
+        rows:
+          row a="Learn next" kind="slim plain" -> learn next topic="new-ccccc3"
+          row a="Later" b="Hides it for 30 days" kind="slim plain" -> later topic="new-ccccc3"
+          row a="Edit" kind="slim plain" -> go to=(page="edit topic" id="new-ccccc3")
+          row a="Drop" b="Off the list. What you learned stays" kind="slim plain" -> drop topic="new-ccccc3"
+    bottom: nothing
+=== topic: the sheet of one that is not on the list
+page id="topic" key="topic os.mmap" tab="topics"
+  top: back title="Topics"
+    menu: -> menu
+  body:
+    head text="Files in memory" under="New"
+    section text="Builds on"
+    group
+      rows:
+        row a="Paging and page faults" b="Open" -> go to=(page="topic" id="os.paging")
+  foot: choices
+    kids:
+      btn label="Start" -> put on list topic="os.mmap"
+  over: head="More actions"
+    kids:
+      group
+        rows:
+          row a="Learn next" kind="slim plain" -> learn next topic="os.mmap"
+    bottom: nothing
+=== topic: edit
+page id="topic.edit" key="edit new-ccccc3" tab="topics"
+  top: back title="Edit"
+  body:
+    group
+      rows:
+        field field="topic name" label="Name" v="What a VLAN is for" type="text"
+        field field="topic note" label="Note" v="seen at the office" type="area"
+    choices
+      kids:
+        btn label="Save topic" -> save topic topic="new-ccccc3"
+=== topic: edit, something is typed
+page id="topic.edit" key="edit new-ccccc3" tab="topics"
+  top: back title="Edit"
+  body:
+    group
+      rows:
+        field field="topic name" label="Name" v="VLANs" type="text"
+        field field="topic note" label="Note" v="" type="area"
+    choices
+      kids:
+        btn label="Save topic" -> save topic topic="new-ccccc3"
+=== notebook
+page id="notebook" key="notebook" tab="notebook"
+  foot: find place="Search your notebook" value=""
+  body:
+    title text="Notebook" under="56 min this month, longest sitting 16 min"
+      act: act label="This month" -> go to=(page="month")
+    section text="Yesterday"
+    group
+      rows:
+        note time="18:14" a="the program crashes" b="Counted as right after a correction" -> go to=(page="topic" id="os.paging")
+        note time="18:09" a="each one has its own table" -> go to=(page="topic" id="os.paging")
+          b: problem="Taken back by a correction"
+        note time="18:03" a="the page table, or the TLB if it is there" b="Paging and page faults, without help" -> go to=(page="topic" id="os.paging")
+    section text="Saturday, 26 December"
+    group
+      rows:
+        note time="23:03" a="Why not simply the oldest one?" b="Swapping and page replacement, practised from memory" -> go to=(page="topic" id="os.swap")
+        note time="23:02" a="Which page should go first?" b="Swapping and page replacement, practised from memory" -> go to=(page="topic" id="os.swap")
+        note time="08:12" a="a new one on the same port" b="The TCP handshake, without help" -> go to=(page="topic" id="net.tcp")
+        note time="08:09" a="to wait for the user" b="Counted as right after a correction" -> go to=(page="topic" id="net.tcp")
+        note time="08:04" a="each direction is closed alone" b="The TCP handshake, without help" -> go to=(page="topic" id="net.tcp")
+    section text="Friday, 25 December"
+    group
+      rows:
+        note time="12:00" a="the old address is kept until its time is up" b="Not judged yet" -> go to=(page="topic" id="net.dns")
+    section text="Wednesday, 23 December"
+    group
+      rows:
+        note time="21:05" a="And when the other one sleeps?" b="Skipped. You said: “who sleeps”" -> go to=(page="topic" id="os.nice")
+        note time="21:04" a="The program with the usual value." b="You objected: “who sleeps”" -> go to=(page="topic" id="os.nice")
+        note time="21:02" a="Two programs run, one with nice 10. Who gets more time?" b="Skipped. You said: “time of what”" -> go to=(page="topic" id="os.nice")
+        note time="21:01" a="The question means processor time." b="You objected: “time of what”" -> go to=(page="topic" id="os.nice")
+    section text="Tuesday, 22 December"
+    group
+      rows:
+        note time="19:11" a="it is sent again" b="The TCP handshake, without help" -> go to=(page="topic" id="net.tcp")
+        note time="19:06" a="the second side would not know that its number arrived" b="The TCP handshake, with help" -> go to=(page="topic" id="net.tcp")
+    section text="10 December"
+    group
+      rows:
+        note time="20:09" a="It translates addresses and remembers the last ones." b="Page tables and the TLB, said back at the end" -> go to=(page="topic" id="os.tables")
+        note time="20:07" a="it is emptied" b="Page tables and the TLB, without help" -> go to=(page="topic" id="os.tables")
+        note time="20:02" a="each step needs a new translation" b="Page tables and the TLB, without help" -> go to=(page="topic" id="os.tables")
+    section text="20 August"
+    group
+      rows:
+        note time="09:06" a="the page table lies in memory too" b="Page tables and the TLB, without help" -> go to=(page="topic" id="os.tables")
+=== notebook: found
+page id="notebook" key="notebook" tab="notebook"
+  foot: find place="Search your notebook" value="table own"
+  body:
+    section text="Yesterday"
+    group
+      rows:
+        note time="18:09" a="each one has its own table" -> go to=(page="topic" id="os.paging")
+          b: problem="Taken back by a correction"
+=== notebook: nothing found
+page id="notebook" key="notebook" tab="notebook"
+  foot: find place="Search your notebook" value="zfs"
+  body:
+    empty head="Nothing in your notebook has “zfs”"
+      kids: nothing
+=== notebook: this month
+page id="month" key="month" tab="notebook"
+  top: back title="December"
+  body:
+    group
+      rows:
+        value a="Learning" v="56 min"
+        value a="Longest sitting" v="16 min"
+    section text="Hours by subject"
+    group
+      rows:
+        value a="Memory" v="28 min"
+        value a="Networking" v="23 min"
+        value a="Processes" v="5 min"
+=== notebook: empty
+page id="notebook" key="notebook" tab="notebook"
+  foot: find place="Search your notebook" value=""
+  body:
+    title text="Notebook"
+    empty head="Your answers will collect here" words="Every answer is kept in the words you used."
+      kids:
+        btn label="Carry on" -> go to=(page="now")
+=== notebook: August is not here
+page id="x" key="x"
+  body:
+    section text="10 December"
+    group
+      rows:
+        note time="20:09" a="It translates addresses and remembers the last ones." b="Page tables and the TLB, said back at the end" -> go to=(page="topic" id="os.tables")
+        note time="20:07" a="it is emptied" b="Page tables and the TLB, without help" -> go to=(page="topic" id="os.tables")
+        note time="20:02" a="each step needs a new translation" b="Page tables and the TLB, without help" -> go to=(page="topic" id="os.tables")
+    pair
+      kids:
+        act label="Load August" -> load month month="2026-08"
+=== notebook: nothing found in the months that are here
+page id="notebook" key="notebook" tab="notebook"
+  foot: find place="Search your notebook" value="zfs"
+  body:
+    empty head="Nothing in your notebook has “zfs”" words="Older months aren't on this phone. Search them too?"
+      kids:
+        btn label="Search older months" -> search older
+=== notebook: August could not be fetched
+page id="x" key="x"
+  body:
+    section text="10 December"
+    group
+      rows:
+        note time="20:09" a="It translates addresses and remembers the last ones." b="Page tables and the TLB, said back at the end" -> go to=(page="topic" id="os.tables")
+        note time="20:07" a="it is emptied" b="Page tables and the TLB, without help" -> go to=(page="topic" id="os.tables")
+        note time="20:02" a="each step needs a new translation" b="Page tables and the TLB, without help" -> go to=(page="topic" id="os.tables")
+    block
+      kids:
+        notice words="August isn't on this phone. It needs signal once. After that it stays."
+          acts:
+            act label="Try again" -> load month month="2026-08"
+=== notebook: August was fetched
+page id="x" key="x"
+  body:
+    group
+      rows:
+        note time="20:09" a="It translates addresses and remembers the last ones." b="Page tables and the TLB, said back at the end" -> go to=(page="topic" id="os.tables")
+        note time="20:07" a="it is emptied" b="Page tables and the TLB, without help" -> go to=(page="topic" id="os.tables")
+        note time="20:02" a="each step needs a new translation" b="Page tables and the TLB, without help" -> go to=(page="topic" id="os.tables")
+    section text="20 August"
+    group
+      rows:
+        note time="09:06" a="the page table lies in memory too" b="Page tables and the TLB, without help" -> go to=(page="topic" id="os.tables")

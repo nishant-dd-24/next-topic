@@ -1,0 +1,48 @@
+name: pages
+# Puts the laptop's page online. Only by hand, only from main, only after step 45
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: pages
+jobs:
+  build:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          fetch-tags: true
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: .nvmrc
+      - run: npm ci --ignore-scripts
+      - run: npm audit signatures
+      - name: Run the gate of the newest finished step
+        run: node tools/gate.mjs "$(ls handover | sed -n 's/^\([0-9][0-9][a-d]\{0,1\}\)-gate\.txt$/\1/p' | sort | tail -1)"
+      - name: Build the page with the commit inside it
+        run: npx vite build
+        env:
+          BUILD_ID: ${{ github.sha }}
+      - name: Only the app itself
+        run: "! grep -rl made-up-lessons dist"
+      - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
+        with:
+          path: dist
+  deploy:
+    needs: build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1

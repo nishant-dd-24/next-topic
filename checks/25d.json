@@ -1,0 +1,81 @@
+{
+ "title": "A lesson that survives everything",
+ "files": [
+  "src/app/session.ts"
+ ],
+ "testFiles": [
+  "tests/25d-session.test.ts"
+ ],
+ "tests": [
+  "a lesson asks the first question word for word, saves the answer, then asks the tutor",
+  "a lesson one part is closed after ten replies, and another when you leave",
+  "a lesson two taps on Send are one answer",
+  "a lesson an answer of more than 2,000 signs isn't sent, and an empty one is nothing",
+  "a lesson the hint and the end of a topic need no tutor",
+  "a lesson a quick check is one question of one part",
+  "a lesson the box on Now: their question first, then a lesson on a topic of its own",
+  "a lesson This seems wrong is kept with the answer",
+  "when a lesson breaks off while typing: the text is back, but only at its own question",
+  "when a lesson breaks off after sending: it is asked again under the same number, once",
+  "when a lesson breaks off the database is gone as well: everything unsent comes back from the second copy",
+  "when a lesson breaks off the hint that was shown is still there",
+  "when a lesson breaks off answers left by an earlier topic become a closed part",
+  "when a lesson breaks off the storage is full: not saved, not sent, and the text stays",
+  "when a lesson breaks off the second copy can't be written: the same",
+  "when a lesson breaks off no signal: saved, and it goes out on the next try",
+  "replies that can't be used a hidden word: asked once more with the word, then \"Not yet.\" and the hint",
+  "replies that can't be used no last line twice: the question stays open and no try is used",
+  "replies that can't be used cut off or empty: Ask again, no try",
+  "replies that can't be used never more than three requests for one answer, over all models",
+  "models in a lesson a refused key is said to be one",
+  "models in a lesson a service that is down: the next one takes over and says so, and goes back only at a break",
+  "models in a lesson a level it doesn't take: the same model, one lower, and the list forgets that level",
+  "models in a lesson switched while it thinks: the answer is asked again there, and stands once",
+  "models in a lesson for one reply only: goes back by itself, also after closing the app",
+  "models in a lesson a free model that charges stops after one reply",
+  "models in a lesson the month's limit: the free one teaches, and no paid request goes out",
+  "models in a lesson down to a paid one only after a yes",
+  "models in a lesson no key at all: only another chat app is left, and the answer is kept",
+  "time a sitting over midnight keeps its day, and a break of more than an hour begins a new one",
+  "time offers a break after 45 minutes, but never in the middle of a question",
+  "time a clock that goes back writes no earlier time",
+  "what the screen needs the question that was asked first, the hint, and which question an answer belongs to",
+  "what the screen needs each part as it stands with the answers of this lesson, and its name only when it is done",
+  "what the screen needs says what it found when it was opened, until the next answer goes out",
+  "what the screen needs an hour later: the prepared question again, with the answers from before",
+  "what the screen needs typing more than fits is shown whole, so that it can be shortened",
+  "what is easily forgotten numbers go on after the app was closed, and parts too",
+  "what is easily forgotten an explanation: its own number, no try, then in their own words",
+  "what is easily forgotten an explanation that was under way when the app closed is asked for again",
+  "what is easily forgotten More: the tutor makes a question, and its points decide",
+  "what is easily forgotten a question of the tutor's without its last line is asked for again, then left to a tap",
+  "what is easily forgotten the box on Now goes on under its name after a restart",
+  "what is easily forgotten a very long reply is cut, and the file can still be read",
+  "what is easily forgotten costs survive: a request that was out when the app died is counted as well",
+  "what is easily forgotten costs without any finished answer aren't lost either",
+  "what is easily forgotten the limit stops paid models only",
+  "what is easily forgotten more than an hour later the next answer begins a new sitting, at the same question",
+  "what is easily forgotten leaving while the tutor thinks: waits a second, then stops, and the answer waits here",
+  "what is easily forgotten the tutor never hears which part is open, and gets only the two newest wrong ideas",
+  "what is easily forgotten a finished topic begins anew when it is opened again",
+  "what is easily forgotten another text in place of one that got no reply keeps the number",
+  "what is easily forgotten one more refusal than models: the first one is asked again only after a tap",
+  "what is easily forgotten This seems wrong lies in the second copy too, and can be taken back",
+  "what is easily forgotten the view is the same object until something changes",
+  "what is easily forgotten a key that was typed late never writes over an answer that was sent",
+  "what is easily forgotten the paid model that was offered can be passed by with another choice",
+  "what is easily forgotten saying no to the paid one leaves the answer here"
+ ],
+ "faults": [
+  {
+   "id": "25d-no-second-copy",
+   "noticedBy": [
+    "a lesson asks the first question word for word, saves the answer, then asks the tutor",
+    "when a lesson breaks off the database is gone as well: everything unsent comes back from the second copy"
+   ],
+   "files": [
+    "tests/25d-session.test.ts"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,16 @@
+{
+ "title": "Topics and the notebook",
+ "files": [
+  "src/ui/show/topics.ts",
+  "src/ui/show/notebook.ts"
+ ],
+ "testFiles": [
+  "tests/37a-topics-and-notebook.test.ts"
+ ],
+ "tests": [
+  "topics both lists, and the search",
+  "topics one topic",
+  "the notebook by day, searched, and older months"
+ ],
+ "faults": []
+}

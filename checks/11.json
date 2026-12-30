@@ -1,0 +1,41 @@
+{
+ "title": "The list, with every change worked in",
+ "files": [
+  "src/core/list.ts"
+ ],
+ "testFiles": [
+  "tests/11-list.test.ts"
+ ],
+ "tests": [
+  "changes to the list nothing changed: the list as published",
+  "changes to the list adds at the end or in front of a topic",
+  "changes to the list the same topic added on both devices stands there once",
+  "changes to the list moves, also in front of a topic that is gone",
+  "changes to the list hides until a day, drops, and brings back what is added again",
+  "changes to the list an undo takes one change back, wherever it stands in the list of files",
+  "changes to the list an undo in the same second counts, whatever the codes say",
+  "changes to the list an undo older than its change does nothing",
+  "changes to the list leaves out what phone.ts has worked in already",
+  "changes to the list keeps notes, hidden days and dropped topics that the last publish took over",
+  "changes to the list finds a topic by its old name",
+  "the same topic edited on both devices one after the other is no conflict",
+  "the same topic edited on both devices without knowing of each other: the newest counts, both are shown",
+  "the same topic edited on both devices a later choice settles it",
+  "the same topic edited on both devices the same new text on both sides is no conflict",
+  "the same topic edited on both devices a title and a note don't disturb each other",
+  "drafts and starter topics a draft gives a topic its parts, unchecked, and the earlier of two counts",
+  "drafts and starter topics a draft never replaces parts from the list",
+  "drafts and starter topics a starter topic stays only if something was learned in it"
+ ],
+ "faults": [
+  {
+   "id": "11-conflict-hidden",
+   "noticedBy": [
+    "the same topic edited on both devices without knowing of each other: the newest counts, both are shown"
+   ],
+   "files": [
+    "tests/11-list.test.ts"
+   ]
+  }
+ ]
+}

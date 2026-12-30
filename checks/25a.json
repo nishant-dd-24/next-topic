@@ -1,0 +1,30 @@
+{
+ "title": "What the app knows",
+ "files": [
+  "src/app/knowledge.ts"
+ ],
+ "testFiles": [
+  "tests/25a-knowledge.test.ts"
+ ],
+ "tests": [
+  "what the app knows, worked out from all files before anything is there: the three topics that come with the app",
+  "what the app knows, worked out from all files a published list takes its place, and an empty text is filled from the app",
+  "what the app knows, worked out from all files knows every code and the last day",
+  "what the app knows, worked out from all files wrong ideas: newest first, gone once the question was right on a later day",
+  "what the app knows, worked out from all files a reworded question is the same one, and a renamed topic too",
+  "what the app knows, worked out from all files the explanation that didn't help, by its first sentence",
+  "what the app knows, worked out from all files lessons that wait for a second look: only own ones, only with something to judge, oldest first",
+  "what the app knows, worked out from all files is fast enough for years of lessons"
+ ],
+ "faults": [
+  {
+   "id": "25a-codes-forgotten",
+   "noticedBy": [
+    "what the app knows, worked out from all files knows every code and the last day"
+   ],
+   "files": [
+    "tests/25a-knowledge.test.ts"
+   ]
+  }
+ ]
+}

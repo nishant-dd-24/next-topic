@@ -1,0 +1,38 @@
+{
+ "title": "The storage on the device",
+ "files": [
+  "src/io/store.ts"
+ ],
+ "testFiles": [
+  "tests/19-store.test.ts"
+ ],
+ "tests": [
+  "the storage on the device keeps values over a restart",
+  "the storage on the device two changes at once don't undo each other",
+  "the storage on the device writes an answer before and after the reply under one number",
+  "the storage on the device closes a part in one step",
+  "the storage on the device the answer and the state of the lesson are written in one step",
+  "the storage on the device a part that can't be written keeps its answers",
+  "the storage on the device marks, renames and removes files",
+  "the storage on the device a sent file never becomes unsent again",
+  "the storage on the device a part or a new name never takes the place of a file that was sent",
+  "the storage on the device of several files all are written or none",
+  "the storage on the device an error of the caller inside a change stays what it is, and changes nothing",
+  "the storage on the device keeps texts by their SHA",
+  "the storage on the device counts every change to answers, files and blobs, and nothing else",
+  "when the storage says no a full storage is named, and nothing counts as saved",
+  "when the storage says no asks the disk to confirm, not only the memory",
+  "when the storage says no a newer version of the app in another tab is reported, not waited for forever"
+ ],
+ "faults": [
+  {
+   "id": "19-saved-too-early",
+   "noticedBy": [
+    "when the storage says no a full storage is named, and nothing counts as saved"
+   ],
+   "files": [
+    "tests/19-store.test.ts"
+   ]
+  }
+ ]
+}

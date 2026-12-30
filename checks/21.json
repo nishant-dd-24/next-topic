@@ -1,0 +1,41 @@
+{
+ "title": "Keys",
+ "files": [
+  "src/io/keys.ts"
+ ],
+ "testFiles": [
+  "tests/21-keys.test.ts"
+ ],
+ "tests": [
+  "a pasted key loses blanks, line ends and quotes around it",
+  "a pasted key is refused as a GitHub token: ghp_FALSEKEY00000000",
+  "a pasted key is refused as a GitHub token: gho_FALSEKEY",
+  "a pasted key is refused as a GitHub token: FALSE-KEY",
+  "a pasted key is refused as a GitHub token: github_pat_",
+  "a pasted key is refused as a GitHub token: 0123456789abcdef0123456789abcdef01234567",
+  "a pasted key is refused for a service: ",
+  "a pasted key is refused for a service:    ",
+  "a pasted key is refused for a service: two words here",
+  "a pasted key is refused for a service: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "a pasted key is refused for a service: schlüssel-FALSE-KEY",
+  "a pasted key never shows up in the error",
+  "keys on the phone are stored, shown by four characters only, replaced and removed",
+  "keys on the laptop are stored, shown by four characters only, replaced and removed",
+  "when Android can't open a key any more says so, and a new key takes its place",
+  "when Android can't open a key any more an error of Android becomes the right one",
+  "when Android can't open a key any more the laptop asks the disk to confirm, too",
+  "when Android can't open a key any more a key that doesn't read back is not reported as saved",
+  "when Android can't open a key any more on the phone nothing is written into the storage of the page"
+ ],
+ "faults": [
+  {
+   "id": "21-keys-in-the-page",
+   "noticedBy": [
+    "when Android can't open a key any more on the phone nothing is written into the storage of the page"
+   ],
+   "files": [
+    "tests/21-keys.test.ts"
+   ]
+  }
+ ]
+}

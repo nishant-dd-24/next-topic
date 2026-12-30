@@ -1,0 +1,50 @@
+{
+ "title": "All answers, after checks and corrections",
+ "files": [
+  "src/core/answers.ts",
+  "src/core/list.ts"
+ ],
+ "testFiles": [
+  "tests/09-answers.test.ts"
+ ],
+ "tests": [
+  "all answers in order sorts by the moment, not by the text of the time",
+  "all answers in order settles equal moments by code and number",
+  "all answers in order counts the same answer in two files once, whichever is read first",
+  "all answers in order puts lessons under an old name to the new one, over two steps too, and never runs in circles",
+  "all answers in order names the model of the reply, not of the lesson",
+  "what counts after checks and corrections nothing said about it",
+  "what counts after checks and corrections the check agrees",
+  "what counts after checks and corrections the check disagrees with a yes",
+  "what counts after checks and corrections the check disagrees with a no",
+  "what counts after checks and corrections the check is not sure",
+  "what counts after checks and corrections I say it was right",
+  "what counts after checks and corrections I put it off",
+  "what counts after checks and corrections the laptop voids it",
+  "what counts after checks and corrections the laptop says no after I said yes",
+  "what counts after checks and corrections pasted and not judged",
+  "what counts after checks and corrections pasted and judged right",
+  "what counts after checks and corrections pasted, wrong, explained there",
+  "what counts after checks and corrections a wrong statement",
+  "what counts after checks and corrections a wrong statement I checked",
+  "what counts after checks and corrections a reply that said too much",
+  "what counts after checks and corrections a question of mine",
+  "what counts after checks and corrections the newest of two checks counts, and the newest of my two decisions",
+  "corrections nobody has decided lists the three kinds with both files",
+  "corrections nobody has decided leaves out what is decided, agreed on or not sure",
+  "corrections nobody has decided keeps what I put off, and says so",
+  "corrections nobody has decided trusts a model again: the newer of the two changes counts, and only for that model and role",
+  "corrections nobody has decided forgets corrections of a checker I no longer trust"
+ ],
+ "faults": [
+  {
+   "id": "09-forgives-nothing",
+   "noticedBy": [
+    "what counts after checks and corrections the check disagrees with a no"
+   ],
+   "files": [
+    "tests/09-answers.test.ts"
+   ]
+  }
+ ]
+}

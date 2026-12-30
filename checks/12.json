@@ -1,0 +1,54 @@
+{
+ "title": "Which three topics, and why",
+ "files": [
+  "src/core/pick.ts"
+ ],
+ "testFiles": [
+  "tests/12-pick.test.ts"
+ ],
+ "tests": [
+  "which three nothing known: the first, the next of its subject, one from another subject",
+  "which three an open topic comes first, then a revision, then something else",
+  "which three the topic left last is carried on, not the one left first",
+  "which three a topic with one finished and one untouched part is carried on, even if the first is due",
+  "which three measures lateness against the gap",
+  "which three equally late: the older date, then checked key points, then your order",
+  "which three wrong key points go before every other revision",
+  "which three what is due tomorrow is no revision",
+  "which three sorts new topics from other subjects by what they need",
+  "which three one subject only: any subject will do, and no topic stands there twice",
+  "which three everything due: three revisions, the latest first",
+  "which three leaves out hidden and dropped topics, and those put away for today",
+  "which three revises a topic that comes back although it left the list, but not a dropped one",
+  "which three after 14 days away: the easiest first, then only new ones",
+  "why this one with help",
+  "why this one explained",
+  "why this one shaky",
+  "why this one without help",
+  "why this one confirmed",
+  "why this one got it",
+  "why this one corrected",
+  "why this one key wrong",
+  "why this one distrusted",
+  "why this one missed",
+  "why this one explained twice in a row names what it builds on",
+  "why this one dates: today, this week, longer ago",
+  "why this one new topics",
+  "why this one two topics with wrong key points: the one due longer comes first",
+  "why this one a part with nothing left to ask decides nothing",
+  "why this one the part that is latest for its gap decides the line",
+  "standing and quick check knows known, open and unknown",
+  "standing and quick check takes due topics only, the latest first"
+ ],
+ "faults": [
+  {
+   "id": "12-late-in-days",
+   "noticedBy": [
+    "which three measures lateness against the gap"
+   ],
+   "files": [
+    "tests/12-pick.test.ts"
+   ]
+  }
+ ]
+}

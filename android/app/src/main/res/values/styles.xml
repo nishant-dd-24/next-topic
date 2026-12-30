@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The opening screens are in opening_styles.xml. After the start Capacitor switches to AppTheme.NoActionBar, and Look.java sets the ground -->
+<resources>
+    <style name="AppTheme" parent="Theme.AppCompat.DayNight.NoActionBar">
+        <!-- A colour, not a picture: Capacitor reads this value as a colour -->
+        <item name="android:windowBackground">@color/ground_charcoal_night</item>
+    </style>
+
+    <!-- Capacitor switches to this name after the start -->
+    <style name="AppTheme.NoActionBar" />
+</resources>

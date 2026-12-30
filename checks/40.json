@@ -1,0 +1,20 @@
+{
+ "title": "The real app takes the place of the trial page",
+ "files": [
+  "src/main.tsx",
+  "src/trial.css"
+ ],
+ "testFiles": [
+  "tests/40-one-tab.test.ts"
+ ],
+ "tests": [
+  "one tab at a time the second tab may not work while the first one does",
+  "one tab at a time the first one finishes its saving before the second may begin",
+  "one tab at a time a tab that is asleep loses the lock after four seconds, and hears of it when it wakes",
+  "one tab at a time a tab that fails while it saves still gives the lock back"
+ ],
+ "given": [
+  "tests/40-one-tab.test.ts"
+ ],
+ "faults": []
+}
