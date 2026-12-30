@@ -1,4 +1,5 @@
-import type { Code, Day, Entry, ListFile, Part, Stamp, SyllabusFile } from './types.ts';
+import { momentOf } from './time.ts';
+import type { AnyFile, Code, Day, Entry, ListFile, Part, Stamp, SyllabusFile } from './types.ts';
 
 export interface ListedTopic {
   id: string;
@@ -42,9 +43,29 @@ export function currentList(input: ListInput): CurrentList {
 }
 /** The present name of a topic. A circle of names ends at the first one that comes back. */
 export function presentName(id: string, renamed: Readonly<Record<string, string>>): string {
-  throw new Error('STEP 09: write this' + id + String(Object.keys(renamed).length));
+  const visited = new Set<string>();
+  let name = id;
+  while (!visited.has(name)) {
+    visited.add(name);
+    const next = Object.hasOwn(renamed, name) ? renamed[name] : undefined;
+    if (next === undefined) break;
+    name = next;
+  }
+  return name;
 }
 /** Codes of changes that a later undo took back. */
 export function undoneCodes(entries: readonly Entry[]): ReadonlySet<Code> {
-  throw new Error('STEP 09: write this' + String(entries.length));
+  const files = new Map<string, AnyFile>(entries.map((entry) => [entry.file.code, entry.file]));
+  const undone = new Set<Code>();
+  for (const { file } of entries) {
+    if (file.kind !== 'change' || file.do !== 'undo') continue;
+    const target = files.get(file.of);
+    // A target that isn't here may still be loading, so its undo counts already
+    if (target !== undefined) {
+      if (target.kind === 'change' && target.do === 'undo') continue;
+      if (momentOf(file.at) < momentOf(target.kind === 'lesson' ? target.from : target.at)) continue;
+    }
+    undone.add(file.of);
+  }
+  return undone;
 }
