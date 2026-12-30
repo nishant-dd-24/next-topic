@@ -187,7 +187,12 @@ export async function testQuestion(app: App, model: Model): Promise<AiReply> {
     if (model.mark === 'paid') {
       const { settings } = app.deps.knowledge();
       const planned = reserve(model, request) * settings.inr_per_usd;
-      if (limitState(app.deps.spent_inr(), planned, settings.limit_inr) === 'reached') {
+      // spent_inr() doesn't know the open lesson: what it has cost, and what is set aside for a request that is out
+      const lesson = await app.deps.store.get('lesson');
+      const open = lesson === null ? [] : [...Object.values(lesson.used), lesson.pending];
+      const openUsd = open.reduce((sum, one) => sum + (one?.usd ?? 0), 0);
+      const spent = app.deps.spent_inr() + openUsd * settings.inr_per_usd;
+      if (limitState(spent, planned, settings.limit_inr) === 'reached') {
         throw new AppError('LIMIT_REACHED');
       }
     }
