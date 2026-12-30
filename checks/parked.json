@@ -4,6 +4,11 @@
    "kind": "step",
    "step": "02",
    "why": "GitHub's machines can't build the first .apk"
+  },
+  {
+   "kind": "step",
+   "step": "03",
+   "why": "Android's tools are still being downloaded"
   }
  ]
 }
