@@ -164,7 +164,7 @@ export function openLesson(topic: ListedTopic, state: TopicState | null, today: 
 
   const kinds: LessonState['kinds'] = {};
   for (const candidate of later) {
-    kinds[candidate.index] = neverBegun(candidate) ? 'first' : candidate.asks;
+    kinds[candidate.index] = candidate.asks;
   }
   const { open } = first.seen;
   return {
