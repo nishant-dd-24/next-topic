@@ -1,0 +1,2 @@
+Files: src/app/session.ts, src/app/asking.ts, tests/found/43-after-a-failed-save-changes-the-session-9.test.ts
+After a failed save of the sentences said back, `sayTopicBack` refused every further try because the phase was no longer `done`, so a second Save my sentences saved nothing; and `send` in `asking.ts` still passed a request on when it had been stopped while the key was fetched, which could leave a stopped tutor try-out waiting for ever.

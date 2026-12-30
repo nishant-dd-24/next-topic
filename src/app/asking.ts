@@ -167,6 +167,9 @@ async function send(deps: Deps, once: Once): Promise<{ reply: AiReply; took: num
   if (key?.state !== 'ok') throw new AiError('AI_KEY', '', null);
   if (model.mark === 'free') await countFree(deps, model);
 
+  // Stopped while the key was fetched or the request counted: nothing goes out any more
+  if (signal.aborted) throw new AiError('AI_TIMEOUT', 'stopped', 0);
+
   const before = deps.clock.now();
   const reply = await deps.ask({ service: model.service, key: key.value, model, thinking, request, max_tokens, signal });
   return { reply, took: deps.clock.now() - before };

@@ -1140,7 +1140,8 @@ function runLesson(deps: Deps, start: Start) {
       }),
     sayTopicBack: (text) =>
       act(async () => {
-        if (!current.can.say_back) return;
+        // Sentences that couldn't be stored may be saved again, with what stands in the box now
+        if (!current.can.say_back && !(current.phase === 'not saved' && kept.state.need === 'nothing')) return;
         const said = checked(text);
         if (said !== null) await sayBack(said);
       }),
