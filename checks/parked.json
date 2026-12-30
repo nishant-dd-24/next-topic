@@ -1,1 +1,9 @@
-{ "items": [] }
+{
+ "items": [
+  {
+   "kind": "step",
+   "step": "02",
+   "why": "GitHub's machines can't build the first .apk"
+  }
+ ]
+}
