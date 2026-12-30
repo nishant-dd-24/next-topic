@@ -1,0 +1,13 @@
+ok    every step before step 30a is finished, parked, or waits for a parked one
+ok    what step 30a stands on is finished
+ok    nothing is parked that may not be
+ok    files of the plan are unchanged
+ok    only files of step 30a were touched
+ok    no shortcuts in the code
+ok    nobody reaches into a layer above
+ok    no look and no words of its own in the screens
+ok    nothing prepared is left unwritten
+ok    no test is switched off
+ok    everything written is used
+ok    the new tests fail before the code exists
+PASSED, WITH 2 PARKED AND 2 STEPS WAITING. NO RELEASE UNTIL THAT IS EMPTY
