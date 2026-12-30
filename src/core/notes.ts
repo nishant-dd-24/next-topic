@@ -215,7 +215,7 @@ function parseBlock(
 /** All blocks of notes in a pasted text, in order. Empty when there are none. */
 export function readNotes(pasted: string): NotesBlock[] {
   const cleaned = cleanText(pasted).slice(0, MAX_PASTE);
-  const rawLines = cleaned.split('\n');
+  const rawLines = cleaned.split(/[\n\u2028\u2029]/);
   const bareLines = rawLines.map(bareLine);
 
   const blocks: NotesBlock[] = [];
