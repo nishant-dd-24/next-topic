@@ -35,7 +35,7 @@ export interface PromptInput {
 }
 
 function flatLine(value: string): string {
-  return value.replace(/\r?\n|\r/g, ' ');
+  return value.replace(/\r\n|[\n\r\u2028\u2029]/g, ' ');
 }
 
 /** The text for another chat app. */
