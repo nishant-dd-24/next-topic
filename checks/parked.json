@@ -1,3 +1,9 @@
 {
- "items": []
+ "items": [
+  {
+   "kind": "step",
+   "step": "03",
+   "why": "The trial app has a problem on made-up phones"
+  }
+ ]
 }
