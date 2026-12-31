@@ -8,14 +8,18 @@ import com.getcapacitor.BridgeActivity;
 
 public class MainActivity extends BridgeActivity {
 
+    private static final String WAITING = "app.nexttopic.personal.waiting";
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         registerPlugin(PhonePlugin.class);
-        // Android hands an old share over again when it rebuilds the app. Only a fresh start may use it.
+        // Android hands an old share over again when it rebuilds the app. Only a fresh start may use it. One that the page
+        // hasn't fetched yet comes back below, from what was saved
         if (savedInstanceState != null) {
-            setIntent(new Intent(Intent.ACTION_MAIN));
+            setIntent(Intent.makeMainActivity(getComponentName()));
         }
         super.onCreate(savedInstanceState);
+        if (savedInstanceState != null) phone().waitAgain(savedInstanceState.getString(WAITING));
         // Capacitor 9 needs this line on Android 13 and 14, and it must come after super.onCreate
         EdgeToEdge.enable(this);
         // Without this line Android lays a grey veil over the bar with the three buttons
@@ -27,5 +31,15 @@ public class MainActivity extends BridgeActivity {
         look.show(this, page);
         // Capacitor's own part for the bars sets the colour of their signs a moment later, so set it again after that
         page.post(() -> look.show(this, page));
+    }
+
+    @Override
+    public void onSaveInstanceState(Bundle state) {
+        super.onSaveInstanceState(state);
+        if (getBridge() != null) state.putString(WAITING, phone().waiting());
+    }
+
+    private PhonePlugin phone() {
+        return (PhonePlugin) getBridge().getPlugin("Phone").getInstance();
     }
 }

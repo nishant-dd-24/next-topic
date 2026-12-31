@@ -5,6 +5,7 @@ import android.content.ClipboardManager;
 import android.content.Context;
 import android.content.Intent;
 import android.content.pm.PackageInfo;
+import android.content.res.Configuration;
 import android.speech.tts.TextToSpeech;
 import android.speech.tts.UtteranceProgressListener;
 import android.view.WindowManager;
@@ -17,6 +18,7 @@ import com.getcapacitor.PluginMethod;
 import com.getcapacitor.annotation.CapacitorPlugin;
 import java.util.Locale;
 import java.util.Set;
+import org.json.JSONException;
 
 /** Everything the page can't do by itself inside an Android app. Error texts never contain a value. */
 @CapacitorPlugin(name = "Phone")
@@ -161,10 +163,36 @@ public class PhonePlugin extends Plugin {
         } else {
             return;
         }
+        keep(found);
+    }
+
+    private void keep(JSObject found) {
         synchronized (this) {
             launch = found;
         }
         notifyListeners("launch", new JSObject(), true);
+    }
+
+    /** What the page hasn't fetched yet, for the time in which Android rebuilds the app. Null when nothing waits */
+    synchronized String waiting() {
+        return launch == null ? null : launch.toString();
+    }
+
+    void waitAgain(String saved) {
+        if (saved == null) return;
+        try {
+            keep(new JSObject(saved));
+        } catch (JSONException e) {
+            // Only what waiting() wrote gets here
+            throw new IllegalStateException(e);
+        }
+    }
+
+    /** Android's text size can change while the app stays open, from the quick settings. The page asks for it anew */
+    @Override
+    protected void handleOnConfigurationChanged(Configuration now) {
+        super.handleOnConfigurationChanged(now);
+        getBridge().triggerWindowJSEvent("textsize");
     }
 
     /** Hands the waiting share or shortcut over once. */

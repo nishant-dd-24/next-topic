@@ -106,6 +106,7 @@ function connectPage(app: App, driver: Driver, phone: Phone | null): void {
     Android.addListener('pause', rest).catch(trouble);
     Android.addListener('resume', () => { scale(); wake(); }).catch(trouble);
     Android.addListener('backButton', () => { driver.back(); }).catch(trouble);
+    addEventListener('textsize', scale); // from PhonePlugin: changed while the app stays open
     scale();
   }
   for (const name of ['pointerdown', 'keydown'] as const) addEventListener(name, () => { driver.touched(); }, { passive: true });

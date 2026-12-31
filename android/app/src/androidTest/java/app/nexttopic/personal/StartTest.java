@@ -2,12 +2,17 @@ package app.nexttopic.personal;
 
 import static org.junit.Assert.assertEquals;
 
+import android.content.Intent;
+import android.os.ParcelFileDescriptor;
 import android.webkit.WebView;
 import androidx.test.core.app.ActivityScenario;
 import androidx.test.ext.junit.runners.AndroidJUnit4;
+import androidx.test.platform.app.InstrumentationRegistry;
+import java.io.InputStream;
 import java.util.concurrent.CountDownLatch;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicReference;
+import org.junit.Assume;
 import org.junit.Test;
 import org.junit.runner.RunWith;
 
@@ -39,6 +44,51 @@ public class StartTest {
             app.onActivity(activity -> assertEquals(100, activity.getBridge().getWebView().getSettings().getTextZoom()));
             app.recreate();
             waitFor(app, "document.documentElement.dataset.app", "\"ready\"");
+        }
+    }
+
+    @Test
+    public void aShareThatStillWaitsSurvivesARebuildAndComesOnce() throws Exception {
+        Assume.assumeTrue(VIEW >= 140);
+        try (ActivityScenario<MainActivity> app = ActivityScenario.launch(MainActivity.class)) {
+            waitFor(app, "document.documentElement.dataset.app", "\"ready\"");
+            // An empty page fetches nothing, so the share is still waiting when Android rebuilds the app
+            app.onActivity(activity -> activity.getBridge().getWebView().loadUrl("about:blank"));
+            waitFor(app, "location.href", "\"about:blank\"");
+            Intent share = new Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, "Kept over a rebuild");
+            app.onActivity(activity -> InstrumentationRegistry.getInstrumentation().callActivityOnNewIntent(activity, share));
+            app.recreate();
+            waitFor(app, "document.documentElement.dataset.app", "\"ready\"");
+            waitFor(app, SHOWN, "true");
+            // The page has it now, so another rebuild must not hand it over again
+            app.recreate();
+            waitFor(app, "document.documentElement.dataset.app", "\"ready\"");
+            Thread.sleep(2000);
+            assertEquals("false", ask(app, SHOWN));
+        }
+    }
+
+    @Test
+    public void followsTheTextSizeWhileItIsOpen() throws Exception {
+        Assume.assumeTrue(VIEW >= 140);
+        try (ActivityScenario<MainActivity> app = ActivityScenario.launch(MainActivity.class)) {
+            waitFor(app, "document.documentElement.dataset.app", "\"ready\"");
+            shell("settings put system font_scale 1.5");
+            waitFor(app, "Number(getComputedStyle(document.documentElement).getPropertyValue('--text-scale')) === 1.5", "true");
+        } finally {
+            shell("settings put system font_scale 1.0");
+        }
+    }
+
+    private static final String SHOWN =
+        "(document.body.textContent + [...document.querySelectorAll('textarea, input')].map((field) => field.value).join(' ')).includes('Kept over a rebuild')";
+
+    private static void shell(String command) throws Exception {
+        try (
+            ParcelFileDescriptor out = InstrumentationRegistry.getInstrumentation().getUiAutomation().executeShellCommand(command);
+            InputStream words = new ParcelFileDescriptor.AutoCloseInputStream(out)
+        ) {
+            while (words.read() != -1);
         }
     }
 
