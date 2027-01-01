@@ -1,3 +1,9 @@
 {
- "items": []
+ "items": [
+  {
+   "kind": "step",
+   "step": "45",
+   "why": "The private repository isn't ready"
+  }
+ ]
 }
