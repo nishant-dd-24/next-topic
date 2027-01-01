@@ -195,7 +195,7 @@ button.row:active, .act:active, .tab:active, .round:active { background: color-m
 .field:focus-within::after { content: ""; position: absolute; inset: auto var(--row-x) 0; height: 2px; background: var(--mark); }
 .field.bad span.why { color: var(--text-2); padding-bottom: var(--space-3); display: flex; gap: 6px; }
 .field.bad .icon { color: var(--problem); width: 1.125rem; height: 1.25rem; }
-.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(6.75rem, 1fr)); gap: var(--space-3); padding-inline: var(--group-x); }
+.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(6rem, 1fr)); gap: var(--space-3); padding-inline: var(--group-x); }
 .tile { --ring-on: var(--mark); position: relative; display: grid; gap: 2px; justify-items: center; text-align: center; padding-bottom: var(--space-2); border-radius: 18px; color: var(--text-1); font-weight: 500; font-size: var(--small-size); cursor: pointer; }
 .tile .mini { width: 100%; background: var(--ground); color: var(--text-1); border-radius: 16px; padding: 14px 9px 9px; display: grid; gap: 10px; margin-bottom: 8px; box-shadow: inset 0 0 0 1px var(--track); text-align: start; font: 500 .8125rem/1.3 var(--font); }
 .tile:has(:checked) .mini { box-shadow: inset 0 0 0 2px var(--ring-on); }
