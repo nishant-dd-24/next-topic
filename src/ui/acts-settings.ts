@@ -20,7 +20,6 @@ const DEFAULT_LEVELS: readonly Level[] = ['low', 'high', 'max'];
 const PRICE_RE = /^\d+(?:\.\d{1,6})?$/;
 const WHOLE_RE = /^\d+$/;
 const TIME_RE = /^(\d{2}):(\d{2})$/;
-const GITHUB_PREFIX_RE = /^(?:github_pat_|gh._)/;
 const ADDRESS_RE = /^(?:https?:\/\/\S+|[a-z0-9-]+(?:\.[a-z0-9-]+)*\.[a-z]{2,}(?:[/:?#]\S*)?)$/i;
 
 function withoutFields(
@@ -59,10 +58,12 @@ function stripKeyQuotes(pasted: string): string {
   return value;
 }
 
-function keyService(cleaned: string): AiKey {
+/** The service a key belongs to, by how it begins. null: nobody here knows it, so it is stored nowhere and sent nowhere */
+function keyService(cleaned: string): AiKey | null {
   if (cleaned.startsWith('sk-or-')) return 'openrouter';
-  if (cleaned.startsWith('AIza')) return 'google';
-  return 'meta';
+  if (cleaned.startsWith('AQ.') || cleaned.startsWith('AIza')) return 'google';
+  if (cleaned.startsWith('LLM_')) return 'meta';
+  return null;
 }
 
 function serviceOf(model: Model | undefined): AiKey {
@@ -541,10 +542,11 @@ export function settingsActs({ app, clock, out, state, ui, here, set, say, show,
 
         if (hasAi) {
           const cleaned = stripKeyQuotes(rawAi);
-          if (GITHUB_PREFIX_RE.test(cleaned)) {
+          const service = keyService(cleaned);
+          if (service === null) {
             bad['ai key'] = t('add.wrongKey');
           } else {
-            const err = await app.putKey(keyService(cleaned), cleaned);
+            const err = await app.putKey(service, cleaned);
             if (err !== null) {
               bad['ai key'] = t('add.wrongKey');
             }
