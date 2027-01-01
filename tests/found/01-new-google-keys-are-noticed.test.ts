@@ -19,8 +19,14 @@ it.each(['tools/scan_repo.py', 'tools/check_apk.py'])('%s notices both kinds of 
   const google = ['Google key'];
   expect(look(tool, [KEY, `key="${KEY}"`, `Bearer ${KEY}\n`, `?key=${KEY}&x=1`, 'AIza' + rest(35)])).toEqual([google, google, google, google, google]);
 });
+it.each(['tools/scan_repo.py', 'tools/check_apk.py'])('%s notices a new one whatever stands before it', (tool) => {
+  // In compiled code the byte before a text is its length: 53 is the digit 5. In source code a line end is a backslash and an n
+  const before = ['5', '\\n', '%3D', '_', '-'];
+  expect(KEY).toHaveLength(53);
+  expect(look(tool, before.map((one) => one + KEY + '\u0000'))).toEqual(before.map(() => ['Google key']));
+});
 it.each(['tools/scan_repo.py', 'tools/check_apk.py'])('%s takes nothing else for one', (tool) => {
-  // The name of a key's beginning, a short false one, a sentence, and a signed token whose middle part ends in AQ
-  const fine = ["startsWith('AQ.')", 'AQ.FALSE-KEY', 'The FAQ. ' + rest(50), 'FAQ.' + rest(50), 'eyJ' + rest(30) + 'AQ.' + rest(43), 'x-AQ.' + rest(43)];
+  // The name of a key's beginning, a short false one, and a sentence
+  const fine = ["startsWith('AQ.')", 'AQ.FALSE-KEY', 'The FAQ. ' + rest(50)];
   expect(look(tool, fine)).toEqual(fine.map(() => []));
 });

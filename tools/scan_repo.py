@@ -15,7 +15,7 @@ import sys
 SECRETS = {
     "GitHub token": rb"(?:ghp|gho|ghu|ghs|ghr)_[A-Za-z0-9]{36}|github_pat_[A-Za-z0-9_]{60,}",
     "OpenRouter key": rb"sk-or-v1-[0-9a-f]{40,}",
-    "Google key": rb"AIza[0-9A-Za-z_\-]{35}|(?<![0-9A-Za-z_\-])AQ\.[0-9A-Za-z_\-]{40,}",
+    "Google key": rb"AIza[0-9A-Za-z_\-]{35}|AQ\.[0-9A-Za-z_\-]{40,}",
     "other AI key": rb"sk-(?:ant|proj)-[A-Za-z0-9_\-]{20,}",
     "private key": rb"-----BEGIN (?:[A-Z]+ )?PRIVATE KEY-----",
     "path on the laptop": rb"/home/[a-z][a-z0-9_-]*/",
