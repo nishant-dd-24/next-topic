@@ -48,7 +48,7 @@ public class StartTest {
     }
 
     @Test
-    public void aShareThatStillWaitsSurvivesARebuildAndComesOnce() throws Exception {
+    public void aShareSurvivesRebuildsUntilItIsDiscarded() throws Exception {
         Assume.assumeTrue(VIEW >= 140);
         try (ActivityScenario<MainActivity> app = ActivityScenario.launch(MainActivity.class)) {
             waitFor(app, "document.documentElement.dataset.app", "\"ready\"");
@@ -60,7 +60,14 @@ public class StartTest {
             app.recreate();
             waitFor(app, "document.documentElement.dataset.app", "\"ready\"");
             waitFor(app, SHOWN, "true");
-            // The page has it now, so another rebuild must not hand it over again
+            // The page has it now, and its form stands open. Another rebuild must not lose it either
+            app.recreate();
+            waitFor(app, "document.documentElement.dataset.app", "\"ready\"");
+            waitFor(app, SHOWN, "true");
+            // Once it is thrown away, no rebuild brings it back
+            ask(app, "[...document.querySelectorAll('button')].find((button) => button.textContent.trim() === 'Discard').click()");
+            waitFor(app, SHOWN, "false");
+            Thread.sleep(1000);
             app.recreate();
             waitFor(app, "document.documentElement.dataset.app", "\"ready\"");
             Thread.sleep(2000);

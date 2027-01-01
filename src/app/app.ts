@@ -3,6 +3,7 @@ import type { Correction } from '../core/answers.ts';
 import { toAppError } from '../core/errors.ts';
 import type { ErrorCode } from '../core/errors.ts';
 import { HINT } from '../core/lesson.ts';
+import { undoneCodes } from '../core/list.ts';
 import type { ModelSettings, Pause } from '../core/models.ts';
 import { limitState, monthSums } from '../core/money.ts';
 import type { LimitState, MonthSums } from '../core/money.ts';
@@ -137,6 +138,8 @@ export interface App {
   undo: (code: Code) => Promise<void>;
   /** right: I checked, it was right, or Count it as right. later: Keep it for later. */
   settle: (correction: Correction, verdict: 'right' | 'later') => Promise<void>;
+  /** This seems wrong, for a reply whose part is closed: a file of its own, once for each reply. Returns its code, for undo */
+  markLate: (lesson: Code, n: number) => Promise<Code>;
   /** Takes one answer out of the count (verdict void). For Undo after Skip. Resolves with the code of the file */
   forget: (lesson: Code, n: number) => Promise<Code>;
   saveModels: (settings: ModelSettings) => Promise<void>;
@@ -510,7 +513,7 @@ export function createApp(deps: AppDeps): App {
     set({ keys: { github, openrouter, google, meta } });
   }
 
-  /** Nothing is saved, sent or paid because of a share */
+  /** Nothing becomes a topic or a note, is sent or paid because of a share. It only waits on this device until something is chosen */
   async function launch(): Promise<void> {
     if (phone === null) return;
     const found = await phone.takeLaunch().catch((error: unknown) => {
@@ -519,17 +522,23 @@ export function createApp(deps: AppDeps): App {
     if (found.kind === 'share') {
       const text = cleanText(found.text);
       const title = cleanText(found.title);
-      set({
-        shared: {
-          text: text.slice(0, MAX_PASTE).toWellFormed(),
-          title: title.slice(0, MAX_TITLE).toWellFormed(),
-          cut: found.cut || text.length > MAX_PASTE || title.length > MAX_TITLE,
-        },
-      });
+      const shared = {
+        text: text.slice(0, MAX_PASTE).toWellFormed(),
+        title: title.slice(0, MAX_TITLE).toWellFormed(),
+        cut: found.cut || text.length > MAX_PASTE || title.length > MAX_TITLE,
+      };
+      set({ shared });
+      // Android may rebuild the app while the form stands open
+      await store.set('shared', shared);
     } else if (found.kind !== 'none') {
       set({ wants: found.kind });
     }
   }
+
+  const noShare = (error: unknown): null => {
+    note(error);
+    return null;
+  };
 
   async function lookAtDevice(): Promise<void> {
     try {
@@ -712,6 +721,7 @@ export function createApp(deps: AppDeps): App {
 
     start: async () => {
       await repair();
+      if (phone !== null) set({ shared: await store.get('shared').catch(noShare) });
       await lookAtDevice();
       await listenToLaunch();
       await exchange.open().catch(noteDevice);
@@ -796,6 +806,17 @@ export function createApp(deps: AppDeps): App {
       await decide(correction.lesson, correction.n, what, verdict);
     },
 
+    markLate: async (lesson, n) => {
+      const { entries } = knowledge.known;
+      const undone = undoneCodes(entries);
+      const held = entries.find(
+        ({ file }) =>
+          file.kind === 'settle' && !undone.has(file.code) &&
+          file.lesson === lesson && file.n === n && file.what === 'statement' && file.verdict === 'later',
+      );
+      return held?.file.code ?? decide(lesson, n, 'statement', 'later');
+    },
+
     forget: (lesson, n) => decide(lesson, n, 'answer', 'void'),
 
     saveModels: async (settings) => {
@@ -848,6 +869,7 @@ export function createApp(deps: AppDeps): App {
 
     dropShared: () => {
       set({ shared: null });
+      void store.set('shared', null).catch(note);
     },
     dropWants: () => {
       set({ wants: null });

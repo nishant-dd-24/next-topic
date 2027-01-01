@@ -1,0 +1,4 @@
+Files: android/app/src/androidTest/java/app/nexttopic/personal/StartTest.java, src/app/app.ts, src/io/store.ts, src/ui/driver.ts, tests/found/28-a-late-mark-is-an-open-case.test.ts, tests/found/43-a-share-outlives-a-rebuild.test.ts, tests/found/43-seems-wrong-after-the-part-was-closed.test.ts, tools/laptop/notes.ts, checks/protected.sha256
+
+A reply can be marked after its part was closed, and a share waits until something is chosen
+When the app had left the screen for a moment, the part of the lesson was closed and sent, and "This seems wrong" could change nothing any more: it ended with the code BUG. Now the mark is a file of its own then, a `settle` about the statement with the verdict `later`, and the laptop's notes list it as an open case. The text that another app shared lay only in memory once the form stood open, so a rebuild by Android lost it. Now it waits on the device until it is added, saved as notes or thrown away.

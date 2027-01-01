@@ -486,8 +486,17 @@ export function createDriver(app: App, clock: Clock, out: Outside, options: { la
     const { session } = followed;
     const n = session.view().turns.at(-1)?.n;
     if (n === undefined) return;
-    await mark(session, n, true);
-    say(t('lesson.marked'), () => mark(session, n, false));
+    await session.seemsWrong(n, true);
+    const { code, turns } = session.view();
+    if (turns.find((one) => one.n === n)?.seems_wrong === true) {
+      say(t('lesson.marked'), () => mark(session, n, false));
+      return;
+    }
+    const problem = unshown(session);
+    if (problem !== null) throw new AppError(problem);
+    // Its part is closed, and a closed part never changes
+    const late = await app.markLate(code, n);
+    say(t('lesson.marked'), () => app.undo(late));
   }
 
   async function keepAsTopic(): Promise<void> {

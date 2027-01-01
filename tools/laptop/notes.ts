@@ -244,6 +244,8 @@ export async function notes(desk: Desk): Promise<void> {
   // 3. Open cases
   const undone = undoneCodes(ground.entries);
   const decided = new Set<string>();
+  /** Marked by the person after the part was closed: the mark is a file of its own then */
+  const markedLate = new Set<string>();
   for (const entry of ground.settled) {
     if (entry.verdict !== 'later') {
       decided.add(decisionKey(baseCode(entry.lesson), entry.n, entry.what));
@@ -252,6 +254,9 @@ export async function notes(desk: Desk): Promise<void> {
   for (const { file } of ground.entries) {
     if (file.kind === 'settle' && !undone.has(file.code) && file.verdict !== 'later') {
       decided.add(decisionKey(baseCode(file.lesson), file.n, file.what));
+    }
+    if (file.kind === 'settle' && !undone.has(file.code) && file.verdict === 'later' && file.what === 'statement') {
+      markedLate.add(decisionKey(baseCode(file.lesson), file.n, file.what));
     }
   }
   const isDecided = (base: string, n: number, what: 'answer' | 'statement'): boolean =>
@@ -359,7 +364,7 @@ export async function notes(desk: Desk): Promise<void> {
       }
 
       if (
-        turn.seems_wrong === true &&
+        (turn.seems_wrong === true || markedLate.has(decisionKey(base, turn.n, 'statement'))) &&
         !isDecided(base, turn.n, 'statement') &&
         !statementCases.has(`${base}/${String(turn.n)}`)
       ) {

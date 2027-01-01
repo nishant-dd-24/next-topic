@@ -100,6 +100,8 @@ export interface Values {
   /** The half-typed answer, and what it belongs to */
   typed: { code: Code; topic: string; n: number; text: string };
   settings: Record<string, string | number | boolean>;
+  /** What another app shared, until the person has chosen what to do with it. null: nothing waits */
+  shared: { text: string; title: string; cut: boolean } | null;
   /** By the name of the model. in_a_row: how often it was busy without a good reply in between */
   pauses: Record<string, { why: Pause['why']; until: number | null; in_a_row?: number }>;
   /** Free requests made, by what shares one limit (openrouter, or the name of the model), until the moment their day ends */
