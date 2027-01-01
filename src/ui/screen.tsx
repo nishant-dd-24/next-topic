@@ -51,7 +51,9 @@ function unseen(view: View, layout: Layout): string | null {
 
 /** What stands under "Or start with" */
 function Rest({ view, look, act, push }: Shown<NowView> & { push: boolean }): ReactNode {
-  if (view.others === null) return <OneBlock of={says(t('now.noOthers'), { push: true })} act={act} look={look} />;
+  // With a card, what stands above it is pushed down already. A second push would share the free room with it
+  const low = THEMES[look.theme].layout !== 'card';
+  if (view.others === null) return <OneBlock of={says(t('now.noOthers'), low ? { push: true } : {})} act={act} look={look} />;
   const quick = view.quick ? row(t('now.quick'), t('now.quickWhy'), { go: { do: 'quick check' } }) : null;
   const others = view.others.map((other) => row(other.name, other.why, { go: { do: 'first place', topic: other.topic } }));
   return (

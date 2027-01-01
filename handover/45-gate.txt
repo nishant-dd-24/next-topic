@@ -17,8 +17,8 @@ ok    the code stays under 900 KB
 ok    the whole app in Chrome
 ok    texts, icons and themes are the ones in copy/ and tokens/
 ok    all screens in a browser
-ok    tests as if in UTC (1220)
-ok    tests as if in Asia/Kolkata (1220)
-ok    tests as if in America/Los_Angeles (1220)
+ok    tests as if in UTC (1224)
+ok    tests as if in Asia/Kolkata (1224)
+ok    tests as if in America/Los_Angeles (1224)
 ok    built-in faults are noticed (44)
 PASSED
