@@ -540,12 +540,17 @@ export function createApp(deps: AppDeps): App {
     await readOwnKeys();
   }
 
+  /** Addresses whose key is stored already, while their service isn't on the list yet */
+  const keysOnTheWay = new Set<`https://${string}`>();
+
   /** Which added service has its key on this device. A key whose address was taken back, here or on the other device, is deleted */
   async function readOwnKeys(): Promise<void> {
-    const { services, known } = knowledge;
-    for (const address of goneAddresses(known.entries)) {
-      if ((await keys.get(address)).state !== 'none') await keys.remove(address);
+    const isGone = (address: `https://${string}`): boolean => !keysOnTheWay.has(address) && goneAddresses(knowledge.known.entries).includes(address);
+    for (const address of goneAddresses(knowledge.known.entries)) {
+      // Asked again right before it is deleted: the service may have been added anew meanwhile
+      if ((await keys.get(address)).state !== 'none' && isGone(address)) await keys.remove(address);
     }
+    const { services } = knowledge;
     const now: OwnNow[] = [];
     for (const one of services) now.push({ ...one, key: one.address === null ? 'none' : (await keys.get(one.address)).state });
     if (knowledge.services === services) set({ services: now });
@@ -900,13 +905,20 @@ export function createApp(deps: AppDeps): App {
       const moved = before?.address !== address;
       // The old key first: whatever happens after this, it is never there together with the new address
       if (moved && before?.address != null) await keys.remove(before.address);
-      if (key !== null) await keys.put(address, key);
-      const same_place = knowledge.services.filter((one) => one.code === code || one.address === address);
-      const [only] = same_place;
-      let now = only?.code ?? '';
-      if (same_place.length !== 1 || only?.address !== address || only.title !== title) {
-        now = await change({ do: 'service', title, address });
-        for (const old of same_place) await change({ do: 'undo', of: old.code });
+      let same_place: OwnService[] = [];
+      let now = '';
+      keysOnTheWay.add(address);
+      try {
+        if (key !== null) await keys.put(address, key);
+        same_place = knowledge.services.filter((one) => one.code === code || one.address === address);
+        const [only] = same_place;
+        now = only?.code ?? '';
+        if (same_place.length !== 1 || only?.address !== address || only.title !== title) {
+          now = await change({ do: 'service', title, address });
+          for (const old of same_place) await change({ do: 'undo', of: old.code });
+        }
+      } finally {
+        keysOnTheWay.delete(address);
       }
       const old = new Set(same_place.map((one) => one.code));
       let { settings } = knowledge;
