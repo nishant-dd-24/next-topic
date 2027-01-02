@@ -239,12 +239,11 @@ export function lookView(u: UiState): PageView {
       {
         is: 'tiles',
         label: t('settings.theme'),
-        tiles: (['charcoal', 'rosewood', 'gold'] as const).map((theme) => ({ theme, name: THEMES[theme].name })),
+        tiles: (['charcoal', 'rosewood', 'gold'] as const).map((theme) => ({ theme, name: THEMES[theme].name, says: `${THEMES[theme].about}. ${t('settings.themeWhy')}` })),
         on: u.look.theme,
         light: u.look.light,
         sample: t('settings.preview'),
       },
-      says(`${THEMES[u.look.theme].about}. ${t('settings.themeWhy')}`),
       section(t('settings.light')),
       seg(
         'light',

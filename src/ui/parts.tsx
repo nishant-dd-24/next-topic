@@ -618,21 +618,30 @@ function Tiles({ of, act }: { of: BlockOf<'tiles'>; act: Do }): ReactNode {
   // The small picture of "auto" looks as the app looks now
   const light = of.light === 'auto' ? document.documentElement.dataset['light'] : of.light;
   return (
-    <div className="tiles" role="radiogroup" aria-label={of.label}>
-      {of.tiles.map((tile) => (
-        <label key={tile.theme} className="tile">
-          <input type="radio" name="theme" checked={tile.theme === of.on} onChange={() => { act({ do: 'theme', theme: tile.theme }); }} />
-          <span className="mini" data-theme={tile.theme} data-light={light}>
-            <span>{of.sample}</span>
-            <span className="m-row" />
-            <span className="m-box">
-              <i />
+    <>
+      <div className="tiles" role="radiogroup" aria-label={of.label}>
+        {of.tiles.map((tile) => (
+          <label key={tile.theme} className="tile">
+            <input type="radio" name="theme" checked={tile.theme === of.on} onChange={() => { act({ do: 'theme', theme: tile.theme }); }} />
+            <span className="mini" data-theme={tile.theme} data-light={light}>
+              <span>{of.sample}</span>
+              <span className="m-row" />
+              <span className="m-box">
+                <i />
+              </span>
             </span>
-          </span>
-          {tile.name}
-        </label>
-      ))}
-    </div>
+            {tile.name}
+          </label>
+        ))}
+      </div>
+      <div className="tile-says">
+        {of.tiles.map((tile) => (
+          <p key={tile.theme} className="hint-text" data-theme={tile.theme} aria-hidden={tile.theme === of.on ? undefined : true}>
+            {tile.says}
+          </p>
+        ))}
+      </div>
+    </>
   );
 }
 

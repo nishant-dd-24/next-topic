@@ -70,7 +70,21 @@ function look({ kb, wide }) {
       await p.close();
     } };
   const note = (z, id, what) => { const k = `${id}  ${what.replace(/\d+(\.\d+)?/g, "#")}`; if (!found.has(k)) found.set(k, { id, what, where: [] }); found.get(k).where.push(z.name); };
-  await Promise.all(Array.from({ length: 6 }, run)); await b.close();
+  await Promise.all(Array.from({ length: 6 }, run));
+  // a change of the theme moves nothing on the page where it is changed
+  const still = async ([w, text]) => {
+    const p = await b.newPage({ viewport: { width: w, height: 915 } }); await p.goto(url); let first = null;
+    for (const light of ["night", "day"]) for (const theme of T) {
+      await p.evaluate(([i, o]) => APP.look(i, o), ["settings.look", { theme, light, text }]); await p.evaluate(() => document.fonts.ready);
+      const now = await p.evaluate(() => Object.fromEntries([[".tile", "left top width height"], [".mini", "left top width height"], [".mini > span", "left top width height"], [".section", "height"], [".section h2", "top height"], [".seg label", "top height"], [".group", "top"]].flatMap(([q, sides]) => [...document.querySelectorAll(q)].flatMap((el, i) => sides.split(" ").map((side) => [`${q} ${i + 1} ${side}`, el.getBoundingClientRect()[side]])))));
+      first ??= now; n++;
+      for (const [what, v] of Object.entries(now)) if (Math.abs(v - first[what]) > 0.6) note({ name: `${theme} ${light}, ${w} wide, ${text * 100}% text` }, "settings.look", `moves with the theme: ${what}, ${Math.round(v - first[what])}`);
+      if (text === 1 && new Set([1, 2, 3].map((i) => Math.round(now[`.tile ${i} top`]))).size !== 1) note({ name: `${theme} ${light}, ${w} wide` }, "settings.look", "the themes don't stand in one row");
+    }
+    await p.close();
+  };
+  if (!only || "settings.look".startsWith(only)) await Promise.all([[381, 1], [381, 1.3], [381, 2], [360, 1], [1440, 1]].map(still));
+  await b.close();
   // the files themselves
   const file = (p) => fs.readFileSync(path.join(root, p), "utf8"), fixed = [];
   if (!arg("url")) {

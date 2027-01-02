@@ -147,7 +147,8 @@ export type Block =
   | { is: 'choices'; kids: (Button | Action)[] }
   | { is: 'pair'; kids: Action[] }
   | { is: 'seg'; name: string; label: string; items: { v: string; words: string; go: Act }[]; on: string }
-  | { is: 'tiles'; label: string; tiles: { theme: Theme; name: string }[]; on: Theme; light: Light; sample: string }
+  /** says: the sentence below the tiles while this theme is on */
+  | { is: 'tiles'; label: string; tiles: { theme: Theme; name: string; says: string }[]; on: Theme; light: Light; sample: string }
   | { is: 'past'; turns: (Turn | Said)[] }
   /** Room around the others. push: moves them down to the thumb on a phone */
   | { is: 'block'; kids: Block[] } | { is: 'push'; kids: Block[] };

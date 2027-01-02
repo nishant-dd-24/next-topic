@@ -65,8 +65,8 @@ S("settings.main", "All settings on one page", (look) => page("settings", scroll
   U.section(t("settings.lessons")), U.group(U.toggle(t("settings.breaks"), t("settings.breaksWhy"), true, "sw-breaks"), U.toggle(t("settings.aloud"), t("settings.aloudWhy"), false, "sw-loud")),
   U.section(t("settings.about")), U.group(U.row(t("settings.version", { v: "1.0.0" }), t(look.wide ? "settings.versionLaptop" : "settings.versionWhy")), U.row(t("settings.licences"), null, { go: "settings.main" })))));
 S("settings.look", "Theme and light. A change shows at once", (look) => sub("settings", t("settings.look"), "settings.main", U.section(t("settings.theme")),
-{ is: "tiles", label: t("settings.theme"), tiles: Object.entries(THEMES).map(([theme, { name }]) => ({ theme: theme as B.Theme, name })), on: look.theme, light: look.light, sample: t("settings.preview") },
-U.says(`${THEMES[look.theme].about}. ${t("settings.themeWhy")}`), U.section(t("settings.light")),
+{ is: "tiles", label: t("settings.theme"), tiles: Object.entries(THEMES).map(([theme, { name, about }]) => ({ theme: theme as B.Theme, name, says: `${about}. ${t("settings.themeWhy")}` })), on: look.theme, light: look.light, sample: t("settings.preview") },
+U.section(t("settings.light")),
 U.seg("light", t("settings.light"), [["night", t("settings.night")], ["day", t("settings.day")], ["auto", t(look.wide ? "settings.autoLaptop" : "settings.auto")]], look.light),
 U.section(t("settings.size")), U.group(U.row(t(look.wide ? "settings.sizeLaptop" : "settings.sizeWhy"), null, { kind: "slim plain" }))));
 
