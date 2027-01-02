@@ -390,11 +390,14 @@ export function createApp(deps: AppDeps): App {
     if (lesson === null || lesson.state.on_table === '') return null;
     const { on_table } = lesson.state;
     const hint = on_table.startsWith(HINT);
+    // The open lesson knows it first: the storage gets it a moment after the last letter
+    const open = opened?.session.view();
+    const stored = typed?.code === lesson.code && typed.n === lesson.n ? typed.text : '';
     return {
       topic: lesson.topic,
       question: hint ? on_table.slice(HINT.length) : on_table,
       hint,
-      typed: typed?.code === lesson.code && typed.n === lesson.n ? typed.text : '',
+      typed: open?.code === lesson.code ? open.typed : stored,
       last_at: lesson.last_at,
     };
   }
@@ -643,7 +646,11 @@ export function createApp(deps: AppDeps): App {
     const stop = session.subscribe(() => {
       const before = phase;
       const stood = on_table;
-      ({ phase, on_table } = session.view());
+      const view = session.view();
+      ({ phase, on_table } = view);
+      // Typing stores no new files, so nothing else would tell Now of it
+      const { kept } = state;
+      if (kept !== null && kept.topic === view.topic && kept.typed !== view.typed) set({ kept: { ...kept, typed: view.typed } });
       // A hint or a skip changes what stands on the table, but not the phase
       if (phase === before && on_table === stood) return;
       smallNow();
