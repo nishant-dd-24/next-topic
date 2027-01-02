@@ -36,7 +36,7 @@ describe('a lesson', () => {
     expect(draw('lesson.explained', look('rosewood'))).toContain('class="ask next"');
   });
   it('a notice stands right above the box, a message above both', () => {
-    expect(order(draw('lesson.offline', look('charcoal')), 'class="foot"', 'class="box free"', 'class="waiting"', 'role="status"')).toEqual([]);
+    expect(order(draw('lesson.thinking', look('charcoal')), 'class="foot"', 'class="box free"', 'class="waiting"', 'role="status"')).toEqual([]);
     expect(order(draw('lesson.miss', look('charcoal'), { toast: { words: 'Marked' }, notice: { is: 'notice', words: 'Something', acts: [] } }), 'class="foot"', 'class="toast"', 'class="notice"', 'class="box free"')).toEqual([]);
   });
   it('a long question can be scrolled with the keyboard, code too', () => {

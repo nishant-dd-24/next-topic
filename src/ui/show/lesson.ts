@@ -5,7 +5,7 @@ import { HINT } from '../../core/lesson.ts';
 import { cleanText, MAX_ANSWER, quotedFrom, splitQuestion } from '../../core/text.ts';
 import type { Model, Result } from '../../core/types.ts';
 import { act, btn, choices, mine, notice, reply, says, topBack, turn, waiting } from '../blocks.ts';
-import type { Action, Box, Foot, LessonScreen, Notice, PageView, Said, Turn } from '../blocks.ts';
+import type { Action, Box, Button, Foot, LessonScreen, Notice, PageView, Said, Turn } from '../blocks.ts';
 import { date, exact, rough, seconds, stoppedAt } from '../format.ts';
 import type { UiState } from '../state.ts';
 import { t } from '../t.ts';
@@ -88,9 +88,11 @@ function leftOfBox(v: LessonView, asked: boolean, empty_box: boolean): Action | 
   return v.can.explain ? act(t('lesson.explain'), { do: 'explain' }) : null;
 }
 
-function answerBox(u: UiState, v: LessonView, asked: boolean, key: string, value: string): Box {
+/** One field for each question, whatever becomes of its answer, so that the keyboard stays */
+const boxKey = (v: LessonView): string => `answer ${v.topic} ${String(v.run)} ${String(v.turns.length)}`;
+
+function answerBox(u: UiState, v: LessonView, asked: boolean, key: string, value: string, left = leftOfBox(v, asked, value.trim() === '')): Box {
   const empty_box = value.trim() === '';
-  const left = leftOfBox(v, asked, empty_box);
   return {
     is: 'box',
     key,
@@ -118,14 +120,34 @@ function practiseInstead(topic: string): Action {
   return act(t('lesson.practiseInstead'), { do: 'go', to: { page: 'practise', topic } });
 }
 
-function offline(s: AppState, v: LessonView): Foot {
+/** The answer box where nobody can answer now. Once its text is saved as an answer, `instead` takes the place of Check my answer */
+function openBox(u: UiState, v: LessonView, note: string | null, left: Action | null, instead: Button | null): Box {
+  const value = u.text.answer ?? v.typed;
+  const text = cleanText(value).trim();
+  const { right, ...box } = answerBox(u, v, false, boxKey(v), value, left);
+  const button = text === '' || text === v.waiting ? instead : right;
+  return {
+    ...box,
+    ...(button === null || button === undefined ? {} : { right: button }),
+    // How many letters are left is more urgent
+    ...(note === null || letters(value) >= MAX_ANSWER - FEW_LEFT ? {} : { note, calm: true }),
+  };
+}
+
+function offline(s: AppState, u: UiState, v: LessonView): Foot {
   const asked = isAsked(s, v);
+  if (v.can.send) {
+    const first = asked && [...v.before, ...v.turns].every((one) => one.reply === '');
+    const saved = v.waiting !== null && cleanText(u.text.answer ?? v.typed).trim() === v.waiting;
+    const note = !saved ? t('lesson.offline') : first ? t('ask.offline') : t('lesson.saved');
+    return openBox(u, v, note, asked ? null : practiseInstead(v.topic), null);
+  }
   if (asked && [...v.before, ...v.turns].every((one) => one.reply === '')) return waiting(t('ask.offline'));
   const words = v.waiting === null ? t('notice.offline') : t('lesson.saved');
   return waiting(words, ...(asked ? [] : [practiseInstead(v.topic)]));
 }
 
-function askAgain(v: LessonView): { notice: Notice; foot: Foot } {
+function askAgain(u: UiState, v: LessonView): { notice: Notice; foot: Foot } {
   const words =
     v.error === 'AI_TIMEOUT'
       ? t('lesson.gaveUp')
@@ -134,15 +156,7 @@ function askAgain(v: LessonView): { notice: Notice; foot: Foot } {
         : t('lesson.three');
   return {
     notice: notice(words),
-    foot: {
-      is: 'box',
-      key: 'again',
-      field: 'answer',
-      value: '',
-      place: t('now.answer'),
-      left: act(t('lesson.change'), { do: 'model sheet' }),
-      right: btn(t('lesson.askAgain'), { do: 'ask again' }),
-    },
+    foot: openBox(u, v, null, act(t('lesson.change'), { do: 'model sheet' }), btn(t('lesson.askAgain'), { do: 'ask again' })),
   };
 }
 
@@ -166,23 +180,35 @@ function askFirst(s: AppState, v: LessonView, paid: NonNullable<LessonView['ask_
   };
 }
 
+/** Why nobody can answer, for the cases that no clock ends */
+function whyNobody(s: AppState): string {
+  const now = s.knowledge.settings.teach.map((name) => s.models[name]).filter((one) => one !== undefined);
+  if (now.some((one) => one.key === 'unreadable')) return t('notice.keys');
+  const able = now.filter((one) => one.key === 'ok');
+  if (able.length === 0) return t('lesson.noKey');
+  return able.every((one) => one.pause?.why === 'key') ? t('lesson.badKey') : t('lesson.nobody');
+}
+
 function noModel(s: AppState, u: UiState, v: LessonView): { notice?: Notice; foot: Foot } {
   const change = act(t('lesson.change'), { do: 'model sheet' });
   const back = freeAgain(s, u);
   const pause = back === null ? null : (s.models[back.model]?.pause ?? null);
   if (back !== null && pause?.why === 'busy' && pause.until !== null && pause.until - u.now <= BUSY_MS) {
-    return { foot: waiting(t('lesson.busy', { model: back.model, n: seconds(pause.until - u.now) }), change) };
+    const busy = t('lesson.busy', { model: back.model, n: seconds(pause.until - u.now) });
+    return { foot: v.can.send ? openBox(u, v, busy, change, null) : waiting(busy, change) };
   }
   const words =
     v.error === 'LIMIT_REACHED' || s.money.state === 'reached'
       ? t('lesson.limit', { sum: rough(s.money.limit_inr) })
       : back === null
-        ? null
+        ? whyNobody(s)
         : t('lesson.none', back);
-  const foot = isAsked(s, v)
-    ? choices(btn(t('lesson.askAgain'), { do: 'ask again' }), change)
-    : choices(btn(t('lesson.otherApp'), { do: 'other app', topic: v.topic }), practiseInstead(v.topic));
-  return { ...(words === null ? {} : { notice: notice(words) }), foot };
+  const [button, beside] = isAsked(s, v)
+    ? [btn(t('lesson.askAgain'), { do: 'ask again' }), change]
+    : [btn(t('lesson.otherApp'), { do: 'other app', topic: v.topic }), practiseInstead(v.topic)];
+  // Under the box, because a notice above it would push it away from the finger
+  if (v.can.send) return { foot: openBox(u, v, words, beside, button) };
+  return { notice: notice(words), foot: choices(button, beside) };
 }
 
 function finishing(v: LessonView): Foot {
@@ -204,9 +230,9 @@ export function bottom(s: AppState, u: UiState, v: LessonView): { foot: Foot; no
     case 'thinking':
       return { foot: thinking(u, v) };
     case 'offline':
-      return { foot: offline(s, v) };
+      return { foot: offline(s, u, v) };
     case 'ask again':
-      return askAgain(v);
+      return askAgain(u, v);
     case 'not saved':
       return {
         notice: notice(t('lesson.notSaved'), act(t('do.copy'), { do: 'copy answer' })),
@@ -220,9 +246,9 @@ export function bottom(s: AppState, u: UiState, v: LessonView): { foot: Foot; no
       return { foot: finishing(v) };
     case 'answer':
     case 'say back': {
-      const key = `answer ${v.topic} ${String(v.run)} ${String(v.turns.length)}`;
+      const box = answerBox(u, v, isAsked(s, v), boxKey(v), u.text.answer ?? v.typed);
       return {
-        foot: answerBox(u, v, isAsked(s, v), key, u.text.answer ?? v.typed),
+        foot: u.online || box.note !== undefined ? box : { ...box, note: t('lesson.offline'), calm: true },
         ...(v.notice === null ? {} : { notice: byItself(v.notice) }),
       };
     }
@@ -249,7 +275,8 @@ export function lessonView(s: AppState, u: UiState, v: LessonView): LessonScreen
   const on_table = result === null && !v.saying_back ? v.on_table : '';
 
   const shown = answers.map((one) => shownTurn(one, one === last ? on_table : ''));
-  if (result === null && v.phase !== 'not saved' && v.waiting !== null && v.waiting !== '') shown.push(turn(mine(v.waiting)));
+  // While it stands in the box, it doesn't stand here as well
+  if (result === null && v.phase !== 'not saved' && !v.can.send && v.waiting !== null && v.waiting !== '') shown.push(turn(mine(v.waiting)));
   const turns = folded(u, shown);
 
   // A part ended with this result if its name is told and the lesson has moved on to another part

@@ -82,7 +82,7 @@ export interface LessonView {
   came_back: 'waiting' | 'typed' | null;
   /** Their answer that waits for a reply, or stays there because it couldn't be saved */
   waiting: string | null;
-  /** What was typed and not sent, only for the question on the table */
+  /** What stands in the box, only for the question on the table. An answer that nobody could take stands there again */
   typed: string;
   turns: ShownTurn[];
   /** The moment the request went out, for "Thinking, 6 s" */
@@ -110,6 +110,8 @@ export interface Session {
   more: () => Promise<void>;
   sayTopicBack: (text: string) => Promise<void>;
   askAgain: () => Promise<void>;
+  /** The lesson is opened again: a model may be there by now. What waits goes out then, and isn't waited for */
+  lookAgain: () => Promise<void>;
   agree: (yes: boolean) => Promise<void>;
   choose: (model: string, thinking: Level, how: 'next reply' | 'this lesson') => Promise<void>;
   seemsWrong: (n: number, wrong: boolean) => Promise<void>;
@@ -364,6 +366,8 @@ function runLesson(deps: Deps, start: Start) {
   let typed = start.typed;
   let came_back = start.came_back;
   let unsaved: string | null = null;
+  /** The box was emptied while its answer was waiting for the tutor */
+  let emptied = false;
   let phase: Phase | null = null;
   let since: number | null = null;
   let error: ErrorCode | null = null;
@@ -691,6 +695,7 @@ function runLesson(deps: Deps, start: Start) {
     }
     unsaved = null;
     came_back = null;
+    emptied = false;
     made = 0;
     await emptyTyped();
     return true;
@@ -786,6 +791,20 @@ function runLesson(deps: Deps, start: Start) {
   }
 
   // ---- asking
+
+  /** Something else stands in the box than the answer that waits. Then it is a draft again, and nothing goes out by itself */
+  function changed(held: OpenAnswer): boolean {
+    const text = cleanText(typed).trim();
+    return emptied || (text !== '' && text !== held.turn.said);
+  }
+
+  /** Nobody could answer: what was sent stands in the box again */
+  async function putBack(held: OpenAnswer): Promise<void> {
+    typed = held.turn.said ?? '';
+    await saveTyped().catch((thrown: unknown) => {
+      error = toAppError(thrown).code;
+    });
+  }
 
   function inputFor(kind: TeachInput['case'], held: OpenAnswer | null, again: TeachInput['again']): TeachInput {
     const known = deps.knowledge();
@@ -884,7 +903,7 @@ function runLesson(deps: Deps, start: Start) {
   async function perform(): Promise<void> {
     for (;;) {
       const held = waiting;
-      if (held === null && kept.state.need !== 'question') {
+      if (held === null ? kept.state.need !== 'question' : changed(held)) {
         await refreshModel();
         phase = null;
         since = null;
@@ -895,9 +914,11 @@ function runLesson(deps: Deps, start: Start) {
       if (isLeaving()) {
         phase = 'ask again';
         since = null;
+        if (held !== null) await putBack(held);
         show();
         return;
       }
+      if (typed !== '') void emptyTyped();
       const kind = caseOf(held);
       const control = new AbortController();
       controller = control;
@@ -950,6 +971,7 @@ function runLesson(deps: Deps, start: Start) {
         phase = outcome.why === 'stopped' ? 'ask again' : outcome.why;
         error = outcome.error;
       }
+      if (held !== null) await putBack(held);
       break;
     }
     await refreshModel();
@@ -1072,6 +1094,7 @@ function runLesson(deps: Deps, start: Start) {
     },
     type: (text) => {
       typed = text.slice(0, MAX_BLOCK);
+      emptied = waiting !== null && typed.trim() === '' && (waiting.turn.said ?? '') !== '';
       show();
       stopTyping();
       const control = new AbortController();
@@ -1155,6 +1178,20 @@ function runLesson(deps: Deps, start: Start) {
         made = 0;
         await perform();
       }),
+    lookAgain: async () => {
+      if (current.phase !== 'no model' || running !== null) return;
+      try {
+        await refreshModel();
+      } catch (thrown) {
+        failed(thrown);
+        return;
+      }
+      if (model === null) return;
+      void act(async () => {
+        clear();
+        await perform();
+      });
+    },
     agree: (yes) =>
       act(async () => {
         if (askFirst === null) return;
@@ -1341,7 +1378,7 @@ export async function openSession(deps: SessionDeps, topic: string, how: 'lesson
   }
 
   const saved = await deps.store.get('typed');
-  const typed = waiting === null && saved?.code === kept.code && saved.n === kept.n ? saved.text : '';
+  const typed = saved?.code === kept.code && saved.n === kept.n ? saved.text : '';
   const finished = finishedTurns(deps, kept.code, answers);
   let before: Turn[] = [];
   if (finished.length === 0 && kept.state.asked !== null) {
@@ -1355,7 +1392,7 @@ export async function openSession(deps: SessionDeps, topic: string, how: 'lesson
   }
   await deps.store.set('lesson', kept);
 
-  const came_back = waiting !== null ? 'waiting' : typed !== '' ? 'typed' : null;
+  const came_back = waiting !== null && (typed === '' || typed === waiting.turn.said) ? 'waiting' : typed !== '' ? 'typed' : null;
   const lesson = runLesson(deps, { kept, waiting, finished, before, typed, came_back });
   await lesson.begin();
   if (waiting !== null || kept.state.need === 'question') lesson.askAtOnce();

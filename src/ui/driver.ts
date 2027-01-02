@@ -65,7 +65,7 @@ const PARENTS: Partial<Record<Place['page'], Place>> = {
   licences: { page: 'settings' },
 };
 /** What the page of a lesson shows by itself, besides every error of a tutor */
-const SHOWN_ERRORS: ReadonlySet<ErrorCode> = new Set<ErrorCode>(['OFFLINE', 'LIMIT_REACHED', 'ANSWER_LONG']);
+const SHOWN_ERRORS: ReadonlySet<ErrorCode> = new Set<ErrorCode>(['OFFLINE', 'LIMIT_REACHED', 'NO_MODEL_LEFT', 'ANSWER_LONG']);
 
 const isLessonPage = (place: Place): boolean => place.page === 'lesson' || place.page === 'quick';
 
@@ -414,6 +414,8 @@ export function createDriver(app: App, clock: Clock, out: Outside, options: { la
     if (typed !== undefined) next.type(typed);
     const to: Place = page === 'quick' ? { page: 'quick' } : { page: 'lesson', topic };
     goTo([HOME, to], { ...(typed === undefined ? {} : { text: { answer: typed } }), ...more });
+    // Not before the lesson is shown: what is typed on Now until then would be lost
+    await next.lookAgain();
   }
 
   async function quickCheck(topics: string[]): Promise<void> {

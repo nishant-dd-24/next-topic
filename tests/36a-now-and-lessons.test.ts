@@ -163,13 +163,16 @@ describe('a lesson', () => {
   it('nobody can answer', async () => {
     const w = await make();
     const { session } = await inLesson(w);
-    const at = (change: Partial<LessonView>, state: (s: AppState) => Partial<AppState> = () => ({})): View => drawn(w, state, { page: 'lesson', topic: FLOATS }, { lesson: { view: { ...session.view(), waiting: 'x', ...change } } });
+    const at = (change: Partial<LessonView>, state: (s: AppState) => Partial<AppState> = () => ({})): View => drawn(w, state, { page: 'lesson', topic: FLOATS }, { lesson: { view: { ...session.view(), waiting: 'x', typed: 'x', ...change } } });
     const pause = (why: 'busy' | 'day used', ms: number) => (s: AppState): Partial<AppState> => ({ models: { ...s.models, [HYDROGEN]: { ...s.models[HYDROGEN], pause: { why, until: w.clock.now() + ms } } as AppState['models'][string] } });
     same('lesson: busy for a moment', at({ phase: 'no model', error: 'AI_BUSY' }, pause('busy', 40_000)));
     same('lesson: nobody until later', at({ phase: 'no model', error: 'AI_DAY_USED' }, pause('day used', 5 * 3_600_000)));
     same('lesson: no key at all', at({ phase: 'no model', error: null }, (s) => ({ models: Object.fromEntries(Object.entries(s.models).map(([name, one]) => [name, { ...one, key: 'none' as const }])) })));
+    const refused = (why: 'key' | 'gone') => (s: AppState): Partial<AppState> => ({ models: Object.fromEntries(Object.entries(s.models).map(([name, one]) => [name, { ...one, pause: { why, until: null } }])) });
+    same('lesson: every key was refused', at({ phase: 'no model', error: null }, refused('key')));
+    same('lesson: nobody, and no clock ends it', at({ phase: 'no model', error: null, waiting: null, typed: '' }, refused('gone')));
     same('lesson: the monthly limit', at({ phase: 'no model', error: 'LIMIT_REACHED' }));
-    same('lesson: asks before it costs money', at({ phase: 'ask first', ask_first: { name: EMBER, inr: 0.08 } }));
+    same('lesson: asks before it costs money', at({ phase: 'ask first', can: { ...session.view().can, send: false }, ask_first: { name: EMBER, inr: 0.08 } }));
     same('lesson: the answer is not saved', at({ phase: 'not saved' }));
     same('lesson: a lower level', at({ waiting: null, notice: { kind: 'lower level', name: EMBER, thinking: 'medium' } }));
     same('lesson: another model for one reply', at({ waiting: null, model: { name: HYDROGEN, thinking: 'xhigh', for_one_reply: true } }));

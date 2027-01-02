@@ -8,7 +8,7 @@
  ],
  "tests": [
   "every piece shows all it was given rows: 256 different ones",
-  "every piece shows all it was given blocks: 311 different ones",
+  "every piece shows all it was given blocks: 309 different ones",
   "every piece shows all it was given a grey button can be read but not tapped",
   "every piece shows all it was given words from a person or a tutor stay words",
   "the drawing up to six boxes with arrows downwards",

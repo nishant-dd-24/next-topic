@@ -74,7 +74,9 @@ S("lesson.first", "A fresh question", () => lesson(talk({ q: F.fork, main: null,
 S("lesson.typing", "Answering, with the keyboard open", () => lesson(talk({ q: F.forkFollow, kb: true, turns: [missed()], box: box({ value: F.a2 }) })));
 S("lesson.thinking", "The answer is on its way", () => lesson(talk({ q: F.forkFollow, turns: [missed(), sent()], box: U.waiting(t("lesson.thinking", { n: 6 })) })));
 S("lesson.slow", "No reply after 20 seconds", () => lesson(talk({ q: F.forkFollow, turns: [sent()], box: U.waiting(t("lesson.thinkingLong", { n: 21 }), U.act(t("lesson.wait"), "lesson.thinking"), U.act(t("lesson.change"), "lesson.model")) })));
-const failed = (words: string): Sample => lesson(talk({ q: F.forkFollow, turns: [sent()], notice: U.notice(words), box: U.box({ left: U.act(t("lesson.change"), "lesson.model"), right: U.btn(t("lesson.askAgain"), "lesson.thinking") }) }));
+const failed = (words: string): Sample => lesson(talk({ q: F.forkFollow, notice: U.notice(words), box: U.box({ value: F.a2, left: U.act(t("lesson.change"), "lesson.model"), right: U.btn(t("lesson.askAgain"), "lesson.thinking") }) }));
+/** Nobody can answer: the box stays, and the line below it says why */
+const alone = (note: string, o: Parameters<typeof U.box>[0] = {}): Sample => lesson(talk({ q: F.forkFollow, box: U.box({ value: F.a2, left: U.act(t("lesson.practiseInstead"), "practise.ask"), right: U.btn(t("lesson.otherApp"), "chat.opened"), note, calm: true, ...o }) }));
 S("lesson.late", "No reply after 90 seconds", () => failed(t("lesson.gaveUp")));
 S("lesson.cutoff", "The reply broke off, was empty or was refused", () => failed(t("lesson.cutOff")));
 S("lesson.three", "Three requests without a usable reply", () => failed(t("lesson.three")));
@@ -88,16 +90,20 @@ S("lesson.right", "Right", () => lesson(talk({ turns: [U.turn(U.mine(F.a3, "only
 S("lesson.changed", "The same idea in a new case", () => lesson(talk({ q: F.exec, main: null, kind: t("lesson.changed"), box: box() })));
 S("lesson.explained", "Third miss, or Explain: an explanation with a drawing, then saying it back", () => lesson(talk({ turns: [U.turn(U.name(t("lesson.works")), U.reply(F.exp, true), U.drawing([["parent", "same page"], ["child", "same page"], ["same page", "page fault"], ["page fault", "copy for the writer"]]))], say: t("lesson.sayBack"), box: box({ left: null, place: t("lesson.sayBackHere") }) })));
 S("lesson.partdone", "A part is done, and its name is told", () => lesson(talk({ state: "fhf", main: null, turns: [U.turn(U.mine("almost nothing, exec throws the old pages away"), U.reply("Right. Only pages written before exec were ever copied.", true)), U.turn(U.name(t("lesson.partDone", { part: "Copy-on-write" }), true), U.reply(t("lesson.comesBack", { date: "10 January" })))], box: U.choices(U.btn(t("lesson.finish"), "break.topic"), U.act(t("lesson.more"), "lesson.first")) })));
-S("lesson.offline", "No signal: the answer waits", () => lesson(talk({ q: F.forkFollow, turns: [sent()], box: U.waiting(t("lesson.saved"), U.act(t("lesson.practiseInstead"), "practise.ask")) })));
+S("lesson.offline", "No signal: the answer waits", () => alone(t("lesson.saved"), { right: null }));
 S("lesson.again", "The app was closed while the answer was on its way", () => lesson(talk({ q: F.forkFollow, turns: [sent()], box: U.waiting(`${t("lesson.again")} ${t("lesson.thinking", { n: 2 })}`) })));
 S("lesson.restored", "The app was closed while typing", () => lesson(talk({ q: F.forkHint, kind: t("lesson.hintSays"), turns: [U.turn(U.mine("the parent copies everything when it notices"), U.reply(t("lesson.notYet")))], box: box({ value: "maybe the kernel makes the pages", left: Explain(), note: t("lesson.restored"), calm: true }) })));
 S("lesson.other", "Another model has taken over", () => lesson(talk({ q: F.forkFollow, turns: [missed()], notice: U.notice(t("lesson.tookOver", { old: "Ember", new: "Hydrogen" })), box: box() })));
 S("lesson.key", "The key was refused, and another model answers", () => lesson(talk({ q: F.forkFollow, turns: [missed()], notice: U.notice(t("lesson.keyRefused", { old: "Ember", new: "Hydrogen" }), U.act(t("lesson.replaceKey"), "settings.aikey")), box: box() })));
 S("lesson.level", "The level wasn't accepted", () => lesson(talk({ q: F.forkFollow, turns: [missed()], notice: U.notice(t("lesson.level", { model: "Ember", level: "High" })), box: box() })));
-S("lesson.busy", "Too many requests for a moment", () => lesson(talk({ q: F.forkFollow, turns: [sent()], box: U.waiting(t("lesson.busy", { model: "Ember", n: 40 }), U.act(t("lesson.change"), "lesson.model")) })));
+S("lesson.busy", "Too many requests for a moment", () => alone(t("lesson.busy", { model: "Ember", n: 40 }), { left: U.act(t("lesson.change"), "lesson.model"), right: null }));
 S("lesson.paid", "The next model costs money: the app asks once a day", () => lesson(talk({ q: F.forkFollow, turns: [sent()], notice: U.notice(t("lesson.paid", { free: "Hydrogen", paid: "Ember", cost: "₹0.08" })), box: U.choices(U.btn(t("lesson.paidYes", { paid: "Ember" }), "lesson.thinking"), U.act(t("lesson.otherApp"), "chat.opened")) })));
-S("lesson.limit", "The spending limit is reached", () => lesson(talk({ q: F.forkFollow, turns: [sent()], notice: U.notice(t("lesson.limit", { sum: "₹500" })), box: U.choices(U.btn(t("lesson.otherApp"), "chat.opened"), U.act(t("lesson.practiseInstead"), "practise.ask")) })));
-S("lesson.none", "No model can answer", () => lesson(talk({ q: F.forkFollow, turns: [sent()], notice: U.notice(t("lesson.none", { model: "Hydrogen", time: "13:30" })), box: U.choices(U.btn(t("lesson.otherApp"), "chat.opened"), U.act(t("lesson.practiseInstead"), "practise.ask")) })));
+S("lesson.limit", "The spending limit is reached", () => alone(t("lesson.limit", { sum: "₹500" })));
+S("lesson.none", "No model can answer", () => alone(t("lesson.none", { model: "Hydrogen", time: "13:30" })));
+S("lesson.nosignal", "No signal while an answer is typed", () => alone(t("lesson.offline"), { left: Hint(F.a2), right: Check() }));
+S("lesson.nokey", "No AI key is saved: what was typed stays, and can be saved as an answer", () => alone(t("lesson.noKey"), { right: Check() }));
+S("lesson.badkey", "Every key was refused, and the answer waits", () => alone(t("lesson.badKey")));
+S("lesson.nobody", "No model can answer, and no clock ends it", () => alone(t("lesson.nobody"), { value: "" }));
 S("lesson.toolong", "More than 2,000 characters", () => lesson(talk({ q: F.forkFollow, kb: true, box: box({ value: `${"The pages stay shared as long as both only read them, and that is why the call can return at once. ".repeat(21)}`, note: t("lesson.tooLong", { n: 79 }) }) })));
 S("lesson.notsaved", "The storage refuses the answer", () => lesson(talk({ q: F.forkFollow, turns: [sent()], notice: U.notice(t("lesson.notSaved"), U.act(t("do.copy"), "lesson.notsaved")), box: box({ value: F.a2 }) })));
 S("lesson.code", "A question with code", () => lesson({ part: t("lesson.part", { n: 1, all: 4 }), state: "oeee", q: F.codeQ, code: F.code, box: box() }));

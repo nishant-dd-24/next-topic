@@ -55,6 +55,10 @@ lesson.busy
 lesson.paid
 lesson.limit
 lesson.none
+lesson.nosignal
+lesson.nokey
+lesson.badkey
+lesson.nobody
 lesson.toolong
 lesson.notsaved
 lesson.code

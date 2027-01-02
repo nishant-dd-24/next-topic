@@ -343,50 +343,37 @@ lesson id="lesson" key="lesson start.numbers.floats 0" title="Part 1 of 2" parts
     acts: nothing
 === lesson: no reply after 90 seconds
 lesson id="lesson" key="lesson start.numbers.floats 0" title="Part 1 of 2" parts="ee" main_open=false question="A program adds 0.1 and 0.2 and compares the sum with 0.3. Why does the comparison fail, although the sum looks right when you print it with two decimals?"
-  turns:
-    turn
-      kids:
-        mine said="y"
+  turns: nothing
   menu: -> menu
   notice: notice words="No reply after 90 seconds. Your answer is saved, and this didn't use a try."
     acts: nothing
-  foot: box key="again" field="answer" value="" place="Answer roughly, or ask back"
+  foot: box key="answer start.numbers.floats 0 0" field="answer" value="y" place="Answer roughly, or ask back"
     left: act label="Change model or level" -> model sheet
     right: btn label="Ask again" -> ask again
 === lesson: the reply broke off
 lesson id="lesson" key="lesson start.numbers.floats 0" title="Part 1 of 2" parts="ee" main_open=false question="A program adds 0.1 and 0.2 and compares the sum with 0.3. Why does the comparison fail, although the sum looks right when you print it with two decimals?"
-  turns:
-    turn
-      kids:
-        mine said="y"
+  turns: nothing
   menu: -> menu
   notice: notice words="The reply broke off. Your answer is saved, and this didn't use a try."
     acts: nothing
-  foot: box key="again" field="answer" value="" place="Answer roughly, or ask back"
+  foot: box key="answer start.numbers.floats 0 0" field="answer" value="y" place="Answer roughly, or ask back"
     left: act label="Change model or level" -> model sheet
     right: btn label="Ask again" -> ask again
 === lesson: an empty reply
 lesson id="lesson" key="lesson start.numbers.floats 0" title="Part 1 of 2" parts="ee" main_open=false question="A program adds 0.1 and 0.2 and compares the sum with 0.3. Why does the comparison fail, although the sum looks right when you print it with two decimals?"
-  turns:
-    turn
-      kids:
-        mine said="y"
+  turns: nothing
   menu: -> menu
   notice: notice words="The reply broke off. Your answer is saved, and this didn't use a try."
     acts: nothing
-  foot: box key="again" field="answer" value="" place="Answer roughly, or ask back"
+  foot: box key="answer start.numbers.floats 0 0" field="answer" value="y" place="Answer roughly, or ask back"
     left: act label="Change model or level" -> model sheet
     right: btn label="Ask again" -> ask again
 === lesson: no signal
 lesson id="lesson" key="lesson start.numbers.floats 0" title="Part 1 of 2" parts="ee" main_open=false question="A program adds 0.1 and 0.2 and compares the sum with 0.3. Why does the comparison fail, although the sum looks right when you print it with two decimals?"
-  turns:
-    turn
-      kids:
-        mine said="y"
+  turns: nothing
   menu: -> menu
-  foot: waiting words="Saved. It goes to the tutor when you're online."
-    acts:
-      act label="Practise instead" -> go to=(page="practise" topic="start.numbers.floats")
+  foot: box key="answer start.numbers.floats 0 0" field="answer" value="y" place="Answer roughly, or ask back" note="Saved. It goes to the tutor when you're online." calm=true
+    left: act label="Practise instead" -> go to=(page="practise" topic="start.numbers.floats")
 === lesson: a refused key
 lesson id="lesson" key="lesson start.numbers.floats 0" title="Part 1 of 2" parts="oe" main_open=false main="A program adds 0.1 and 0.2 and compares the sum with 0.3. Why does the comparison fail, although the sum looks right when you print it with two decimals?" question="What does the machine keep?"
   turns:
@@ -416,51 +403,31 @@ lesson id="lesson" key="lesson start.numbers.floats 0" title="Part 1 of 2" parts
     left: act label="Explain" -> explain
 === lesson: busy for a moment
 lesson id="lesson" key="lesson start.numbers.floats 0" title="Part 1 of 2" parts="ee" main_open=false question="A program adds 0.1 and 0.2 and compares the sum with 0.3. Why does the comparison fail, although the sum looks right when you print it with two decimals?"
-  turns:
-    turn
-      kids:
-        mine said="x"
+  turns: nothing
   menu: -> menu
-  foot: waiting words="Gemini 4 Hydrogen is busy. Trying again in 40 s."
-    acts:
-      act label="Change model or level" -> model sheet
+  foot: box key="answer start.numbers.floats 0 0" field="answer" value="x" place="Answer roughly, or ask back" note="Gemini 4 Hydrogen is busy. Trying again in 40 s." calm=true
+    left: act label="Change model or level" -> model sheet
 === lesson: nobody until later
 lesson id="lesson" key="lesson start.numbers.floats 0" title="Part 1 of 2" parts="ee" main_open=false question="A program adds 0.1 and 0.2 and compares the sum with 0.3. Why does the comparison fail, although the sum looks right when you print it with two decimals?"
-  turns:
-    turn
-      kids:
-        mine said="x"
+  turns: nothing
   menu: -> menu
-  notice: notice words="No model can answer just now. Gemini 4 Hydrogen is free again at 13:30."
-    acts: nothing
-  foot: choices
-    kids:
-      btn label="Go on in another chat app" -> other app topic="start.numbers.floats"
-      act label="Practise instead" -> go to=(page="practise" topic="start.numbers.floats")
+  foot: box key="answer start.numbers.floats 0 0" field="answer" value="x" place="Answer roughly, or ask back" note="Gemini 4 Hydrogen can answer again at 13:30." calm=true
+    left: act label="Practise instead" -> go to=(page="practise" topic="start.numbers.floats")
+    right: btn label="Go on in another chat app" -> other app topic="start.numbers.floats"
 === lesson: no key at all
 lesson id="lesson" key="lesson start.numbers.floats 0" title="Part 1 of 2" parts="ee" main_open=false question="A program adds 0.1 and 0.2 and compares the sum with 0.3. Why does the comparison fail, although the sum looks right when you print it with two decimals?"
-  turns:
-    turn
-      kids:
-        mine said="x"
+  turns: nothing
   menu: -> menu
-  foot: choices
-    kids:
-      btn label="Go on in another chat app" -> other app topic="start.numbers.floats"
-      act label="Practise instead" -> go to=(page="practise" topic="start.numbers.floats")
+  foot: box key="answer start.numbers.floats 0 0" field="answer" value="x" place="Answer roughly, or ask back" note="No answer yet: add an AI key in Settings." calm=true
+    left: act label="Practise instead" -> go to=(page="practise" topic="start.numbers.floats")
+    right: btn label="Go on in another chat app" -> other app topic="start.numbers.floats"
 === lesson: the monthly limit
 lesson id="lesson" key="lesson start.numbers.floats 0" title="Part 1 of 2" parts="ee" main_open=false question="A program adds 0.1 and 0.2 and compares the sum with 0.3. Why does the comparison fail, although the sum looks right when you print it with two decimals?"
-  turns:
-    turn
-      kids:
-        mine said="x"
+  turns: nothing
   menu: -> menu
-  notice: notice words="This month's ₹500 is used. The other app costs nothing."
-    acts: nothing
-  foot: choices
-    kids:
-      btn label="Go on in another chat app" -> other app topic="start.numbers.floats"
-      act label="Practise instead" -> go to=(page="practise" topic="start.numbers.floats")
+  foot: box key="answer start.numbers.floats 0 0" field="answer" value="x" place="Answer roughly, or ask back" note="This month's ₹500 is used. The other app costs nothing." calm=true
+    left: act label="Practise instead" -> go to=(page="practise" topic="start.numbers.floats")
+    right: btn label="Go on in another chat app" -> other app topic="start.numbers.floats"
 === lesson: asks before it costs money
 lesson id="lesson" key="lesson start.numbers.floats 0" title="Part 1 of 2" parts="ee" main_open=false question="A program adds 0.1 and 0.2 and compares the sum with 0.3. Why does the comparison fail, although the sum looks right when you print it with two decimals?"
   turns:
@@ -488,16 +455,18 @@ lesson id="lesson" key="lesson start.numbers.floats 0" title="Part 1 of 2" parts
 lesson id="lesson" key="lesson start.numbers.floats 0" title="Part 1 of 2" parts="ee" main_open=false question="A program adds 0.1 and 0.2 and compares the sum with 0.3. Why does the comparison fail, although the sum looks right when you print it with two decimals?"
   turns: nothing
   menu: -> menu
-  foot: box key="answer start.numbers.floats 0 0" field="answer" value="" place="Answer roughly, or ask back"
-    left: act label="Hint" small="Back in 3 days" title="A right answer after it counts as with help. It comes back in 3 days instead of 14." -> hint
+  foot: box key="answer start.numbers.floats 0 0" field="answer" value="x" place="Answer roughly, or ask back"
+    left: act label="Hint" -> hint
+    right: btn label="Check my answer" -> send
   notice: notice words="Muse Ember 1.1 didn't take this level. It answers on Medium."
     acts: nothing
 === lesson: another model for one reply
 lesson id="lesson" key="lesson start.numbers.floats 0" title="Part 1 of 2" parts="ee" main_open=false question="A program adds 0.1 and 0.2 and compares the sum with 0.3. Why does the comparison fail, although the sum looks right when you print it with two decimals?"
   turns: nothing
   menu: -> menu
-  foot: box key="answer start.numbers.floats 0 0" field="answer" value="" place="Answer roughly, or ask back" note="Gemini 4 Hydrogen on Extra high for the next reply" calm=true
-    left: act label="Hint" small="Back in 3 days" title="A right answer after it counts as with help. It comes back in 3 days instead of 14." -> hint
+  foot: box key="answer start.numbers.floats 0 0" field="answer" value="x" place="Answer roughly, or ask back" note="Gemini 4 Hydrogen on Extra high for the next reply" calm=true
+    left: act label="Hint" -> hint
+    right: btn label="Check my answer" -> send
 === lesson: another model answered
 lesson id="lesson" key="lesson start.numbers.floats 0" title="Part 1 of 2" parts="ee" main_open=false question="A program adds 0.1 and 0.2 and compares the sum with 0.3. Why does the comparison fail, although the sum looks right when you print it with two decimals?"
   turns:
@@ -507,8 +476,9 @@ lesson id="lesson" key="lesson start.numbers.floats 0" title="Part 1 of 2" parts
         reply words="Not yet. Why?"
         reply words="Answered by meta/other"
   menu: -> menu
-  foot: box key="answer start.numbers.floats 0 1" field="answer" value="" place="Answer roughly, or ask back"
-    left: act label="Hint" small="Back in 3 days" title="A right answer after it counts as with help. It comes back in 3 days instead of 14." -> hint
+  foot: box key="answer start.numbers.floats 0 1" field="answer" value="x" place="Answer roughly, or ask back"
+    left: act label="Hint" -> hint
+    right: btn label="Check my answer" -> send
 === lesson: what was typed is back
 lesson id="lesson" key="lesson start.numbers.floats 0" title="Part 1 of 2" parts="oe" main_open=false main="A program adds 0.1 and 0.2 and compares the sum with 0.3. Why does the comparison fail, although the sum looks right when you print it with two decimals?" question="What does the machine keep?"
   turns:
@@ -569,13 +539,9 @@ lesson id="lesson" key="lesson new-5hm8nn 0" title="Ask something else" main_ope
     left: act label="Keep as a topic" -> keep as topic
 === ask: no signal
 lesson id="lesson" key="lesson new-6mp6eb 0" title="Ask something else" main_open=false
-  turns:
-    turn
-      kids:
-        mine said="and /var"
+  turns: nothing
   menu: -> menu
-  foot: waiting words="Your question is saved. It goes out when you're online."
-    acts: nothing
+  foot: box key="answer new-6mp6eb 0 0" field="answer" value="and /var" place="Answer roughly, or ask back" note="Your question is saved. It goes out when you're online." calm=true
 === menu: Now
 now id="now" key="now" name="Paging and page faults" parts="ooe" question="A program reads a page that is not in memory. What happens first?" quick=false
   notice: notice words="3 things from this morning look wrong"
@@ -617,7 +583,7 @@ lesson id="lesson" key="lesson os.tables 0" title="Part 1 of 1" parts="f" main_o
   menu: -> menu
   notice: notice words="Three requests brought no usable reply. Your answer is saved, and this didn't use a try."
     acts: nothing
-  foot: box key="again" field="answer" value="" place="Answer roughly, or ask back"
+  foot: box key="answer os.tables 0 0" field="answer" value="" place="Answer roughly, or ask back"
     left: act label="Change model or level" -> model sheet
     right: btn label="Ask again" -> ask again
   over: head="More actions"
@@ -636,7 +602,7 @@ lesson id="lesson" key="lesson os.tables 0" title="Part 1 of 1" parts="f" main_o
   menu: -> menu
   notice: notice words="Three requests brought no usable reply. Your answer is saved, and this didn't use a try."
     acts: nothing
-  foot: box key="again" field="answer" value="" place="Answer roughly, or ask back"
+  foot: box key="answer os.tables 0 0" field="answer" value="" place="Answer roughly, or ask back"
     left: act label="Change model or level" -> model sheet
     right: btn label="Ask again" -> ask again
   over: head="More actions"
@@ -737,3 +703,17 @@ page id="elsewhere" key="elsewhere"
             btn label="Use here" -> use here
     push
       kids: nothing
+=== lesson: every key was refused
+lesson id="lesson" key="lesson start.numbers.floats 0" title="Part 1 of 2" parts="ee" main_open=false question="A program adds 0.1 and 0.2 and compares the sum with 0.3. Why does the comparison fail, although the sum looks right when you print it with two decimals?"
+  turns: nothing
+  menu: -> menu
+  foot: box key="answer start.numbers.floats 0 0" field="answer" value="x" place="Answer roughly, or ask back" note="The AI key was refused. Replace it in Settings." calm=true
+    left: act label="Practise instead" -> go to=(page="practise" topic="start.numbers.floats")
+    right: btn label="Go on in another chat app" -> other app topic="start.numbers.floats"
+=== lesson: nobody, and no clock ends it
+lesson id="lesson" key="lesson start.numbers.floats 0" title="Part 1 of 2" parts="ee" main_open=false question="A program adds 0.1 and 0.2 and compares the sum with 0.3. Why does the comparison fail, although the sum looks right when you print it with two decimals?"
+  turns: nothing
+  menu: -> menu
+  foot: box key="answer start.numbers.floats 0 0" field="answer" value="" place="Answer roughly, or ask back" note="No model can answer now. Look in Settings." calm=true
+    left: act label="Practise instead" -> go to=(page="practise" topic="start.numbers.floats")
+    right: btn label="Go on in another chat app" -> other app topic="start.numbers.floats"

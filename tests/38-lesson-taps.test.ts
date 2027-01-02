@@ -148,7 +148,7 @@ describe('when something is in the way', () => {
     w.driver.changed();
     await type(w, 'x');
     await tap(w, 'Check my answer');
-    expect(view()).toMatchObject({ foot: { is: 'waiting', words: 'Saved. It goes to the tutor when you\'re online.', acts: [{ label: 'Practise instead' }] } });
+    expect(view()).toMatchObject({ foot: { is: 'box', value: 'x', note: 'Saved. It goes to the tutor when you\'re online.', left: { label: 'Practise instead' } } });
     w.online = true;
     w.ai.script = [MISS];
     await w.app.resume();
@@ -169,7 +169,7 @@ describe('when something is in the way', () => {
     const bare = await world({}, null, false);
     expect(page(bare)).toContain('Nobody checks your answers yet. Connect a tutor, or judge them yourself.');
     await tap(bare, 'the box');
-    expect(bare.driver.view()).toMatchObject({ foot: { is: 'choices', kids: [{ label: 'Go on in another chat app' }, { label: 'Practise instead' }] } });
+    expect(bare.driver.view()).toMatchObject({ foot: { is: 'box', right: { label: 'Go on in another chat app' }, left: { label: 'Practise instead' } } });
   });
   it('too long: grey, with the number of characters', async () => {
     await tap(w, 'the box');
