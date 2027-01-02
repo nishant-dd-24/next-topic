@@ -463,7 +463,7 @@ export const TEXTS = {
   'connect.ai': 'AI key',
   'connect.github': 'GitHub token',
   'connect.until': 'Last day of the token',
-  'connect.ending': 'Ends in {last4}',
+  'connect.saved': 'Saved',
   'connect.paste': 'Paste the key',
   'connect.replace': 'Replace',
   'connect.save': 'Save and connect',

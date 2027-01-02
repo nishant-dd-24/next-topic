@@ -73,7 +73,7 @@ async function connect(page) {
   await field('connect.github').fill(TOKEN);
   await field('connect.until').fill(later(80));
   await press(page, t('connect.save'));
-  await until(page, t('connect.ending').replace('{last4}', TOKEN.slice(-4)));
+  await page.locator('.row', { hasText: t('connect.github') }).getByText(t('connect.saved'), { exact: true }).waitFor({ timeout: 15_000 });
   await tab(page, 'now');
 }
 const lessons = (s) => Object.entries(s.github.files()).filter(([path]) => path.startsWith('lessons/')).map(([, text]) => JSON.parse(text)).filter((file) => file.kind === 'lesson');

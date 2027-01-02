@@ -1032,10 +1032,7 @@ export function connectionView(s: AppState, u: UiState): PageView {
   } else {
     for (const key of presentAiKeys) {
       const info = s.keys[key];
-      const under =
-        info.state === 'ok' && info.last_four !== null
-          ? t('connect.ending', { last4: info.last_four })
-          : t('notice.keys');
+      const under = t(info.state === 'ok' ? 'connect.saved' : 'notice.keys');
       keyRows.push({
         is: 'key',
         a: `${t('connect.ai')}, ${SERVICES[key]}`,
@@ -1056,7 +1053,7 @@ export function connectionView(s: AppState, u: UiState): PageView {
     keyRows.push({
       is: 'key',
       a: t('connect.github'),
-      b: gh.state === 'ok' && gh.last_four !== null ? t('connect.ending', { last4: gh.last_four }) : t('notice.keys'),
+      b: t(gh.state === 'ok' ? 'connect.saved' : 'notice.keys'),
       act: act(t('connect.replace'), { do: 'replace key', key: 'github' }),
     });
   }

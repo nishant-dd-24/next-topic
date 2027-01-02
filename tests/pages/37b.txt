@@ -106,11 +106,11 @@ page id="connection" key="connection Connection" tab="settings"
     section text="Keys"
     group
       rows:
-        key a="AI key, OpenRouter" b="Ends in KEY1"
+        key a="AI key, OpenRouter" b="Saved"
           act: act label="Replace" -> replace key key="ai"
-        key a="AI key, Google AI Studio" b="Ends in KEY2"
+        key a="AI key, Google AI Studio" b="Saved"
           act: act label="Replace" -> replace key key="ai"
-        key a="GitHub token" b="Ends in KEY0"
+        key a="GitHub token" b="Saved"
           act: act label="Replace" -> replace key key="github"
         value a="Last day of the token" v="27 March 2027"
 === connection: sent yesterday
@@ -125,11 +125,11 @@ page id="connection" key="connection Connection" tab="settings"
     section text="Keys"
     group
       rows:
-        key a="AI key, OpenRouter" b="Ends in KEY1"
+        key a="AI key, OpenRouter" b="Saved"
           act: act label="Replace" -> replace key key="ai"
-        key a="AI key, Google AI Studio" b="Ends in KEY2"
+        key a="AI key, Google AI Studio" b="Saved"
           act: act label="Replace" -> replace key key="ai"
-        key a="GitHub token" b="Ends in KEY0"
+        key a="GitHub token" b="Saved"
           act: act label="Replace" -> replace key key="github"
         value a="Last day of the token" v="27 March 2027"
 === connection: waits
@@ -145,11 +145,11 @@ page id="connection" key="connection Connection" tab="settings"
     section text="Keys"
     group
       rows:
-        key a="AI key, OpenRouter" b="Ends in KEY1"
+        key a="AI key, OpenRouter" b="Saved"
           act: act label="Replace" -> replace key key="ai"
-        key a="AI key, Google AI Studio" b="Ends in KEY2"
+        key a="AI key, Google AI Studio" b="Saved"
           act: act label="Replace" -> replace key key="ai"
-        key a="GitHub token" b="Ends in KEY0"
+        key a="GitHub token" b="Saved"
           act: act label="Replace" -> replace key key="github"
         value a="Last day of the token" v="27 March 2027"
 === connection: waits for three days
@@ -167,11 +167,11 @@ page id="connection" key="connection Connection" tab="settings"
     section text="Keys"
     group
       rows:
-        key a="AI key, OpenRouter" b="Ends in KEY1"
+        key a="AI key, OpenRouter" b="Saved"
           act: act label="Replace" -> replace key key="ai"
-        key a="AI key, Google AI Studio" b="Ends in KEY2"
+        key a="AI key, Google AI Studio" b="Saved"
           act: act label="Replace" -> replace key key="ai"
-        key a="GitHub token" b="Ends in KEY0"
+        key a="GitHub token" b="Saved"
           act: act label="Replace" -> replace key key="github"
         value a="Last day of the token" v="27 March 2027"
 === connection: the token is refused
@@ -190,11 +190,11 @@ page id="connection" key="connection Connection" tab="settings"
     section text="Keys"
     group
       rows:
-        key a="AI key, OpenRouter" b="Ends in KEY1"
+        key a="AI key, OpenRouter" b="Saved"
           act: act label="Replace" -> replace key key="ai"
-        key a="AI key, Google AI Studio" b="Ends in KEY2"
+        key a="AI key, Google AI Studio" b="Saved"
           act: act label="Replace" -> replace key key="ai"
-        key a="GitHub token" b="Ends in KEY0"
+        key a="GitHub token" b="Saved"
           act: act label="Replace" -> replace key key="github"
         value a="Last day of the token" v="27 March 2027"
 === connection: files left out
@@ -216,11 +216,11 @@ page id="connection" key="connection Connection" tab="settings"
     section text="Keys"
     group
       rows:
-        key a="AI key, OpenRouter" b="Ends in KEY1"
+        key a="AI key, OpenRouter" b="Saved"
           act: act label="Replace" -> replace key key="ai"
-        key a="AI key, Google AI Studio" b="Ends in KEY2"
+        key a="AI key, Google AI Studio" b="Saved"
           act: act label="Replace" -> replace key key="ai"
-        key a="GitHub token" b="Ends in KEY0"
+        key a="GitHub token" b="Saved"
           act: act label="Replace" -> replace key key="github"
         value a="Last day of the token" v="27 March 2027"
 === connection: on the laptop
@@ -236,11 +236,11 @@ page id="connection" key="connection Connection" tab="settings"
     section text="Keys"
     group
       rows:
-        key a="AI key, OpenRouter" b="Ends in KEY1"
+        key a="AI key, OpenRouter" b="Saved"
           act: act label="Replace" -> replace key key="ai"
-        key a="AI key, Google AI Studio" b="Ends in KEY2"
+        key a="AI key, Google AI Studio" b="Saved"
           act: act label="Replace" -> replace key key="ai"
-        key a="GitHub token" b="Ends in KEY0"
+        key a="GitHub token" b="Saved"
           act: act label="Replace" -> replace key key="github"
         value a="Last day of the token" v="27 March 2027"
 === connection: nothing connected

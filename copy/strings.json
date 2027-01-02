@@ -507,7 +507,7 @@
     "ai": "AI key",
     "github": "GitHub token",
     "until": "Last day of the token",
-    "ending": "Ends in {last4}",
+    "saved": "Saved",
     "paste": "Paste the key",
     "replace": "Replace",
     "save": "Save and connect",
