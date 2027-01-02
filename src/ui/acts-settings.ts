@@ -530,8 +530,13 @@ export function settingsActs({ app, clock, out, state, ui, here, set, say, show,
 
       case 'save keys': {
         const u = ui();
-        const rawAi = u.text['ai key'] ?? '';
-        const rawToken = u.text['github token'] ?? '';
+        // A second tap would save it all again and go back twice
+        if (u.checking) return true;
+        // A form saves only what it shows
+        const place = here();
+        const only = place.page === 'keys' ? place.only : undefined;
+        const rawAi = only === 'github' ? '' : (u.text['ai key'] ?? '');
+        const rawToken = only === 'ai' ? '' : (u.text['github token'] ?? '');
         const rawUntil = (u.text['token until'] ?? '').trim();
         const hasAi = rawAi.trim() !== '';
         const hasToken = rawToken.trim() !== '';

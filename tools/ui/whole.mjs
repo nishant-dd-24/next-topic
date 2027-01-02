@@ -61,11 +61,17 @@ const online = (page) => page.evaluate(() => navigator.onLine);
 async function connect(page) {
   await tab(page, 'settings');
   await row(page, t('settings.connection'));
-  await press(page, t('connect.paste'));
-  const fields = page.locator('label.field input');
-  await fields.nth(0).fill(KEY);
-  await fields.nth(1).fill(TOKEN);
-  await fields.nth(2).fill(later(80));
+  const field = (label) => page.locator('label.field', { hasText: t(label) }).locator('input');
+  const form = async (key, fields) => {
+    await page.locator('.row', { hasText: t(key) }).getByRole('button', { name: t('connect.paste') }).click();
+    if ((await page.locator('label.field').count()) !== fields) throw new Error(t(key) + ' opens other fields too');
+  };
+  await form('connect.ai', 1);
+  await field('connect.ai').fill(KEY);
+  await press(page, t('connect.saveKey'));
+  await form('connect.github', 2);
+  await field('connect.github').fill(TOKEN);
+  await field('connect.until').fill(later(80));
   await press(page, t('connect.save'));
   await until(page, t('connect.ending').replace('{last4}', TOKEN.slice(-4)));
   await tab(page, 'now');

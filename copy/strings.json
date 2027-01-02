@@ -511,6 +511,7 @@
     "paste": "Paste the key",
     "replace": "Replace",
     "save": "Save and connect",
+    "saveKey": "Save the key",
     "checking": "Checking with GitHub",
     "wrongKind": "This token can reach more than one repository. Make a fine-grained one for the lessons alone.",
     "refused": "GitHub refused this token. Check it for missing characters, or make a new one.",

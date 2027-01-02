@@ -19,7 +19,7 @@ export type Place =
   | { page: 'subject'; name: string } | { page: 'move' } | { page: 'compare'; topic: string } | { page: 'topic'; id: string } | { page: 'edit topic'; id: string }
   | { page: 'month' } | { page: 'look' } | { page: 'models' } | { page: 'model'; name: string } | { page: 'limit' }
   | { page: 'test'; role: 'teach' | 'check'; model: string } | { page: 'first replies'; model: string } | { page: 'add model'; edit: string | null } | { page: 'service' }
-  | { page: 'connection' } | { page: 'keys' } | { page: 'licences' };
+  | { page: 'connection' } | /** only: the form for one key. Without it: for both, as at the first set-up */ { page: 'keys'; only?: 'ai' | 'github' } | { page: 'licences' };
 
 /** Names of the fields a form can have. What is typed is kept by the driver under this name */
 export type FieldName = 'ai key' | 'github token' | 'token until' | 'model id' | 'model name' | 'price in' | 'price out' | 'a day' | 'resets' | 'topic name' | 'topic note' | 'share name' | 'share text' | 'service name' | 'limit' | 'answer' | 'find';

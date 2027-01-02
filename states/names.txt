@@ -159,6 +159,8 @@ settings.waiting
 settings.files
 settings.storage
 settings.connect
+settings.aikey
+settings.token
 settings.checking
 settings.wrongkind
 settings.refused

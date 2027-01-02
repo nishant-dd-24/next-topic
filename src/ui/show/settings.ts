@@ -1077,9 +1077,12 @@ export function connectionView(s: AppState, u: UiState): PageView {
   };
 }
 
-export function keysView(s: AppState, u: UiState): PageView {
-  const headText = t('connect.title');
-  const unreadable = Object.values(s.keys).some((info) => info.state === 'unreadable');
+/** The form for one key, or for both at the first set-up */
+export function keysView(s: AppState, u: UiState, only?: 'ai' | 'github'): PageView {
+  const headText = t(only === undefined ? 'connect.title' : only === 'ai' ? 'connect.ai' : 'connect.github');
+  const withAi = only !== 'github';
+  const withToken = only !== 'ai';
+  const unreadable = (withAi && AI_KEYS.some((key) => s.keys[key].state === 'unreadable')) || (withToken && s.keys.github.state === 'unreadable');
   const until = u.text['token until'] ?? '';
   const body: Block[] = [];
 
@@ -1087,33 +1090,33 @@ export function keysView(s: AppState, u: UiState): PageView {
     body.push(notice(t('notice.keys')));
   }
 
-  body.push(
-    group(
-      field('ai key', t('connect.ai'), u.text['ai key'] ?? '', {
-        type: 'password',
-        ph: t('connect.paste'),
-        ...(u.bad['ai key'] === undefined ? {} : { bad: u.bad['ai key'] }),
-      }),
-      field('github token', t('connect.github'), u.text['github token'] ?? '', {
-        type: 'password',
-        ph: t('connect.paste'),
-        ...(u.bad['github token'] === undefined ? {} : { bad: u.bad['github token'] }),
-      }),
-      field('token until', t('connect.until'), until, {
-        type: 'date',
-        ...(u.bad['token until'] === undefined ? {} : { bad: u.bad['token until'] }),
-      }),
-    ),
-  );
+  const ai = field('ai key', t('connect.ai'), u.text['ai key'] ?? '', {
+    type: 'password',
+    ph: t('connect.paste'),
+    ...(u.bad['ai key'] === undefined ? {} : { bad: u.bad['ai key'] }),
+  });
+  const token = [
+    field('github token', t('connect.github'), u.text['github token'] ?? '', {
+      type: 'password',
+      ph: t('connect.paste'),
+      ...(u.bad['github token'] === undefined ? {} : { bad: u.bad['github token'] }),
+    }),
+    field('token until', t('connect.until'), until, {
+      type: 'date',
+      ...(u.bad['token until'] === undefined ? {} : { bad: u.bad['token until'] }),
+    }),
+  ];
+  body.push(group(withAi ? ai : null, withToken ? token : null));
 
-  if (isDay(until)) {
+  if (withToken && isDay(until)) {
     body.push(says(t('connect.untilSays', { date: date(until, s.today) })));
   }
 
-  if (u.checking) {
+  // An AI key is only put away on this device. Nobody is asked about it, so there is nothing to wait for
+  if (u.checking && withToken) {
     body.push(says(t('connect.checking'), { status: true }));
   } else {
-    body.push(choices(btn(t('connect.save'), { do: 'save keys' })));
+    body.push(choices(btn(t(withToken ? 'connect.save' : 'connect.saveKey'), { do: 'save keys' })));
   }
 
   return {

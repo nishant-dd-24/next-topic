@@ -467,6 +467,7 @@ export const TEXTS = {
   'connect.paste': 'Paste the key',
   'connect.replace': 'Replace',
   'connect.save': 'Save and connect',
+  'connect.saveKey': 'Save the key',
   'connect.checking': 'Checking with GitHub',
   'connect.wrongKind': 'This token can reach more than one repository. Make a fine-grained one for the lessons alone.',
   'connect.refused': 'GitHub refused this token. Check it for missing characters, or make a new one.',

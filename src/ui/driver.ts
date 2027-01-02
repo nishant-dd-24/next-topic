@@ -681,7 +681,7 @@ export function createDriver(app: App, clock: Clock, out: Outside, options: { la
         await keepAsTopic();
         return;
       case 'replace key':
-        show({ page: 'keys' });
+        show({ page: 'keys', only: what.key });
         return;
       case 'save my sentences':
         await saveSentences();

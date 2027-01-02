@@ -100,7 +100,7 @@ function pageAt(s: AppState, u: UiState, at: Place): View {
     case 'connection':
       return connectionView(s, u);
     case 'keys':
-      return keysView(s, u);
+      return keysView(s, u, at.only);
     case 'licences':
       return licencesView(u);
   }
