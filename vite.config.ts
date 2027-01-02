@@ -24,19 +24,9 @@ function fault(): Plugin {
   };
 }
 
-/** Fills the list of allowed addresses into the page's security rule, from services.txt and nowhere else. */
-function services(): Plugin {
-  const origins = readFileSync('services.txt', 'utf8')
-    .split('\n')
-    .filter((line) => line.trim() !== '' && !line.startsWith('#'))
-    .map((line) => new URL((line.split('|')[1] ?? '').trim()).origin);
-  if (origins.length === 0 || origins.some((origin) => !origin.startsWith('https://'))) throw new Error('services.txt');
-  return { name: 'services', transformIndexHtml: (html) => html.replace('%SERVICES%', origins.join(' ')) };
-}
-
 export default defineConfig({
   base: './',
-  plugins: [react(), services(), fault()],
+  plugins: [react(), fault()],
   define: { __BUILD_ID__: JSON.stringify(process.env['BUILD_ID'] ?? 'dev'), __VERSION__: JSON.stringify(/^name=(\d+\.\d+\.\d+)$/m.exec(readFileSync('version.properties', 'utf8'))?.[1] ?? 'no version') },
   build: { sourcemap: false, target: 'chrome140', modulePreload: { polyfill: false } },
   test: {

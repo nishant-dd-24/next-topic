@@ -823,7 +823,7 @@ page id="x" key="x"
         v="max" words="Max" -> form level level="max"
     block
       kids:
-        notice words="This service takes no calls from apps like this one."
+        notice words="This didn't work, and the app doesn't know why. What you typed is still here. Code AI_ADDRESS."
           acts: nothing
     choices
       kids:
@@ -886,22 +886,43 @@ page id="x" key="x"
       kids:
         btn label="Ask one test question" -> test question
 === service
-page id="service" key="service Another service" tab="settings"
+page id="service" key="service " tab="settings"
   top: back title="Another service"
   body:
     group
       rows:
-        field field="service name" label="Name or address of the service" v="" type="text"
-    says words="A new service arrives with an update, because the app may only talk to addresses that are built in."
+        field field="service name" label="Name" v="" type="text"
+        field field="service address" label="Base address" v="" type="text" ph="https://, without /chat/completions"
+        field field="service key" label="Key" v="" type="password" ph="Paste the key"
+        field field="model id" label="Model identifier" v="" type="text" ph="Exactly as the service writes it"
+    says words="For any service that works like OpenAI. Its key stays on this device and goes to this address only."
+    block
+      kids:
+        seg name="mark" label="Another service" on="paid"
+          items:
+            v="paid" words="Paid" -> mark mark="paid"
+            v="free" words="Free" -> mark mark="free"
+    block
+      kids:
+        group
+          rows:
+            field field="price in" label="Price in, $ for a million tokens" v="" type="text"
+            field field="price out" label="Price out, $ for a million tokens" v="" type="text"
+    section text="Thinking level"
+    seg name="level" label="Thinking level" on="high"
+      items:
+        v="low" words="Low" -> form level level="low"
+        v="medium" words="Medium" -> form level level="medium"
+        v="high" words="High" -> form level level="high"
     choices
       kids:
-        btn label="Save the request" -> save service
-    section text="Another service"
+        btn label="Ask one test question" -> test question
+    section text="Services"
     group
       rows:
-        value a="OpenRouter" v="Available"
-        value a="Google AI Studio" v="Available"
-        value a="Meta" v="Available"
+        value a="OpenRouter" v="Built in"
+        value a="Google AI Studio" v="Built in"
+        value a="Meta" v="Built in"
 === test: a tutor before it
 page id="test" key="test Try the tutor" tab="settings"
   top: back title="Try the tutor"

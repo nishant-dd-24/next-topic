@@ -18,6 +18,7 @@ import com.getcapacitor.PluginMethod;
 import com.getcapacitor.annotation.CapacitorPlugin;
 import java.util.Locale;
 import java.util.Set;
+import java.util.regex.Pattern;
 import org.json.JSONException;
 
 /** Everything the page can't do by itself inside an Android app. Error texts never contain a value. */
@@ -27,6 +28,8 @@ public class PhonePlugin extends Plugin {
     static final int MAX_TEXT = 100_000;
     static final int MAX_SPOKEN = 3_500;
     private static final Set<String> VAULT_NAMES = Set.of("github", "openrouter", "google", "meta");
+    /** An added service: its key lies under its address */
+    private static final Pattern VAULT_ADDRESS = Pattern.compile("https://[!-~]{1,292}");
     private static final String CARRY_ON = "app.nexttopic.personal.CARRY_ON";
     private static final String ASK = "app.nexttopic.personal.ASK";
 
@@ -44,11 +47,15 @@ public class PhonePlugin extends Plugin {
 
     // --- keys
 
+    static boolean isVaultName(String name) {
+        return name != null && (VAULT_NAMES.contains(name) || VAULT_ADDRESS.matcher(name).matches());
+    }
+
     @PluginMethod
     public void keyPut(PluginCall call) {
         String name = call.getString("name");
         String value = call.getString("value");
-        if (name == null || !VAULT_NAMES.contains(name) || value == null || value.isEmpty() || value.length() > 500) {
+        if (!isVaultName(name) || value == null || value.isEmpty() || value.length() > 500) {
             call.reject("bad arguments", "PHONE_ARGS");
             return;
         }
@@ -63,7 +70,7 @@ public class PhonePlugin extends Plugin {
     @PluginMethod
     public void keyGet(PluginCall call) {
         String name = call.getString("name");
-        if (name == null || !VAULT_NAMES.contains(name)) {
+        if (!isVaultName(name)) {
             call.reject("bad arguments", "PHONE_ARGS");
             return;
         }
@@ -81,7 +88,7 @@ public class PhonePlugin extends Plugin {
     @PluginMethod
     public void keyRemove(PluginCall call) {
         String name = call.getString("name");
-        if (name == null || !VAULT_NAMES.contains(name)) {
+        if (!isVaultName(name)) {
             call.reject("bad arguments", "PHONE_ARGS");
             return;
         }

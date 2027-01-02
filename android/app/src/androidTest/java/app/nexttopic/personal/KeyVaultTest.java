@@ -4,6 +4,7 @@ import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertNull;
 import static org.junit.Assert.assertThrows;
+import static org.junit.Assert.assertTrue;
 
 import android.content.Context;
 import android.content.SharedPreferences;
@@ -40,6 +41,20 @@ public class KeyVaultTest {
         assertEquals("second", vault.get("github"));
         vault.remove("github");
         assertNull(vault.get("github"));
+    }
+
+    @Test
+    public void anAddedServiceHasItsKeyUnderItsExactAddress() throws Exception {
+        String address = "https://api.made-up.example/v1";
+        assertTrue(PhonePlugin.isVaultName(address));
+        for (String wrong : new String[] { null, "", "elsewhere", "http://api.made-up.example", "https://", "https://a b.example", "https://a.example\n" }) {
+            assertFalse(PhonePlugin.isVaultName(wrong));
+        }
+        vault.put(address, MADE_UP);
+        assertEquals(MADE_UP, new KeyVault(context).get(address));
+        assertNull(vault.get(address + "/"));
+        vault.remove(address);
+        assertNull(vault.get(address));
     }
 
     @Test

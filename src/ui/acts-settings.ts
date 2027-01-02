@@ -2,9 +2,11 @@ import type { AiKey, AppState } from '../app/app.ts';
 import { lookUp, runTrial, testQuestion } from '../app/trying.ts';
 import { toAppError } from '../core/errors.ts';
 import { cleanText } from '../core/text.ts';
+import { readAddress } from '../core/services.ts';
 import { isDay } from '../core/time.ts';
 import type { Level, Model } from '../core/types.ts';
 import { stampNow } from '../io/clock.ts';
+import { tidyKey } from '../io/keys.ts';
 import type { FieldName, Light } from './blocks.ts';
 import { errorText } from './errors.ts';
 import type { Actions, Inner } from './inner.ts';
@@ -17,10 +19,10 @@ const MAX_LIMIT_INR = 100_000;
 const MAX_SERVICE_TITLE = 120;
 const LEVEL_ORDER: readonly Level[] = ['minimal', 'low', 'medium', 'high', 'xhigh', 'max'];
 const DEFAULT_LEVELS: readonly Level[] = ['low', 'high', 'max'];
+const OWN_LEVELS: readonly Level[] = ['low', 'medium', 'high'];
 const PRICE_RE = /^\d+(?:\.\d{1,6})?$/;
 const WHOLE_RE = /^\d+$/;
 const TIME_RE = /^(\d{2}):(\d{2})$/;
-const ADDRESS_RE = /^(?:https?:\/\/\S+|[a-z0-9-]+(?:\.[a-z0-9-]+)*\.[a-z]{2,}(?:[/:?#]\S*)?)$/i;
 
 function withoutFields(
   record: Partial<Record<FieldName, string>>,
@@ -64,13 +66,6 @@ function keyService(cleaned: string): AiKey | null {
   if (cleaned.startsWith('AQ.') || cleaned.startsWith('AIza')) return 'google';
   if (cleaned.startsWith('LLM_')) return 'meta';
   return null;
-}
-
-function serviceOf(model: Model | undefined): AiKey {
-  if (model?.service === 'openrouter' || model?.service === 'google' || model?.service === 'meta') {
-    return model.service;
-  }
-  return 'openrouter';
 }
 
 function parsePrice(raw: string): number | null {
@@ -149,10 +144,10 @@ export function settingsActs({ app, clock, out, state, ui, here, set, say, show,
 
   function formState(edited: Model | undefined): NonNullable<UiState['add']> {
     return {
-      service: serviceOf(edited),
+      service: edited?.service ?? 'openrouter',
       mark: edited?.mark ?? 'paid',
       level: edited?.thinking ?? 'high',
-      levels: edited !== undefined ? [...edited.levels] : [...DEFAULT_LEVELS],
+      levels: edited !== undefined ? [...edited.levels] : here().page === 'service' ? [...OWN_LEVELS] : [...DEFAULT_LEVELS],
       asked: null,
     };
   }
@@ -167,12 +162,12 @@ export function settingsActs({ app, clock, out, state, ui, here, set, say, show,
     set({ look });
   }
 
-  function readModelForm(): Model | null {
+  function readModelForm(others: Partial<Record<FieldName, string>> = {}): Model | null {
     const edited = editedModel();
     const s = state();
     const u = ui();
     const add = currentAdd(edited);
-    const bad: Partial<Record<FieldName, string>> = {};
+    const bad: Partial<Record<FieldName, string>> = { ...others };
 
     const id = (u.text['model id'] ?? edited?.model ?? '').trim();
     if (id === '') bad['model id'] = t('more.id');
@@ -260,6 +255,42 @@ export function settingsActs({ app, clock, out, state, ui, here, set, say, show,
       replies_a_day: repliesADay,
       ...(resets === undefined ? {} : { resets }),
     };
+  }
+
+  const isOwn = (service: string): boolean => !['openrouter', 'google', 'meta'].includes(service);
+
+  /** The form of a service. undefined: another page is shown. null: something is wrong, and it stands at its field */
+  function readServiceForm():
+    | { code: string | null; title: string; address: `https://${string}`; key: string | null; model: Model; /** The model is on the list already */ known: boolean }
+    | null
+    | undefined {
+    const at = here();
+    if (at.page !== 'service') return undefined;
+    const { text } = ui();
+    const edited = state().services.find((one) => one.code === at.edit);
+    const bad: Partial<Record<FieldName, string>> = {};
+
+    const title = cleanText(text['service name'] ?? edited?.title ?? '').trim().slice(0, MAX_SERVICE_TITLE).toWellFormed();
+    if (title === '') bad['service name'] = t('add.badName');
+    const read = readAddress(text['service address'] ?? edited?.address ?? '');
+    const address = 'address' in read ? read.address : null;
+    if ('bad' in read) {
+      bad['service address'] = t(read.bad === 'not https' ? 'add.badHttps' : read.bad === 'with more' ? 'add.badMore' : 'add.badBuiltIn');
+    }
+    let key: string | null = null;
+    const raw = text['service key'] ?? '';
+    if (raw.trim() !== '' || edited?.key !== 'ok' || (address !== null && edited.address !== address)) {
+      try {
+        key = tidyKey(address ?? 'https://', raw);
+      } catch {
+        bad['service key'] = t('add.badKey');
+      }
+    }
+    const held = state().knowledge.settings.models.find((one) => one.removed !== true && one.service === edited?.code);
+    const model = held ?? readModelForm(bad);
+    if (Object.keys(bad).length > 0) set({ bad: { ...ui().bad, ...bad } });
+    if (model === null || address === null || Object.keys(bad).length > 0) return null;
+    return { code: edited?.code ?? null, title, address, key, model: held ?? { ...model, service: edited?.code ?? 'new' }, known: held !== undefined };
   }
 
   return async (what) => {
@@ -421,22 +452,43 @@ export function settingsActs({ app, clock, out, state, ui, here, set, say, show,
         return true;
       }
       case 'test question': {
-        const model = readModelForm();
+        const service = readServiceForm();
+        const model = service === undefined ? readModelForm() : (service?.model ?? null);
         if (model === null) return true;
+        // Nobody looks for what was tried on a page that was left
+        const place = JSON.stringify(here());
+        const isHere = (): boolean => JSON.stringify(here()) === place;
         const add = currentAdd(editedModel());
-        set({ bad: {}, add: { ...add, asked: { since: clock.now() } } });
+        const asking = { ...add, asked: { since: clock.now() } };
+        set({ bad: {}, add: asking });
+        const { text } = ui();
+        // What is changed meanwhile wasn't tested
+        const isSame = (): boolean => ui().text === text && ui().add === asking;
+        const askAnew = (): void => {
+          set({ add: { ...currentAdd(editedModel()), asked: null } });
+        };
         try {
-          const reply = await testQuestion(app, model);
+          const reply = await testQuestion(app, model, service == null ? undefined : { address: service.address, key: service.key });
+          if (!isHere()) return true;
+          if (!isSame()) {
+            askAnew();
+            return true;
+          }
           const inr = reply.usd * state().knowledge.settings.inr_per_usd;
           const latestAdd = currentAdd(editedModel());
           set({ add: { ...latestAdd, asked: { ms: reply.ms, inr } } });
         } catch (error) {
-          const code = toAppError(error).code;
+          if (!isHere()) return true;
+          if (!isSame()) {
+            askAnew();
+            return true;
+          }
+          const { code, detail } = toAppError(error);
           const latest = ui();
           const latestAdd = currentAdd(editedModel());
           set({
-            add: { ...latestAdd, asked: { error: code } },
-            ...(code === 'AI_NO_MODEL' ? { bad: { ...latest.bad, 'model id': t('add.unknown') } } : {}),
+            add: { ...latestAdd, asked: { error: code, ...(code === 'AI_FIELD' ? { field: detail } : {}) } },
+            ...(code === 'AI_NO_MODEL' ? { bad: { ...latest.bad, 'model id': t(isOwn(model.service) ? 'add.unknownOwn' : 'add.unknown') } } : {}),
           });
         }
         return true;
@@ -458,11 +510,20 @@ export function settingsActs({ app, clock, out, state, ui, here, set, say, show,
         return true;
       }
       case 'save service': {
-        const title = cleanText(ui().text['service name'] ?? '').trim().slice(0, MAX_SERVICE_TITLE).toWellFormed();
-        if (title === '') return true;
-        const address = ADDRESS_RE.test(title) ? title : '';
-        await app.change({ do: 'service', title, address });
-        set({ text: withoutFields(ui().text, ['service name']) });
+        const form = readServiceForm();
+        if (form == null) return true;
+        const { code, title, address, key, model, known } = form;
+        await app.saveService({ code, title, address, key, model: known ? null : model });
+        show({ page: 'models' });
+        say(t('add.serviceSaved', { name: title }));
+        return true;
+      }
+      case 'remove service': {
+        const one = state().services.find((each) => each.code === what.code);
+        if (one === undefined) return true;
+        await app.removeService(one.code);
+        show({ page: 'models' });
+        say(t('add.serviceRemoved', { name: one.title }));
         return true;
       }
 

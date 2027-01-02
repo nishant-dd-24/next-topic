@@ -9,7 +9,7 @@ import type { Action, Box, Button, Foot, LessonScreen, Notice, PageView, Said, T
 import { date, exact, rough, seconds, stoppedAt } from '../format.ts';
 import type { UiState } from '../state.ts';
 import { t } from '../t.ts';
-import { freeAgain, levelName, markOf, place } from './words.ts';
+import { freeAgain, keyAct, levelName, markOf, place } from './words.ts';
 
 const DRAW = 'draw: ';
 const SHOWN_TURNS = 2;
@@ -216,11 +216,11 @@ function finishing(v: LessonView): Foot {
 }
 
 /** What the app did by itself */
-function byItself(what: NonNullable<LessonView['notice']>): Notice {
+function byItself(s: AppState, what: NonNullable<LessonView['notice']>): Notice {
   if (what.kind === 'lower level') return notice(t('lesson.level', { model: what.name, level: levelName(what.thinking) }));
   const names = { old: what.old, new: what.name };
   if (!what.key) return notice(t('lesson.tookOver', names));
-  return notice(t('lesson.keyRefused', names), act(t('lesson.replaceKey'), { do: 'replace key', key: 'ai' }));
+  return notice(t('lesson.keyRefused', names), act(t('lesson.replaceKey'), keyAct(s, s.knowledge.settings.models.find((one) => one.name === what.old)?.service)));
 }
 
 /** What stands at the bottom, and the notice above it */
@@ -249,7 +249,7 @@ export function bottom(s: AppState, u: UiState, v: LessonView): { foot: Foot; no
       const box = answerBox(u, v, isAsked(s, v), boxKey(v), u.text.answer ?? v.typed);
       return {
         foot: u.online || box.note !== undefined ? box : { ...box, note: t('lesson.offline'), calm: true },
-        ...(v.notice === null ? {} : { notice: byItself(v.notice) }),
+        ...(v.notice === null ? {} : { notice: byItself(s, v.notice) }),
       };
     }
   }

@@ -4,7 +4,9 @@ import type { PluginListenerHandle } from '@capacitor/core';
 import { AppError } from '../core/errors.ts';
 import type { ErrorCode } from '../core/errors.ts';
 
-export type KeyName = 'github' | 'openrouter' | 'google' | 'meta';
+export type BuiltInKey = 'github' | 'openrouter' | 'google' | 'meta';
+/** The key of an added service lies under the exact address it was entered for, so no other address can ever get it */
+export type KeyName = BuiltInKey | `https://${string}`;
 export type KeyState = { state: 'none' } | { state: 'ok'; value: string } | { state: 'unreadable' };
 export type Launch =
   | { kind: 'none' | 'carry-on' | 'ask' }

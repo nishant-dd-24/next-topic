@@ -1,5 +1,6 @@
-# The only addresses this app may call. One line each: name | address
-# Adding a line here is the only way to add a service. The page and the app get it with their next version.
+# The addresses that are built into this app. One line each: name | address
+# Any other service that works like OpenAI is added in the app itself: Settings, Models and spending, Another service.
+# So the page's own rule allows every https address, and the app refuses each one that is neither here nor added there (src/io/ai.ts).
 github | https://api.github.com
 openrouter | https://openrouter.ai/api/v1
 google | https://generativelanguage.googleapis.com/v1beta/openai

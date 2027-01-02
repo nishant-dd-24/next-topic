@@ -27,6 +27,7 @@ const PAUSE_WHY: Partial<Record<ErrorCode, Pause['why']>> = {
   AI_NO_MODEL: 'gone',
   AI_CREDIT: 'credit',
   AI_DOWN: 'down',
+  AI_BLOCKED: 'down',
   AI_BUSY: 'busy',
   AI_DAY_USED: 'day used',
 };
@@ -37,6 +38,8 @@ const OUT_AFTER: ReadonlySet<ErrorCode> = new Set<ErrorCode>([
   'AI_NO_MODEL',
   'AI_CREDIT',
   'AI_DOWN',
+  'AI_BLOCKED',
+  'AI_FIELD',
   'AI_BUSY',
   'AI_DAY_USED',
   'AI_REFUSED',
@@ -67,13 +70,16 @@ export interface Wish {
   open_usd: number;
 }
 
-/** The name under which the key of a service lies. Never the one of GitHub. null: no key can be kept for it. */
-function keyName(service: string): KeyName | null {
-  return service === 'openrouter' || service === 'google' || service === 'meta' ? service : null;
+/** The name under which the key of a service lies: for an added one its address. Never the one of GitHub. null: no key can be kept for it. */
+function keyName(deps: Deps, service: string): KeyName | null {
+  if (service === 'openrouter' || service === 'google' || service === 'meta') return service;
+  return deps.knowledge().services.find((one) => one.code === service)?.address ?? null;
 }
 
+const isAddress = (name: KeyName): name is `https://${string}` => name.startsWith('https://');
+
 async function hasKey(deps: Deps, service: string): Promise<boolean> {
-  const name = keyName(service);
+  const name = keyName(deps, service);
   return name !== null && (await deps.keys.get(name)).state === 'ok';
 }
 
@@ -134,6 +140,8 @@ export async function choiceNow(deps: Deps, wish: Wish): Promise<ChoiceInput> {
   };
 }
 export interface Once extends Who {
+  /** A service that is only tried: nothing of it is stored yet */
+  given?: { address: `https://${string}`; /** null: the one that is stored for this address */ key: string | null };
   request: ChatRequest;
   max_tokens: number;
   signal: AbortSignal;
@@ -162,16 +170,17 @@ async function countFree(deps: Deps, model: Model): Promise<void> {
 /** Sends the request with the key of this moment. took: how long the reply was on its way. */
 async function send(deps: Deps, once: Once): Promise<{ reply: AiReply; took: number }> {
   const { model, thinking, request, max_tokens, signal } = once;
-  const name = keyName(model.service);
-  const key = name === null ? null : await deps.keys.get(name);
-  if (key?.state !== 'ok') throw new AiError('AI_KEY', '', null);
+  const name = once.given?.address ?? keyName(deps, model.service);
+  const held = name === null ? null : await deps.keys.get(name);
+  const key = once.given?.key ?? (held?.state === 'ok' ? held.value : null);
+  if (key === null) throw new AiError('AI_KEY', '', null);
   if (model.mark === 'free') await countFree(deps, model);
 
   // Stopped while the key was fetched or the request counted: nothing goes out any more
   if (signal.aborted) throw new AiError('AI_TIMEOUT', 'stopped', 0);
 
   const before = deps.clock.now();
-  const reply = await deps.ask({ service: model.service, key: key.value, model, thinking, request, max_tokens, signal });
+  const reply = await deps.ask({ service: model.service, ...(name !== null && isAddress(name) ? { address: name } : {}), key, model, thinking, request, max_tokens, signal });
   return { reply, took: deps.clock.now() - before };
 }
 

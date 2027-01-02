@@ -4,12 +4,15 @@ import { toAppError } from '../core/errors.ts';
 import type { ErrorCode } from '../core/errors.ts';
 import { HINT } from '../core/lesson.ts';
 import { undoneCodes } from '../core/list.ts';
+import { changeModel } from '../core/models.ts';
 import type { ModelSettings, Pause } from '../core/models.ts';
 import { limitState, monthSums } from '../core/money.ts';
 import type { LimitState, MonthSums } from '../core/money.ts';
 import { dueTopics, suggest } from '../core/pick.ts';
 import type { Suggestion } from '../core/pick.ts';
 import { MAX_TOKENS } from '../core/request.ts';
+import { goneAddresses } from '../core/services.ts';
+import type { OwnService } from '../core/services.ts';
 import { cleanText, MAX_PASTE } from '../core/text.ts';
 import { dayOf, daysBetween, momentOf } from '../core/time.ts';
 import type { CheckerTest, TutorTest } from '../core/tryout.ts';
@@ -34,7 +37,7 @@ import type { Clock } from '../io/clock.ts';
 import type { GitHub } from '../io/github.ts';
 import type { Keys } from '../io/keys.ts';
 import { phoneError } from '../io/phone.ts';
-import type { KeyName, Phone } from '../io/phone.ts';
+import type { BuiltInKey, KeyName, KeyState, Phone } from '../io/phone.ts';
 import type { KeptLesson, KeptTrial, Store, Values } from '../io/store.ts';
 import { gather } from '../io/sync.ts';
 import type { Gathered, LeftOut } from '../io/sync.ts';
@@ -94,7 +97,9 @@ export interface AppState {
   loading: { missing: number; first: boolean } | null;
   /** oldest: the day of the oldest file or answer that wasn't sent, or null */
   sync: { working: boolean; problem: ErrorCode | null; unsent: number; oldest: Day | null; last: number | null };
-  keys: Record<KeyName, { state: 'none' | 'ok' | 'unreadable'; last_four: string | null }>;
+  keys: Record<BuiltInKey, { state: 'none' | 'ok' | 'unreadable'; last_four: string | null }>;
+  /** The services that the person added, oldest first */
+  services: OwnNow[];
   token: { until: Day | null; soon: boolean };
   /** month: the sums of all closed files. spent_inr also holds the open part and what no file holds yet */
   money: { spent_inr: number; limit_inr: number; state: LimitState; month: MonthSums };
@@ -115,7 +120,19 @@ export interface AppState {
 }
 export type { ConnectInput };
 /** The keys of the services that answer. The one of GitHub comes in with connect. */
-export type AiKey = Exclude<KeyName, 'github'>;
+export type AiKey = Exclude<BuiltInKey, 'github'>;
+/** An added service, and whether its key is on this device */
+export type OwnNow = OwnService & { key: KeyState['state'] };
+export interface ServiceInput {
+  /** The one that is changed, or null: a new one */
+  code: string | null;
+  title: string;
+  address: `https://${string}`;
+  /** null: the key that is stored for this very address */
+  key: string | null;
+  /** Its model. service is filled in */
+  model: Model | null;
+}
 export interface App {
   state: () => AppState;
   subscribe: (listener: () => void) => () => void;
@@ -146,6 +163,10 @@ export interface App {
   /** null: connected. Otherwise what is wrong, and nothing was stored. */
   connect: (input: ConnectInput) => Promise<ErrorCode | null>;
   putKey: (name: AiKey, value: string) => Promise<ErrorCode | null>;
+  /** Stores the key on this device, then the service and its model. Another address: the old key is deleted. Resolves with its code */
+  saveService: (input: ServiceInput) => Promise<Code>;
+  /** Takes the service back, removes its models and deletes its key */
+  removeService: (code: Code) => Promise<void>;
   removeKey: (name: KeyName) => Promise<void>;
   setSetting: (name: string, value: string | number | boolean) => Promise<void>;
   /** An older month with its texts, for the notebook. Throws OFFLINE. */
@@ -270,6 +291,7 @@ export function createApp(deps: AppDeps): App {
     loading: null,
     sync: { working: false, problem: null, unsent: 0, oldest: null, last: null },
     keys: { github: noKey, openrouter: noKey, google: noKey, meta: noKey },
+    services: [],
     token: { until: null, soon: false },
     money: { spent_inr: 0, limit_inr: knowledge.settings.limit_inr, state: 'fine', month },
     models: {},
@@ -373,7 +395,7 @@ export function createApp(deps: AppDeps): App {
     const pause = pauses[model.name];
     const free = model.mark === 'free';
     return {
-      key: service === 'openrouter' || service === 'google' || service === 'meta' ? state.keys[service].state : 'none',
+      key: service === 'openrouter' || service === 'google' || service === 'meta' ? state.keys[service].state : (state.services.find((one) => one.code === service)?.key ?? 'none'),
       pause: pause === undefined || (pause.until !== null && pause.until <= now) ? null : { why: pause.why, until: pause.until },
       free_left: free ? await freeLeft(jobDeps, model.name) : null,
       free_until: free ? dayEnd(model, now) : null,
@@ -474,6 +496,7 @@ export function createApp(deps: AppDeps): App {
       // A setting that was written meanwhile is in the state already
       ...(written === settingsWritten ? { settings } : {}),
     });
+    await readOwnKeys().catch(noteDevice);
     await small();
   }
 
@@ -503,7 +526,7 @@ export function createApp(deps: AppDeps): App {
 
   // ---- the device
 
-  async function keyNow(name: KeyName): Promise<AppState['keys'][KeyName]> {
+  async function keyNow(name: BuiltInKey): Promise<AppState['keys'][BuiltInKey]> {
     const found = await keys.get(name);
     return { state: found.state, last_four: found.state === 'ok' ? found.value.slice(-4) : null };
   }
@@ -514,6 +537,18 @@ export function createApp(deps: AppDeps): App {
     const google = await keyNow('google');
     const meta = await keyNow('meta');
     set({ keys: { github, openrouter, google, meta } });
+    await readOwnKeys();
+  }
+
+  /** Which added service has its key on this device. A key whose address was taken back, here or on the other device, is deleted */
+  async function readOwnKeys(): Promise<void> {
+    const { services, known } = knowledge;
+    for (const address of goneAddresses(known.entries)) {
+      if ((await keys.get(address)).state !== 'none') await keys.remove(address);
+    }
+    const now: OwnNow[] = [];
+    for (const one of services) now.push({ ...one, key: one.address === null ? 'none' : (await keys.get(one.address)).state });
+    if (knowledge.services === services) set({ services: now });
   }
 
   /** Nothing becomes a topic or a note, is sent or paid because of a share. It only waits on this device until something is chosen */
@@ -711,6 +746,18 @@ export function createApp(deps: AppDeps): App {
     return code;
   }
 
+  async function saveModels(settings: ModelSettings): Promise<void> {
+    await pending;
+    const before = new Map(knowledge.settings.models.map((model) => [model.name, model]));
+    await writeModels(jobDeps, settings);
+    const unchanged = new Set(
+      settings.models.filter((model) => model.removed !== true && same(model, before.get(model.name))).map((model) => model.name),
+    );
+    await dropPauses((name) => !unchanged.has(name));
+    await pending;
+    await small();
+  }
+
   async function dropPauses(drop: (name: string, pause: Values['pauses'][string]) => boolean): Promise<void> {
     await store.change('pauses', (old) =>
       Object.fromEntries(Object.entries(old ?? {}).filter(([name, pause]) => !drop(name, pause))),
@@ -826,17 +873,7 @@ export function createApp(deps: AppDeps): App {
 
     forget: (lesson, n) => decide(lesson, n, 'answer', 'void'),
 
-    saveModels: async (settings) => {
-      await pending;
-      const before = new Map(knowledge.settings.models.map((model) => [model.name, model]));
-      await writeModels(jobDeps, settings);
-      const unchanged = new Set(
-        settings.models.filter((model) => model.removed !== true && same(model, before.get(model.name))).map((model) => model.name),
-      );
-      await dropPauses((name) => !unchanged.has(name));
-      await pending;
-      await small();
-    },
+    saveModels,
 
     connect: async (input) => {
       const problem = await exchange.connect(input);
@@ -856,6 +893,54 @@ export function createApp(deps: AppDeps): App {
       } catch (error) {
         return toAppError(error).code;
       }
+    },
+
+    saveService: async ({ code, title, address, key, model }) => {
+      const before = knowledge.services.find((one) => one.code === code);
+      const moved = before?.address !== address;
+      // The old key first: whatever happens after this, it is never there together with the new address
+      if (moved && before?.address != null) await keys.remove(before.address);
+      if (key !== null) await keys.put(address, key);
+      const same_place = knowledge.services.filter((one) => one.code === code || one.address === address);
+      const [only] = same_place;
+      let now = only?.code ?? '';
+      if (same_place.length !== 1 || only?.address !== address || only.title !== title) {
+        now = await change({ do: 'service', title, address });
+        for (const old of same_place) await change({ do: 'undo', of: old.code });
+      }
+      const old = new Set(same_place.map((one) => one.code));
+      let { settings } = knowledge;
+      for (const one of settings.models) {
+        if (one.removed === true || !old.has(one.service) || one.service === now) continue;
+        settings = changeModel(settings, { ...one, service: now }, await stamp(jobDeps));
+      }
+      if (model !== null) settings = changeModel(settings, { ...model, service: now }, await stamp(jobDeps));
+      await saveModels(settings);
+      const theirs = new Set(settings.models.filter((one) => one.service === now).map((one) => one.name));
+      await dropPauses((name) => theirs.has(name));
+      await readKeys();
+      await small();
+      return now;
+    },
+
+    removeService: async (code) => {
+      const one = knowledge.services.find((each) => each.code === code);
+      if (one === undefined) return;
+      if (one.address !== null) await keys.remove(one.address);
+      let { settings } = knowledge;
+      const gone = new Set<string>();
+      for (const model of settings.models) {
+        if (model.removed === true || model.service !== code) continue;
+        gone.add(model.name);
+        settings = changeModel(settings, { ...model, removed: true }, await stamp(jobDeps));
+      }
+      if (gone.size > 0) {
+        const check = settings.check !== null && gone.has(settings.check) ? null : settings.check;
+        await saveModels({ ...settings, check, teach: settings.teach.filter((name) => !gone.has(name)) });
+      }
+      await change({ do: 'undo', of: code });
+      await readKeys();
+      await small();
     },
 
     removeKey: async (name) => {

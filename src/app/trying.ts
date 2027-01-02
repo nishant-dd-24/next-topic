@@ -16,6 +16,7 @@ import type { AiReply } from '../io/ai.ts';
 import type { KeptTrial } from '../io/store.ts';
 import type { App } from './app.ts';
 import { askOnce } from './asking.ts';
+import type { Once } from './asking.ts';
 import { addLoose, stamp } from './saving.ts';
 
 export interface Trial {
@@ -176,8 +177,8 @@ function pricePerMillion(raw: string): number | null {
   return round6(num * 1_000_000);
 }
 
-/** One real question, for a new or changed model. Throws AppError. */
-export async function testQuestion(app: App, model: Model): Promise<AiReply> {
+/** One real question, for a new or changed model. given: its service isn't stored yet. Throws AppError. */
+export async function testQuestion(app: App, model: Model, given?: Once['given']): Promise<AiReply> {
   return app.alone(async () => {
     const answer = app.tutorTest().answers.find((one) => one.id === 't01');
     if (answer === undefined) {
@@ -197,6 +198,7 @@ export async function testQuestion(app: App, model: Model): Promise<AiReply> {
       }
     }
     const outcome = await askOnce(app.deps, {
+      ...(given === undefined ? {} : { given }),
       model,
       thinking: model.thinking,
       request,

@@ -8,6 +8,8 @@ import { readMarks } from '../core/marks.ts';
 import { currentModels } from '../core/models.ts';
 import type { ModelSettings } from '../core/models.ts';
 import { replay } from '../core/replay.ts';
+import { ownServices } from '../core/services.ts';
+import type { OwnService } from '../core/services.ts';
 import { firstSentence } from '../core/text.ts';
 import { momentOf } from '../core/time.ts';
 import type { Day, ListFile, ModelsFile, Stamp, Topic, TopicStates } from '../core/types.ts';
@@ -22,6 +24,8 @@ export interface Knowledge {
   list: CurrentList;
   states: TopicStates;
   settings: ModelSettings;
+  /** The services that the person added. Their keys aren't here: each device has its own */
+  services: OwnService[];
   corrections: Correction[];
   last_lesson: Day | null;
   rules: string;
@@ -214,6 +218,7 @@ export function workOut(known: Gathered, starter: ListFile, models: ModelsFile):
     list,
     states,
     settings,
+    services: ownServices(entries),
     corrections,
     last_lesson,
     rules,

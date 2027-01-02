@@ -64,7 +64,7 @@ export function nowNotice(s: AppState, u: UiState): Notice | null {
     return notice(words, act(t('notice.eightyDo'), { do: 'go', to: { page: 'models' } }));
   }
   if (!u.online) return notice(t('notice.offline'));
-  const noAiKey = [s.keys.openrouter, s.keys.google, s.keys.meta].every((key) => key.state === 'none');
+  const noAiKey = [s.keys.openrouter.state, s.keys.google.state, s.keys.meta.state, ...s.services.map((one) => one.key)].every((key) => key === 'none');
   if (!s.connected && noAiKey) {
     return plainNotice(t('notice.connect'), act(t('notice.connectDo'), { do: 'go', to: { page: 'keys' } }));
   }

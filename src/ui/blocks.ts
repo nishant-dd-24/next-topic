@@ -2,7 +2,6 @@
 // The makers in src/ui/show/ build it, src/ui/parts.tsx draws it, the driver carries out its taps, states/ holds a sample of every state.
 // The functions have the names and the order of arguments of ui/js/parts.js in the reference, so that both can be read side by side.
 // Every text in here is finished: it comes from t() in src/ui/t.ts, from the person or from the tutor. Nothing in here is markup.
-import type { AiKey } from '../app/app.ts';
 import type { Level } from '../core/types.ts';
 
 export type Theme = 'charcoal' | 'rosewood' | 'gold';
@@ -18,11 +17,11 @@ export type Place =
   | { page: 'fixes' } | { page: 'fix'; lesson: string; n: number; kind: 'accepted' | 'refused' | 'statement' }
   | { page: 'subject'; name: string } | { page: 'move' } | { page: 'compare'; topic: string } | { page: 'topic'; id: string } | { page: 'edit topic'; id: string }
   | { page: 'month' } | { page: 'look' } | { page: 'models' } | { page: 'model'; name: string } | { page: 'limit' }
-  | { page: 'test'; role: 'teach' | 'check'; model: string } | { page: 'first replies'; model: string } | { page: 'add model'; edit: string | null } | { page: 'service' }
+  | { page: 'test'; role: 'teach' | 'check'; model: string } | { page: 'first replies'; model: string } | { page: 'add model'; edit: string | null } | /** edit: the code of a service that is there already */ { page: 'service'; edit?: string }
   | { page: 'connection' } | /** only: the form for one key. Without it: for both, as at the first set-up */ { page: 'keys'; only?: 'ai' | 'github' } | { page: 'licences' };
 
 /** Names of the fields a form can have. What is typed is kept by the driver under this name */
-export type FieldName = 'ai key' | 'github token' | 'token until' | 'model id' | 'model name' | 'price in' | 'price out' | 'a day' | 'resets' | 'topic name' | 'topic note' | 'share name' | 'share text' | 'service name' | 'limit' | 'answer' | 'find';
+export type FieldName = 'ai key' | 'github token' | 'token until' | 'model id' | 'model name' | 'price in' | 'price out' | 'a day' | 'resets' | 'topic name' | 'topic note' | 'share name' | 'share text' | 'service name' | 'service address' | 'service key' | 'limit' | 'answer' | 'find';
 
 /** Everything a tap, a choice or a key can do. The only list of it */
 export type Act =
@@ -46,7 +45,7 @@ export type Act =
   // settings, models, trials, keys
   | { do: 'theme'; theme: Theme } | { do: 'light'; light: Light } | { do: 'daylight'; on: boolean } | { do: 'breaks'; on: boolean } | { do: 'aloud'; on: boolean }
   | { do: 'model level'; model: string; level: Level } | { do: 'let teach'; model: string } | { do: 'distrust'; model: string; role: 'teach' | 'check' } | { do: 'trust'; model: string; role: 'teach' | 'check' } | { do: 'remove model'; model: string } | { do: 'mark paid'; model: string } | { do: 'save limit' }
-  | { do: 'run test' } | { do: 'stop test' } | { do: 'service of model'; service: AiKey } | { do: 'mark'; mark: 'paid' | 'free' } | { do: 'form level'; level: Level } | { do: 'look up' } | { do: 'test question' } | { do: 'save model' } | { do: 'save service' }
+  | { do: 'run test' } | { do: 'stop test' } | { do: 'service of model'; service: string } | { do: 'mark'; mark: 'paid' | 'free' } | { do: 'form level'; level: Level } | { do: 'look up' } | { do: 'test question' } | { do: 'save model' } | { do: 'save service' } | { do: 'remove service'; code: string }
   | { do: 'replace key'; key: 'ai' | 'github' } | { do: 'save keys' } | { do: 'sync' } | { do: 'use here' }
   | { do: 'undo' }
   /** Only on the page with all states: shows that state */

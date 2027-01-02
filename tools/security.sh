@@ -10,7 +10,7 @@ trap 'rm -r -- "${planted:?}"' EXIT
 cat > "$planted/bad.tsx" <<'BAD'
 await fetch(url); new WebSocket(url);
 const where = 'https://example.org/x';
-{ cache: 'default', credentials: 'include' }
+{ cache: 'default', credentials: 'include', mode: 'no-cors', redirect: 'follow' }
 <a target="_blank">; window.open(url); location.href = url;
 await keys.get('google'); phone.keyGet({ name: 'google' });
 console.log(key);
@@ -19,6 +19,7 @@ box.innerHTML = text;
 <a href={link} style={{ color }}>
 new RegExp(word);
 execFile('sh'); spawn('sh', { shell: true });
+readAddress(text);
 git(desk, 'push', '--force'); git(desk, 'reset', '--hard');
 BAD
 cat > "$planted/Bad.java" <<'BAD'
@@ -35,9 +36,10 @@ look 1 "Places that call the network" 'fetch\(|XMLHttpRequest|WebSocket|EventSou
 look 2 "Addresses in the code" "https?://[^\"' )]+" src
 printf '\n## 3. The security rule of the built page\n'
 npx vite build --logLevel=error && { grep -o 'content="default-src[^"]*"' dist/index.html || echo "(nothing)"; }
-look 4 "How requests are sent" 'referrerPolicy|credentials|cache:' src
+look 4 "How requests are sent" 'referrerPolicy|credentials|cache:|mode:|redirect:' src
 look 5 "Links and ways out of the page" 'target=|window\.open|location\.(href|assign|replace)|location =' src
 look 6 "Places that read a key" 'keys\.get\(|keyGet\(' src
+look 24 "Where the address of an added service is checked" 'readAddress\(' src
 look 7 "Printing" 'console\.|\balert\(|\bdebugger\b' src tools/phone.ts tools/laptop
 look 8 "Storage and messages of the browser" 'localStorage|sessionStorage|document\.cookie|postMessage|BroadcastChannel' src
 look 11 "Text that could become part of the page" 'innerHTML|outerHTML|insertAdjacentHTML|srcdoc|DOMParser|document\.write|new Function|eval\(|createContextualFragment' src

@@ -39,7 +39,8 @@ function keepFile(file: AnyFile): Record<string, unknown> {
     case 'settle':
       return without(file, ['v', 'why']);
     case 'change':
-      if (file.do === 'distrust' || file.do === 'trust' || file.do === 'undo') {
+      // A service that was added stays one, however old it is
+      if (file.do === 'service' || file.do === 'distrust' || file.do === 'trust' || file.do === 'undo') {
         return without(file, ['v']);
       }
       return { kind: file.kind, code: file.code };

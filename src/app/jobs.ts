@@ -43,7 +43,7 @@ const BAD_DRAFTS = 3;
 const NEIGHBOURS = 6;
 
 /** The errors after which askOnce has paused the model */
-const PAUSING: ReadonlySet<ErrorCode> = new Set<ErrorCode>(['AI_KEY', 'AI_NO_MODEL', 'AI_CREDIT', 'AI_DOWN', 'AI_BUSY', 'AI_DAY_USED']);
+const PAUSING: ReadonlySet<ErrorCode> = new Set<ErrorCode>(['AI_KEY', 'AI_NO_MODEL', 'AI_CREDIT', 'AI_DOWN', 'AI_BLOCKED', 'AI_BUSY', 'AI_DAY_USED']);
 
 /** Such an error says nothing about the work itself, so it doesn't count as a try */
 const sparesTry = (code: ErrorCode): boolean => PAUSING.has(code) || code === 'AI_LEVEL' || code === 'OFFLINE';

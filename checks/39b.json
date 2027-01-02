@@ -15,7 +15,7 @@
   "models results that aren't trusted any more, and trusted again",
   "models a new model: wrong values are named, the test question decides, then it is on the list",
   "models Try the tutor counts up and can be stopped",
-  "models the limit, and a request for a service"
+  "models the limit"
  ],
  "faults": []
 }

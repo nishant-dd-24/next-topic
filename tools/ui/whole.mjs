@@ -2,7 +2,11 @@
 // Nothing leaves this computer: every request is answered here, and one to any other address counts as a failure.
 // --see: with a visible window, slowly. This file was written without a browser at hand. In step 41 it may be repaired,
 // and each repair is named in handover/41.md. After step 41 it isn't changed any more.
-import { readFileSync } from 'node:fs';
+import { execFileSync } from 'node:child_process';
+import { mkdtempSync, readFileSync, rmSync } from 'node:fs';
+import { createServer } from 'node:https';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 import { AxeBuilder } from '@axe-core/playwright';
 import { chromium } from '@playwright/test';
 import { build, preview } from 'vite';
@@ -21,6 +25,34 @@ await build({ logLevel: 'error' });
 const server = await preview({ preview: { port: 4199, strictPort: true, host: '127.0.0.1' }, logLevel: 'error' });
 const browser = await chromium.launch({ channel: process.env.CHANNEL ?? 'chrome', headless: !see, slowMo: see ? 400 : 0 });
 
+/** A made-up service on this computer, with a certificate of its own. Chrome itself decides here what a page may ask and read.
+ *  /open lets every page read, /closed answers but lets none, /moved sends on to /open */
+const SERVICE = 'https://127.0.0.1:4198';
+const SERVICE_KEY = 'FALSE.key/of+any~format=';
+/** Chrome itself reports a reply that it keeps from the page. At these two addresses that is wanted */
+const refused = (words) => ['/closed/', '/moved/'].some((path) => words.startsWith("Access to fetch at '" + SERVICE + path));
+function ownService() {
+  const there = mkdtempSync(join(tmpdir(), 'made-up-service-'));
+  execFileSync('openssl', ['req', '-x509', '-newkey', 'rsa:2048', '-nodes', '-days', '2', '-subj', '/CN=127.0.0.1', '-keyout', join(there, 'key'), '-out', join(there, 'cert')], { stdio: 'ignore' });
+  const [key, cert] = ['key', 'cert'].map((name) => readFileSync(join(there, name)));
+  rmSync(there, { recursive: true });
+  const asked = [];
+  const server = createServer({ key, cert }, (request, response) => {
+    let body = '';
+    request.on('data', (more) => { body += more; });
+    request.on('end', () => {
+      asked.push({ method: request.method, path: request.url, key: request.headers.authorization ?? null, body });
+      const open = request.url.startsWith('/open/') ? { 'access-control-allow-origin': '*', 'access-control-allow-headers': 'authorization, content-type' } : {};
+      if (request.url.startsWith('/moved/')) { response.writeHead(307, { location: request.url.replace('/moved/', '/open/'), 'access-control-allow-origin': '*' }).end(); return; }
+      if (request.method === 'OPTIONS') { response.writeHead(204, open).end(); return; }
+      const right = request.headers.authorization === 'Bearer ' + SERVICE_KEY;
+      const reply = right ? { model: 'tutor-large-2', choices: [{ finish_reason: 'stop', message: { content: 'Right.\n## 1+' } }], usage: { prompt_tokens: 1000, completion_tokens: 60 } } : { error: { message: 'wrong key' } };
+      response.writeHead(right ? 200 : 401, { 'content-type': 'application/json', ...open }).end(JSON.stringify(reply));
+    });
+  });
+  return { asked, open: () => new Promise((done) => { server.listen(4198, '127.0.0.1', done); }), close: () => new Promise((done) => { server.close(done); server.closeAllConnections(); }) };
+}
+
 /** A fresh browser with nothing stored. s: what the services do */
 async function person(options = {}) {
   const s = services();
@@ -28,7 +60,7 @@ async function person(options = {}) {
   const wrong = [];
   await context.route('**/*', async (route) => {
     const request = route.request();
-    if (request.url().startsWith(URL_HERE) || request.url().startsWith('data:')) { await route.continue(); return; }
+    if (request.url().startsWith(URL_HERE) || request.url().startsWith('data:') || (options.ignoreHTTPSErrors && request.url().startsWith(SERVICE))) { await route.continue(); return; }
     const reply = await s.answer(request.method(), request.url(), request.headers(), request.postData());
     if (reply === null) { wrong.push('asked for ' + request.url()); await route.abort(); } else if (reply === 'gone') await route.abort('internetdisconnected');
     else await route.fulfill(reply).catch(() => undefined); // the page was closed meanwhile
@@ -36,7 +68,7 @@ async function person(options = {}) {
   const open = async () => {
     const page = await context.newPage();
     page.on('pageerror', (error) => { wrong.push('error: ' + error.message); });
-    page.on('console', (line) => { if (line.type() === 'error' && !/Failed to load resource/.test(line.text())) wrong.push('console: ' + line.text()); });
+    page.on('console', (line) => { if (line.type() === 'error' && !/Failed to load resource/.test(line.text()) && !refused(line.text())) wrong.push('console: ' + line.text()); });
     await page.goto(URL_HERE);
     await page.waitForFunction(() => ['ready', 'elsewhere', 'failed'].includes(document.documentElement.dataset.app ?? ''), undefined, { timeout: 20_000 });
     return page;
@@ -209,6 +241,64 @@ await part('Now: question and box stand still', async ({ s, open, context }) => 
   }
   check('nothing was asked', s.asked.length === 0, s.asked.length);
 });
+
+await part('Another service', async ({ s, open, context }) => {
+  const service = ownService();
+  await service.open();
+  try {
+    const page = await open();
+    // This computer may have no network, and then the app rightly asks nobody
+    await (await signalOf(context, page))(true);
+    await connect(page);
+    const field = (label) => page.locator('label.field', { hasText: t(label) }).locator('input').first();
+    const form = async (last) => {
+      await tab(page, 'settings');
+      await row(page, t('settings.models'));
+      await press(page, t('models.service'));
+      if (last !== undefined) await row(page, last);
+    };
+    const test = async (path, key, words) => {
+      await field('add.serviceAddress').fill(SERVICE + path);
+      await field('add.serviceKey').fill(key);
+      await press(page, t('add.test'));
+      await until(page, words);
+    };
+    await form();
+    await field('add.serviceName').fill('Made-up AI');
+    await field('add.id').fill('tutor-large-2');
+    await field('add.in').fill('0.6');
+    await field('add.out').fill('2.2');
+    await test('/closed/v1', SERVICE_KEY, t('add.noPages'));
+    check('a service that lets no app read its replies is named as that', true);
+    service.asked.length = 0;
+    await test('/moved/v1', SERVICE_KEY, t('add.noPages'));
+    check('a key follows no redirect', !service.asked.some((one) => one.path.startsWith('/open/') && one.key !== null), JSON.stringify(service.asked));
+    await test('/open/v1', 'FALSE-wrong', t('add.wrongKey'));
+    check('a refused key is named as that', true);
+    check('nothing can be saved before it answered', (await page.getByRole('button', { name: t('add.serviceSave') }).count()) === 0);
+    await test('/open/v1/', SERVICE_KEY, t('add.works').split('{')[0]);
+    await press(page, t('add.serviceSave'));
+    await until(page, t('add.serviceSaved').replace('{name}', 'Made-up AI'));
+    await form('Made-up AI');
+    check('it is saved, with its address and without a sign of its key', (await field('add.serviceAddress').inputValue()) === SERVICE + '/open/v1' && !(await page.content()).includes(SERVICE_KEY));
+    service.asked.length = 0;
+    await page.reload();
+    await page.waitForFunction(() => document.documentElement.dataset.app === 'ready');
+    await form('Made-up AI');
+    await press(page, t('add.test'));
+    await until(page, t('add.works').split('{')[0]);
+    check('after a restart its key is still there, and goes to this address', service.asked.some((one) => one.path === '/open/v1/chat/completions' && one.key === 'Bearer ' + SERVICE_KEY));
+    for (let i = 0; i < 100 && !JSON.stringify(s.github.files()).includes(SERVICE); i++) await page.waitForTimeout(100);
+    const sent = JSON.stringify(s.github.files());
+    check('the service is in the files, its key is not', sent.includes(SERVICE + '/open/v1') && !sent.includes(SERVICE_KEY));
+    await field('add.serviceAddress').fill(SERVICE + '/closed/v1');
+    await until(page, t('add.keyAgain'));
+    service.asked.length = 0;
+    await press(page, t('add.test'));
+    await until(page, t('add.badKey'));
+    check('another address never gets the old key', service.asked.length === 0, JSON.stringify(service.asked));
+  } finally { await service.close(); }
+}, { ignoreHTTPSErrors: true });
 
 await part('Two tabs', async ({ open }) => {
   const one = await open();

@@ -7,6 +7,11 @@ const MAX_DEPTH = 6;
 const PLAIN_NUMBER_RE = /^\d+(?:\.\d+)?$/;
 const RETRY_DELAY_RE = /^(\d+(?:\.\d+)?)s$/;
 
+/** What the app sends with every question. A service that doesn't take one of them can't be used */
+const FIELDS = ['reasoning_effort', 'max_tokens', 'stream'] as const;
+const UNKNOWN_RE = /unknown|unrecogni[sz]ed|unexpected|unsupported (?:parameter|field|argument)|extra (?:inputs?|fields?|forbidden)|additional propert|not permitted|not allowed|not supported with/;
+const NO_MODEL_RE = /model[^.]{0,140}(?:not found|not exist|unknown|invalid)|(?:unknown|invalid|no such) model/;
+
 export interface Refusal {
   code: Extract<ErrorCode, `AI_${string}`>;
   /** Wait this long before asking the same service again. null: until something is changed. 0: ask again at once is fine. */
@@ -170,4 +175,20 @@ export function readRefusal(status: number, retryAfter: string | null, body: unk
     return { code: 'AI_DOWN', wait_ms: 5 * MINUTE_MS };
   }
   return { code: 'AI_REFUSED', wait_ms: 0 };
+}
+
+/**
+ * The same for a service that the person added. Those word it in their own ways, so the whole body is searched.
+ * field: the name of ours that it didn't take. Never a word of the service itself.
+ */
+export function readOwnRefusal(status: number, retryAfter: string | null, body: unknown): Refusal & { field?: string } {
+  const known = readRefusal(status, retryAfter, body);
+  if ((status !== 400 && status !== 422) || (known.code !== 'AI_REFUSED' && known.code !== 'AI_LEVEL')) return known;
+  const parts: string[] = [];
+  collectStrings(body, 0, parts);
+  const text = parts.join(' ').toLowerCase();
+  const field = FIELDS.find((name) => text.includes(name));
+  if (field !== undefined && (field !== 'reasoning_effort' || UNKNOWN_RE.test(text))) return { code: 'AI_FIELD', wait_ms: 0, field };
+  if (field !== undefined || known.code === 'AI_LEVEL') return { code: 'AI_LEVEL', wait_ms: 0 };
+  return NO_MODEL_RE.test(text) ? { code: 'AI_NO_MODEL', wait_ms: null } : known;
 }

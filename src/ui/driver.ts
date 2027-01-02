@@ -219,6 +219,7 @@ export function createDriver(app: App, clock: Clock, out: Outside, options: { la
         return { practise: { cards: cards(knowledge.list, knowledge.states, today, to.topic), at: 0, shown: 'question' } };
       }
       case 'add model':
+      case 'service':
         return { add: null };
       case 'compare':
         return { version: 'newest' };
@@ -251,7 +252,7 @@ export function createDriver(app: App, clock: Clock, out: Outside, options: { la
   }
 
   function entered(to: Place): void {
-    out.secure(to.page === 'keys');
+    out.secure(to.page === 'keys' || to.page === 'service');
     if (AWAKE_PAGES.has(to.page)) touched();
     else {
       touched_at = null;
@@ -573,7 +574,7 @@ export function createDriver(app: App, clock: Clock, out: Outside, options: { la
     const at = here();
     const { add } = ui;
     // A test question that is finished was asked with what stood in the form before
-    const stale = at.page === 'add model' && add !== null && add.asked !== null && !('since' in add.asked);
+    const stale = (at.page === 'add model' || at.page === 'service') && add !== null && add.asked !== null && !('since' in add.asked);
     set({
       text: { ...ui.text, [field]: text },
       bad: without(ui.bad, field),

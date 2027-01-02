@@ -1,8 +1,9 @@
 import type { ErrorCode } from '../core/errors.ts';
 import { AppError } from '../core/errors.ts';
 import { costOf } from '../core/money.ts';
-import { readRefusal } from '../core/refusal.ts';
+import { readOwnRefusal, readRefusal } from '../core/refusal.ts';
 import type { ChatRequest } from '../core/request.ts';
+import { readAddress } from '../core/services.ts';
 import { cleanText, countTokens } from '../core/text.ts';
 import type { Level, Model } from '../core/types.ts';
 import type { Clock } from './clock.ts';
@@ -41,6 +42,8 @@ export class AiError extends AppError {
 }
 export interface AiInput {
   service: string;
+  /** Only for a service that the person added: its address, which the key was entered for */
+  address?: `https://${string}`;
   key: string;
   model: Model;
   thinking: Level;
@@ -108,7 +111,7 @@ function readUsage(
   };
 }
 
-/** Service names and addresses from services.txt. The only addresses that ever get a request. */
+/** Service names and addresses from services.txt: the ones that are built in. */
 export function readServices(text: string): Record<string, string> {
   const result: Record<string, string> = {};
   const lines = text.split(/\r?\n|\r/);
@@ -134,15 +137,32 @@ export function readServices(text: string): Record<string, string> {
   return result;
 }
 
+/** The address that gets the request: one of services.txt, or that of an added service, written the one way. Throws for any other */
+function addressOf(input: AiInput, addresses: Readonly<Record<string, string>>): string {
+  const { service, address: own } = input;
+  const built_in = Object.hasOwn(addresses, service) && service !== 'github' ? addresses[service] : undefined;
+  if (own === undefined) {
+    if (built_in === undefined) throw new AiError('AI_ADDRESS', service, null);
+    return built_in;
+  }
+  const read = readAddress(own);
+  if (Object.hasOwn(addresses, service) || !('address' in read) || read.address !== own) throw new AiError('AI_ADDRESS', service, null);
+  return own;
+}
+
+/** Whether anything answers there at all. Asks without the key and without a question, and can read nothing of what comes back */
+async function answers(address: string, { fetch }: AiDeps, signal: AbortSignal): Promise<boolean> {
+  try {
+    await fetch(address + '/models', { method: 'GET', mode: 'no-cors', credentials: 'omit', cache: 'no-store', referrerPolicy: 'no-referrer', signal });
+    return true;
+  } catch {
+    return false;
+  }
+}
+
 /** One request, one complete reply. Throws AiError. Never repeats anything by itself. */
 export async function ask(input: AiInput, addresses: Readonly<Record<string, string>>, deps: AiDeps): Promise<AiReply> {
-  if (input.service === 'github' || !Object.hasOwn(addresses, input.service)) {
-    throw new AiError('AI_ADDRESS', input.service, null);
-  }
-  const address = addresses[input.service];
-  if (address === undefined) {
-    throw new AiError('AI_ADDRESS', input.service, null);
-  }
+  const address = addressOf(input, addresses);
   if (input.signal.aborted) {
     throw new AiError('AI_TIMEOUT', 'stopped', 0);
   }
@@ -219,7 +239,11 @@ export async function ask(input: AiInput, addresses: Readonly<Record<string, str
       if (!online()) {
         throw new AiError('OFFLINE', '', null, null);
       }
-      throw new AiError('AI_DOWN', '', DOWN_WAIT_MS, null);
+      // The browser doesn't say why it failed. If the server answers all the same, it lets no page read its replies (CORS), or it sends us elsewhere
+      const there = input.address !== undefined && (await answers(address, deps, requestController.signal));
+      const late = getStopReason();
+      if (late !== null) throw timeoutError(late, input.model, input.request);
+      throw new AiError(there ? 'AI_BLOCKED' : 'AI_DOWN', '', DOWN_WAIT_MS, null);
     }
 
     const afterFetchReason = getStopReason();
@@ -259,7 +283,12 @@ export async function ask(input: AiInput, addresses: Readonly<Record<string, str
     }
 
     if (status !== 200) {
-      const refusal = readRefusal(status, response.headers.get('retry-after'), parsed);
+      const wait = response.headers.get('retry-after');
+      if (input.address !== undefined) {
+        const own = readOwnRefusal(status, wait, parsed);
+        throw new AiError(own.code, own.field ?? detail, own.wait_ms);
+      }
+      const refusal = readRefusal(status, wait, parsed);
       throw new AiError(refusal.code, detail, refusal.wait_ms);
     }
 

@@ -9,9 +9,9 @@ const look: Look = { theme: 'charcoal', light: 'night', wide: false };
 const all = (one: Look = look): string => [...states.keys()].map((id) => JSON.stringify(get(id, one))).join('\n');
 
 describe('the samples of all states', () => {
-  it('there are 187, with the names of the list', () => {
+  it('there are 202, with the names of the list', () => {
     const list = readFileSync('states/names.txt', 'utf8').trim().split('\n');
-    expect(list).toHaveLength(187);
+    expect(list).toHaveLength(202);
     expect([...states.keys()].sort()).toEqual([...list].sort());
   });
   it('each can be made in each look, and no text has an open place', () => {

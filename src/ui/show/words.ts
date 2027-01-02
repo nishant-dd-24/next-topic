@@ -5,7 +5,7 @@ import { presentName } from '../../core/list.ts';
 import type { ListedTopic } from '../../core/list.ts';
 import { dayOf, daysBetween, momentOf } from '../../core/time.ts';
 import type { Day, Level, Model, PartState, Result, TopicState, Turn } from '../../core/types.ts';
-import type { Marks } from '../blocks.ts';
+import type { Act, Marks } from '../blocks.ts';
 import { comesBack, date, dayName, exact, LEVELS, seconds } from '../format.ts';
 import type { UiState } from '../state.ts';
 import { t } from '../t.ts';
@@ -129,6 +129,11 @@ export function levelWords(model: Model, level: Level, now: ModelNow | undefined
   if (pace === null) return t('pick.unmeasured');
   if (model.mark === 'free') return t('pick.free', { s: seconds(pace.ms) });
   return t('pick.cost', { cost: exact(pace.inr), s: seconds(pace.ms) });
+}
+/** Where the key of this service is entered. An added one has a page of its own, with its address beside the key */
+export function keyAct(s: AppState, service: string | undefined): Act {
+  const own = s.services.find((one) => one.code === service);
+  return own === undefined ? { do: 'replace key', key: 'ai' } : { do: 'go', to: { page: 'service', edit: own.code } };
 }
 export function levelName(level: Level): string {
   return LEVELS[level];

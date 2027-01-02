@@ -96,7 +96,7 @@ function pageAt(s: AppState, u: UiState, at: Place): View {
     case 'add model':
       return addModelView(s, u, at.edit);
     case 'service':
-      return serviceView(s, u);
+      return serviceView(s, u, at.edit);
     case 'connection':
       return connectionView(s, u);
     case 'keys':

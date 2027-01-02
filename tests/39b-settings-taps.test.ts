@@ -142,7 +142,7 @@ describe('models', () => {
     expect(page(w)).toContain('Not tested on High');
     expect(w.app.state().trial).toBeNull();
   });
-  it('the limit, and a request for a service', async () => {
+  it('the limit', async () => {
     const w = await lived();
     await go(w, { page: 'models' });
     await go(w, { page: 'limit' });
@@ -153,10 +153,6 @@ describe('models', () => {
     await tap(w, 'Done');
     expect(w.app.state().knowledge.settings.limit_inr).toBe(1_000);
     expect(at(w)).toMatchObject({ id: 'models' });
-    await go(w, { page: 'service' });
-    await type(w, 'Some Service', 'service name');
-    await tap(w, 'Save the request');
-    expect(page(w)).toContain('Some Service');
   });
 });
 

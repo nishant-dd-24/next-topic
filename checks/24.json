@@ -9,7 +9,7 @@
  "tests": [
   "the request to OpenRouter: the level is always sent, and thinking stays there",
   "the request to Google and Meta: the same in their words",
-  "the request goes nowhere but to an address in services.txt",
+  "the request a built-in service goes nowhere but to its address in services.txt",
   "the reply is text with its real model, tokens and cost",
   "the reply counts thinking too, although Google leaves it out of one figure",
   "the reply without a cost it is worked out from the prices, without figures from the length",

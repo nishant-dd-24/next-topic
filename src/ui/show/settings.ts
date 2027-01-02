@@ -1,9 +1,9 @@
 import type { AiKey, AppState, ModelNow } from '../../app/app.ts';
 import { trialCost } from '../../app/trying.ts';
 import type { ErrorCode } from '../../core/errors.ts';
-import { undoneCodes } from '../../core/list.ts';
-import { addDays, dayOf, daysBetween, isDay, longDay, momentOf, stampFrom } from '../../core/time.ts';
-import type { ChangeFile, Day, Level, Model, TriedChecker, TriedTutor, UsedKind } from '../../core/types.ts';
+import { readAddress } from '../../core/services.ts';
+import { addDays, daysBetween, isDay, longDay, stampFrom } from '../../core/time.ts';
+import type { Day, Level, Model, TriedChecker, TriedTutor, UsedKind } from '../../core/types.ts';
 import {
   act,
   block,
@@ -26,14 +26,14 @@ import {
   topBack,
   value,
 } from '../blocks.ts';
-import type { Block, PageView, Row } from '../blocks.ts';
+import type { Block, Button, FieldName, PageView, Row } from '../blocks.ts';
 import { errorText } from '../errors.ts';
 import { clockTime, comesBack, date, dayAndTime, dayName, exact, monthName, rough, seconds } from '../format.ts';
 import { THEMES } from '../generated.ts';
 import type { UiState } from '../state.ts';
 import { t } from '../t.ts';
 import { NO_ANSWER, SERVICES } from './known.ts';
-import { levelName, levelWords, paceOf } from './words.ts';
+import { keyAct, levelName, levelWords, paceOf } from './words.ts';
 
 const AI_KEYS: readonly AiKey[] = ['openrouter', 'google', 'meta'];
 const TOKEN_PROBLEMS: ReadonlySet<ErrorCode> = new Set<ErrorCode>([
@@ -43,6 +43,8 @@ const TOKEN_PROBLEMS: ReadonlySet<ErrorCode> = new Set<ErrorCode>([
   'REPO_WRONG',
 ]);
 const DEFAULT_LEVELS: readonly Level[] = ['low', 'high', 'max'];
+/** What services that work like OpenAI know in common */
+const OWN_LEVELS: readonly Level[] = ['low', 'medium', 'high'];
 const MAX_LEFT_OUT = 50;
 const MAX_FIRST_REPLIES = 10;
 const TUTOR_COUNT = 60;
@@ -92,14 +94,14 @@ function modelRow(s: AppState, u: UiState, model: Model, label: string, tested: 
   const now = s.models[model.name];
   if (now !== undefined) {
     if (now.key === 'none') {
-      return row(model.name, t('connect.paste'), { go: { do: 'replace key', key: 'ai' } });
+      return row(model.name, t('connect.paste'), { go: keyAct(s, model.service) });
     }
     if (now.key === 'unreadable' || now.pause?.why === 'key') {
       return {
         is: 'no',
         a: model.name,
         problem: t('models.refused'),
-        acts: [act(t('lesson.replaceKey'), { do: 'replace key', key: 'ai' })],
+        acts: [act(t('lesson.replaceKey'), keyAct(s, model.service))],
       };
     }
     if (now.pause !== null && now.pause.why !== 'busy') {
@@ -168,16 +170,24 @@ function testErrorNotice(s: AppState, code: ErrorCode | null | undefined): Block
   return block(notice(words));
 }
 
-function addErrorNotice(s: AppState, service: AiKey, code: ErrorCode): Block | null {
+type Asked = Extract<NonNullable<NonNullable<UiState['add']>['asked']>, { error: ErrorCode }>;
+
+/** What a service said no to. address: that of an added one, whose own ways of saying no have sentences of their own */
+function addErrorNotice(s: AppState, { error: code, field: name }: Asked, service: string, address: string | null, level: Level): Block | null {
   if (code === 'AI_NO_MODEL') return null;
   if (code === 'OFFLINE') return block(notice(t('add.offline')));
-  if (code === 'AI_ADDRESS') return block(notice(t('add.noPages')));
   if (code === 'AI_KEY') {
-    if (s.keys[service].state === 'none') {
-      return block(notice(t('more.keyFirst'), act(t('connect.paste'), { do: 'replace key', key: 'ai' })));
-    }
-    return block(notice(t('add.wrongKey'), act(t('lesson.replaceKey'), { do: 'replace key', key: 'ai' })));
+    const own = s.services.find((one) => one.code === service);
+    const state = service === 'openrouter' || service === 'google' || service === 'meta' ? s.keys[service].state : own?.key;
+    // On the page of the service itself the key stands right above
+    if (service === '') return block(notice(t('add.wrongKey')));
+    if (state === 'none') return block(notice(t('more.keyFirst'), act(t('connect.paste'), keyAct(s, service))));
+    return block(notice(t('add.wrongKey'), act(t('lesson.replaceKey'), keyAct(s, service))));
   }
+  if (code === 'AI_BLOCKED') return block(notice(t('add.noPages')));
+  if (code === 'AI_FIELD') return block(notice(t('add.noField', { field: name ?? '' })));
+  if (address !== null && code === 'AI_LEVEL') return block(notice(t('add.noLevel', { level: levelName(level) })));
+  if (address !== null && code === 'AI_DOWN') return block(notice(t('add.nobody', { address })));
   if (NO_ANSWER.has(code)) return block(notice(t('more.noReply')));
   return block(notice(errorText(code)));
 }
@@ -777,116 +787,56 @@ export function firstRepliesView(u: UiState, name: string): PageView {
   };
 }
 
-export function addModelView(s: AppState, u: UiState, edit: string | null): PageView {
-  const headText = t('add.title');
-  const edited = edit === null ? undefined : findActive(s, edit);
-  const editedService: AiKey | undefined =
-    edited?.service === 'openrouter' || edited?.service === 'google' || edited?.service === 'meta'
-      ? edited.service
-      : undefined;
-  const service: AiKey = u.add?.service ?? editedService ?? 'openrouter';
-  const mark: 'paid' | 'free' = u.add?.mark ?? edited?.mark ?? 'paid';
-  const levels: readonly Level[] = u.add?.levels ?? edited?.levels ?? DEFAULT_LEVELS;
-  const level: Level = u.add?.level ?? edited?.thinking ?? 'high';
-
-  const id = u.text['model id'] ?? edited?.model ?? '';
-  const modelName = u.text['model name'] ?? edited?.name ?? '';
-  const priceIn =
-    u.text['price in'] ?? (edited?.usd_per_million_in === undefined ? '' : String(edited.usd_per_million_in));
-  const priceOut =
-    u.text['price out'] ?? (edited?.usd_per_million_out === undefined ? '' : String(edited.usd_per_million_out));
-  const aDay =
-    u.text['a day'] ??
-    (edited?.replies_a_day === undefined || edited.replies_a_day === null ? '' : String(edited.replies_a_day));
-  const resets = u.text['resets'] ?? edited?.resets?.at ?? '';
-
+/** Paid or free, and what belongs to it */
+function costBlocks(s: AppState, u: UiState, edited: Model | undefined, name: string, mark: 'paid' | 'free', google: boolean): Block[] {
+  const typed = (field: 'price in' | 'price out' | 'a day' | 'resets', known: number | string | null | undefined): string =>
+    u.text[field] ?? (known === undefined || known === null ? '' : String(known));
+  const bad = (field: FieldName): { bad?: string } => (u.bad[field] === undefined ? {} : { bad: u.bad[field] });
   const body: Block[] = [
-    group(
-      ...AI_KEYS.map((key) =>
-        pick('service', SERVICES[key], undefined, { do: 'service of model', service: key }, key === service),
-      ),
-    ),
-    group(
-      field('model id', t('add.id'), id, {
-        ph: t('add.idHelp'),
-        ...(u.bad['model id'] === undefined ? {} : { bad: u.bad['model id'] }),
-      }),
-      field(
-        'model name',
-        t('add.name'),
-        modelName,
-        u.bad['model name'] === undefined ? {} : { bad: u.bad['model name'] },
-      ),
-    ),
-  ];
-
-  if (service === 'openrouter') {
-    body.push(pair(act(t('add.search'), { do: 'look up' })));
-  }
-
-  body.push(
     seg(
       'mark',
-      headText,
+      name,
       [
         ['paid', t('add.paid'), { do: 'mark', mark: 'paid' }],
         ['free', t('add.free'), { do: 'mark', mark: 'free' }],
       ],
       mark,
     ),
-  );
-
-  if (mark === 'paid') {
+  ];
+  if (mark === 'free') {
+    const ph = t('add.dontKnow');
     body.push(
       block(
         group(
-          field(
-            'price in',
-            t('add.in'),
-            priceIn,
-            u.bad['price in'] === undefined ? {} : { bad: u.bad['price in'] },
-          ),
-          field(
-            'price out',
-            t('add.out'),
-            priceOut,
-            u.bad['price out'] === undefined ? {} : { bad: u.bad['price out'] },
-          ),
+          field('a day', t('add.perDay'), typed('a day', edited?.replies_a_day), { ph, ...bad('a day') }),
+          field('resets', t('add.resets'), typed('resets', edited?.resets?.at), { ph, ...bad('resets') }),
         ),
       ),
     );
-    const numIn = Number(priceIn.trim());
-    const numOut = Number(priceOut.trim());
-    if (
-      priceIn.trim() !== '' &&
-      priceOut.trim() !== '' &&
-      Number.isFinite(numIn) &&
-      Number.isFinite(numOut) &&
-      numIn > 0 &&
-      numOut > 0
-    ) {
-      const usd = (1300 * numIn + 1000 * numOut) / 1_000_000;
-      body.push(says(t('add.rupees', { cost: exact(usd * s.knowledge.settings.inr_per_usd) })));
-    }
-  } else {
-    body.push(
-      block(
-        group(
-          field('a day', t('add.perDay'), aDay, {
-            ph: t('add.dontKnow'),
-            ...(u.bad['a day'] === undefined ? {} : { bad: u.bad['a day'] }),
-          }),
-          field('resets', t('add.resets'), resets, {
-            ph: t('add.dontKnow'),
-            ...(u.bad['resets'] === undefined ? {} : { bad: u.bad['resets'] }),
-          }),
-        ),
-      ),
-      says(t('add.billing')),
-    );
+    if (google) body.push(says(t('add.billing')));
+    return body;
   }
-
+  const priceIn = typed('price in', edited?.usd_per_million_in);
+  const priceOut = typed('price out', edited?.usd_per_million_out);
   body.push(
+    block(
+      group(
+        field('price in', t('add.in'), priceIn, bad('price in')),
+        field('price out', t('add.out'), priceOut, bad('price out')),
+      ),
+    ),
+  );
+  const numIn = Number(priceIn.trim());
+  const numOut = Number(priceOut.trim());
+  if (priceIn.trim() !== '' && priceOut.trim() !== '' && Number.isFinite(numIn) && Number.isFinite(numOut) && numIn > 0 && numOut > 0) {
+    const usd = (1300 * numIn + 1000 * numOut) / 1_000_000;
+    body.push(says(t('add.rupees', { cost: exact(usd * s.knowledge.settings.inr_per_usd) })));
+  }
+  return body;
+}
+
+function levelBlocks(levels: readonly Level[], level: Level): Block[] {
+  return [
     section(t('add.level')),
     seg(
       'level',
@@ -898,23 +848,55 @@ export function addModelView(s: AppState, u: UiState, edit: string | null): Page
       ]),
       level,
     ),
-  );
+  ];
+}
 
+/** The one test question: its button, the waiting, and what came of it. save: what can be done once it has answered */
+function askedBlocks(s: AppState, u: UiState, service: string, address: string | null, level: Level, save: Button): Block[] {
   const asked = u.add?.asked ?? null;
-  if (asked === null) {
-    body.push(choices(btn(t('add.test'), { do: 'test question' })));
-  } else if ('since' in asked) {
-    body.push(block(says(t('add.testing', { n: seconds(Math.max(0, u.now - asked.since)) }), { status: true })));
-  } else if ('ms' in asked) {
-    body.push(
-      block(plainNotice(t('add.works', { s: seconds(asked.ms), cost: exact(asked.inr) }))),
-      choices(btn(t('add.save'), { do: 'save model' })),
-    );
-  } else {
-    const errBlock = addErrorNotice(s, service, asked.error);
-    if (errBlock !== null) body.push(errBlock);
-    body.push(choices(btn(t('add.test'), { do: 'test question' })));
+  const ask = choices(btn(t('add.test'), { do: 'test question' }));
+  if (asked === null) return [ask];
+  if ('since' in asked) {
+    return [block(says(t('add.testing', { n: seconds(Math.max(0, u.now - asked.since)) }), { status: true }))];
   }
+  if ('ms' in asked) {
+    return [block(plainNotice(t('add.works', { s: seconds(asked.ms), cost: exact(asked.inr) }))), choices(save)];
+  }
+  const why = addErrorNotice(s, asked, service, address, level);
+  return why === null ? [ask] : [why, ask];
+}
+
+export function addModelView(s: AppState, u: UiState, edit: string | null): PageView {
+  const headText = t('add.title');
+  const edited = edit === null ? undefined : findActive(s, edit);
+  const own = s.services.filter((one) => one.address !== null);
+  const service = u.add?.service ?? edited?.service ?? 'openrouter';
+  const mark: 'paid' | 'free' = u.add?.mark ?? edited?.mark ?? 'paid';
+  const levels: readonly Level[] = u.add?.levels ?? edited?.levels ?? DEFAULT_LEVELS;
+  const level: Level = u.add?.level ?? edited?.thinking ?? 'high';
+  const bad = (name: FieldName): { bad?: string } => (u.bad[name] === undefined ? {} : { bad: u.bad[name] });
+
+  const body: Block[] = [
+    group(
+      ...AI_KEYS.map((key) =>
+        pick('service', SERVICES[key], undefined, { do: 'service of model', service: key }, key === service),
+      ),
+      ...own.map((one) =>
+        pick('service', one.title, one.address ?? undefined, { do: 'service of model', service: one.code }, one.code === service),
+      ),
+    ),
+    group(
+      field('model id', t('add.id'), u.text['model id'] ?? edited?.model ?? '', { ph: t('add.idHelp'), ...bad('model id') }),
+      field('model name', t('add.name'), u.text['model name'] ?? edited?.name ?? '', bad('model name')),
+    ),
+  ];
+  if (service === 'openrouter') body.push(pair(act(t('add.search'), { do: 'look up' })));
+  const address = own.find((one) => one.code === service)?.address ?? null;
+  body.push(
+    ...costBlocks(s, u, edited, headText, mark, address === null),
+    ...levelBlocks(levels, level),
+    ...askedBlocks(s, u, service, address, level, btn(t('add.save'), { do: 'save model' })),
+  );
 
   return {
     is: 'page',
@@ -926,43 +908,76 @@ export function addModelView(s: AppState, u: UiState, edit: string | null): Page
   };
 }
 
-export function serviceView(s: AppState, u: UiState): PageView {
-  const headText = t('models.service');
-  const { entries } = s.knowledge.known;
-  const undone = undoneCodes(entries);
-  const requested: Extract<ChangeFile, { do: 'service' }>[] = [];
-  for (const entry of entries) {
-    if (entry.old || entry.file.kind !== 'change') continue;
-    if (entry.file.do !== 'service' || undone.has(entry.file.code)) continue;
-    requested.push(entry.file);
+/** A service that works like OpenAI: a new one, or one that is there. edit: its code */
+export function serviceView(s: AppState, u: UiState, edit: string | undefined): PageView {
+  const edited = s.services.find((one) => one.code === edit);
+  const headText = edited?.title ?? t('models.service');
+  const models = edited === undefined ? [] : activeModels(s).filter((model) => model.service === edited.code);
+  const bad = (name: FieldName): { bad?: string } => (u.bad[name] === undefined ? {} : { bad: u.bad[name] });
+  const typed = u.text['service address'] ?? edited?.address ?? '';
+  const read = readAddress(typed);
+  const address = 'address' in read ? read.address : null;
+  const saved = edited?.key === 'ok';
+  const moved = saved && address !== edited.address;
+  const level = u.add?.level ?? models[0]?.thinking ?? 'high';
+
+  const body: Block[] = [];
+  if (edited?.key === 'unreadable') body.push(notice(t('notice.keys')));
+  body.push(
+    group(
+      field('service name', t('add.serviceName'), u.text['service name'] ?? edited?.title ?? '', bad('service name')),
+      field('service address', t('add.serviceAddress'), typed, { ph: t('add.serviceAddressHelp'), ...bad('service address') }),
+      field('service key', t('add.serviceKey'), u.text['service key'] ?? '', {
+        type: 'password',
+        ph: t(saved && !moved ? 'add.serviceKeySaved' : 'connect.paste'),
+        ...bad('service key'),
+      }),
+      models.length > 0
+        ? null
+        : field('model id', t('add.id'), u.text['model id'] ?? '', { ph: t('add.idHelp'), ...bad('model id') }),
+    ),
+    says(t(moved ? 'add.keyAgain' : 'add.serviceWhy')),
+  );
+  if (models.length === 0) {
+    body.push(
+      // The switch stands below a sentence here, and needs the room of a block to it
+      ...costBlocks(s, u, undefined, headText, u.add?.mark ?? 'paid', false).map((one, i) => (i === 0 ? block(one) : one)),
+      ...levelBlocks(u.add?.levels ?? OWN_LEVELS, level),
+    );
   }
-  requested.sort((a, b) => momentOf(a.at) - momentOf(b.at));
+  body.push(...askedBlocks(s, u, '', address ?? typed, level, btn(t(edited === undefined ? 'add.serviceSave' : 'add.serviceChange'), { do: 'save service' })));
+
+  if (edited === undefined) {
+    body.push(
+      section(t('add.services')),
+      group(
+        ...s.services.map((one) =>
+          row(
+            one.title,
+            one.address === null ? t('add.notSetUp') : { lines: [one.address, t(one.key === 'ok' ? 'add.keyHere' : 'add.keyMissing')] },
+            { go: { do: 'go', to: { page: 'service', edit: one.code } } },
+          ),
+        ),
+        ...AI_KEYS.map((key) => value(SERVICES[key], t('add.builtIn'))),
+      ),
+    );
+  } else {
+    if (models.length > 0) {
+      body.push(
+        section(t('settings.models')),
+        group(...models.map((model) => row(model.name, model.model, { go: { do: 'go', to: { page: 'model', name: model.name } } }))),
+      );
+    }
+    body.push(block(group(row(t('add.serviceRemove'), t('add.serviceRemoveWhy'), { go: { do: 'remove service', code: edited.code }, chev: false }))));
+  }
 
   return {
     is: 'page',
     id: 'service',
-    key: `service ${headText}`,
+    key: `service ${edited?.code ?? ''}`,
     tab: 'settings',
     top: topBack(headText),
-    body: [
-      group(
-        field(
-          'service name',
-          t('add.serviceName'),
-          u.text['service name'] ?? '',
-          u.bad['service name'] === undefined ? {} : { bad: u.bad['service name'] },
-        ),
-      ),
-      says(t('add.serviceWhy')),
-      choices(btn(t('add.serviceSave'), { do: 'save service' })),
-      section(headText),
-      group(
-        ...requested.map((req) =>
-          value(req.title, t('add.afterUpdate'), t('add.requested', { day: dayAfterOn(dayOf(req.at), s.today) })),
-        ),
-        ...AI_KEYS.map((key) => value(SERVICES[key], t('add.available'))),
-      ),
-    ],
+    body,
   };
 }
 
@@ -1040,6 +1055,16 @@ export function connectionView(s: AppState, u: UiState): PageView {
         act: act(t('connect.replace'), { do: 'replace key', key: 'ai' }),
       });
     }
+  }
+
+  for (const one of s.services) {
+    if (one.address === null) continue;
+    keyRows.push({
+      is: 'key',
+      a: `${t('connect.ai')}, ${one.title}`,
+      b: one.key === 'ok' ? t('connect.saved') : one.key === 'unreadable' ? t('notice.keys') : one.address,
+      act: act(t(one.key === 'none' ? 'connect.paste' : 'connect.replace'), keyAct(s, one.code)),
+    });
   }
 
   const gh = s.keys.github;

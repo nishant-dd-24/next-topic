@@ -47,7 +47,7 @@ describe('the request', () => {
     await meta.go();
     expect(meta.calls[0]?.url).toBe('https://api.meta.ai/v1/chat/completions');
   });
-  it('goes nowhere but to an address in services.txt', async () => {
+  it('a built-in service goes nowhere but to its address in services.txt', async () => {
     const { calls, go } = setup(good(), 200, { service: 'elsewhere' });
     await expect(go()).rejects.toMatchObject({ code: 'AI_ADDRESS' });
     expect(calls).toHaveLength(0);

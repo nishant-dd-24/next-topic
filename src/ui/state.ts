@@ -1,6 +1,6 @@
 // What the driver knows beyond the state of the app: which page, what is typed, what is folded open. Part of the plan: never change this file.
 // The makers in src/ui/show/ get the state of the app and this, and nothing else. They never read a clock, the storage or the page.
-import type { AiKey, AppState } from '../app/app.ts';
+import type { AppState } from '../app/app.ts';
 import type { NotebookEntry } from '../app/pages.ts';
 import type { Card, Pasted } from '../app/practice.ts';
 import type { LessonView } from '../app/session.ts';
@@ -55,7 +55,8 @@ export interface UiState {
   older: { entries: Entry[]; months: string[]; wanted: string | null; failed: boolean };
   trial: null | { model: string; role: 'teach' | 'check'; running: boolean; trial: Trial | null; error: ErrorCode | null };
   replies: { question: string; said: string; reply: string }[];
-  add: null | { service: AiKey; mark: 'paid' | 'free'; level: Level; levels: Level[]; asked: null | { since: number } | { ms: number; inr: number } | { error: ErrorCode } };
+  /** service: the name of a built-in one, or the code of an added one */
+  add: null | { service: string; mark: 'paid' | 'free'; level: Level; levels: Level[]; asked: null | { since: number } | { ms: number; inr: number } | { error: ErrorCode; /** AI_FIELD: which one */ field?: string } };
   /** Save and connect was tapped, and GitHub hasn't answered yet */
   checking: boolean;
   /** Laptop: Chrome keeps the storage of this page. null: not asked yet */
