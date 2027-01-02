@@ -15,8 +15,8 @@ export const get = (id: string, look: B.Look): Sample => {
   if (found === undefined) throw new Error('No state ' + id);
   return found.make(look);
 };
-export const now = (o: { name: string; state?: string | undefined; q: string; why?: string; code?: string; box: B.Box; notice?: B.Block; others: { name: string; why: string }[] | null; quick?: boolean }): Sample => ({
-  is: 'now', name: o.name, parts: o.state ?? '', question: o.q, quick: o.quick ?? false, box: o.box, menu: to('now.menu'),
+export const now = (o: { name: string; state?: string | undefined; q?: string; why?: string; code?: string; box: B.Foot; notice?: B.Block; others: { name: string; why: string }[] | null; quick?: boolean; kb?: boolean }): Sample => ({
+  is: 'now', name: o.name, parts: o.state ?? '', ...(o.q === undefined ? {} : { question: o.q }), quick: o.quick ?? false, box: o.box, menu: to('now.menu'), ...(o.kb === undefined ? {} : { kb: o.kb }),
   others: o.others === null ? null : o.others.map(({ name, why }) => ({ topic: name, name, why })),
   ...(o.why === undefined ? {} : { why: o.why }), ...(o.code === undefined ? {} : { code: o.code }), ...(o.notice?.is === 'notice' ? { notice: o.notice } : {}),
 });

@@ -10,14 +10,14 @@ const draw = (id: string, how: Look, more: Partial<View> = {}): string => { cons
 const order = (html: string, ...parts: string[]): string[] => { let from = 0; const lost: string[] = []; for (const part of parts) { const at = html.indexOf(part, from); if (at < 0) lost.push(part); else from = at; } return lost; };
 
 describe('Now', () => {
-  it('question on top, the others, the answer box at the thumb', () => {
-    expect(order(draw('now.open', look('charcoal')), 'class="name"', 'class="scroll"', 'class="x first"', 'class="ask"', '<h2>', 'class="under"', 'class="section push"', 'class="group"', 'class="pair"', 'class="foot"', 'class="box free"', 'data-ui="answer"', 'class="tabs"')).toEqual([]);
+  it('question and answer box on top, everything else below them', () => {
+    expect(order(draw('now.open', look('charcoal')), 'class="name"', 'class="scroll"', 'class="x first"', 'class="ask"', '<h2>', 'class="under"', 'class="block"', 'class="box free"', 'data-ui="answer"', 'class="section"', 'class="group"', 'class="pair"', 'class="tabs"')).toEqual([]);
   });
   it('on a wide screen the box follows the question', () => {
     expect(order(draw('now.open', look('charcoal', true)), 'class="tabs"', 'class="scroll"', 'class="x first"', 'class="block"', 'data-ui="answer"', 'class="section"', 'class="pair"')).toEqual([]);
   });
-  it('in the theme with a card, question and box share one card in the middle', () => {
-    expect(order(draw('now.open', look('rosewood')), '<p class="name"></p>', 'class="scroll"', 'class="x push"', '<h1 class="title">', 'class="under"', 'class="parts"', 'class="block"', 'class="card"', 'class="ask"', 'class="box"', 'data-ui="answer"', 'class="section"')).toEqual([]);
+  it('in the theme with a card, question and box share one card under the name', () => {
+    expect(order(draw('now.open', look('rosewood')), '<p class="name"></p>', 'class="scroll"', 'class="x"', '<h1 class="title">', 'class="under"', 'class="parts"', 'class="block"', 'class="card"', 'class="ask"', 'class="box"', 'data-ui="answer"', 'class="section"')).toEqual([]);
   });
   it('the notice stands above the question, the quick check before the others', () => {
     expect(order(draw('now.offline', look('charcoal')), 'class="scroll"', 'class="notice"', 'class="ask"')).toEqual([]);

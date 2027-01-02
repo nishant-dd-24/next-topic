@@ -171,6 +171,45 @@ await part('No signal, and signal again', async ({ s, open, context }) => {
   check('it goes out by itself when signal is back', s.asked.length === 1, s.asked.length);
 });
 
+await part('Now: question and box stand still', async ({ s, open, context }) => {
+  const page = await open();
+  // On a computer without a network, the notice "No signal" would stand above the question
+  await (await signalOf(context, page))(true);
+  await connect(page);
+  const places = () => page.evaluate(() => { const top = (q) => Math.round(document.querySelector(q)?.getBoundingClientRect().top ?? -1); return { question: top('[data-ui=ask]'), box: top('.card') < 0 ? top('.box') : top('.card'), field: top('#answer') }; });
+  const near = (a, b) => Object.keys(a).every((key) => Math.abs(a[key] - b[key]) <= 1);
+  const inView = (words) => page.getByRole('button', { name: words, exact: true }).first().evaluate((el) => { const r = el.getBoundingClientRect(); return r.top >= 0 && r.bottom <= innerHeight + 1; });
+  for (const theme of ['Charcoal', 'Rosewood', 'Gold']) {
+    await page.setViewportSize({ width: 381, height: 821 });
+    await tab(page, 'settings');
+    await row(page, t('settings.look'));
+    await page.locator('label.tile', { hasText: theme }).click();
+    await tab(page, 'now');
+    const before = await places();
+    await page.locator('#answer').click();
+    // The keyboard: the page gets lower while the field has the focus
+    await page.setViewportSize({ width: 381, height: 500 });
+    await page.waitForFunction(() => document.documentElement.dataset.typing !== undefined);
+    // Android's web view brings a field that was tapped to the middle of the page by itself. Chrome on a laptop doesn't
+    await page.evaluate(() => { document.querySelector('.scroll').scrollTop += 120; });
+    await page.waitForTimeout(150);
+    const tapped = await places();
+    check(theme + ': a tap on the box moves neither question nor box', near(before, tapped), JSON.stringify([before, tapped]));
+    await page.keyboard.type('t');
+    await page.locator('[data-screen=lesson]').waitFor();
+    const typed = await places();
+    check(theme + ': nor does the first letter', near(before, typed), JSON.stringify([before, typed]));
+    check(theme + ': and the question is still whole', await page.evaluate(() => [...document.querySelectorAll('.pinned, .card .ask')].every((el) => el.scrollHeight <= el.clientHeight + 1)));
+    await page.keyboard.type('he machine keeps the nearest value it has, and that is a little above or below. '.repeat(4));
+    check(theme + ': the button is in view while a long answer is typed', await inView(t('lesson.check')));
+    check(theme + ': the keyboard closes, and the lesson stands as always', await (async () => { await page.setViewportSize({ width: 381, height: 821 }); await page.waitForTimeout(150); return page.evaluate(() => Math.abs(document.querySelector('.foot').getBoundingClientRect().bottom - innerHeight) < 60); })());
+    await page.locator('#answer').fill('');
+    await page.keyboard.press('Escape');
+    await page.locator('[data-screen=now]').waitFor();
+  }
+  check('nothing was asked', s.asked.length === 0, s.asked.length);
+});
+
 await part('Two tabs', async ({ open }) => {
   const one = await open();
   const two = await open();

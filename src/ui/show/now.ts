@@ -1,6 +1,6 @@
 import type { AppState } from '../../app/app.ts';
 import { daysBetween, momentOf } from '../../core/time.ts';
-import { act, bones, btn, choices, empty, notice, plainNotice, push, topOpen } from '../blocks.ts';
+import { act, bones, btn, choices, empty, notice, plainNotice, topOpen } from '../blocks.ts';
 import type { Act, Foot, Notice, NowView, PageView } from '../blocks.ts';
 import { date, dayName, onDay, rough, whenBefore } from '../format.ts';
 import type { UiState } from '../state.ts';
@@ -96,7 +96,7 @@ export function nowView(s: AppState, u: UiState): NowView | PageView {
     const add = btn(t('do.add'), { do: 'go', to: { page: 'topics', list: 'mine' } });
     const nothing = s.knowledge.list.order.length === 0 ? empty(t('now.empty'), t('now.emptyWhy'), add) : empty(t('now.noOthers'), undefined, add);
     const above = nowNotice(s, u);
-    return { ...page, top, body: [...(above === null ? [] : [above]), push(nothing)], foot: { is: 'box', key: 'ask', field: 'answer', value: '', place: t('ask.box') } };
+    return { ...page, top, body: [...(above === null ? [] : [above]), nothing], foot: { is: 'box', key: 'ask', field: 'answer', value: '', place: t('ask.box') } };
   }
 
   const id = lead.topic;

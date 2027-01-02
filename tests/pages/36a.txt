@@ -74,11 +74,9 @@ page id="now" key="now" tab="now"
   top: open name=""
     menu: -> menu
   body:
-    push
+    empty head="Your list is empty" words="Add the first thing you want to understand. One question about it follows at once."
       kids:
-        empty head="Your list is empty" words="Add the first thing you want to understand. One question about it follows at once."
-          kids:
-            btn label="Add a topic" -> go to=(page="topics" list="mine")
+        btn label="Add a topic" -> go to=(page="topics" list="mine")
   foot: box key="ask" field="answer" value="" place="Ask anything"
 === now: the list is on its way
 page id="now" key="now" tab="now" still=true

@@ -8,9 +8,9 @@
   "tests/34-pages.test.ts"
  ],
  "tests": [
-  "Now question on top, the others, the answer box at the thumb",
+  "Now question and answer box on top, everything else below them",
   "Now on a wide screen the box follows the question",
-  "Now in the theme with a card, question and box share one card in the middle",
+  "Now in the theme with a card, question and box share one card under the name",
   "Now the notice stands above the question, the quick check before the others",
   "a lesson header, folded question, present question, history, box",
   "a lesson in the theme with a card the history comes first",

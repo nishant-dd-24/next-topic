@@ -84,6 +84,22 @@ function look({ kb, wide }) {
     await p.close();
   };
   if (!only || "settings.look".startsWith(only)) await Promise.all([[381, 1], [381, 1.3], [381, 2], [360, 1], [1440, 1]].map(still));
+  // on Now, question and box stand in the same place whether others are left or not, and a tap on the box moves neither, unless the keyboard would cover the box: then both by no more than that
+  const firm = async ([w, h, text]) => {
+    const p = await b.newPage({ viewport: { width: w, height: h } }); await p.goto(url);
+    for (const theme of T) { let first = null;
+      for (const id of ["now.open", "now.noothers", "now.tapped"]) {
+        await p.evaluate(([i, o]) => APP.look(i, o), [id, { theme, text }]); await p.evaluate(() => document.fonts.ready);
+        const now = await p.evaluate(() => { const r = (q) => document.querySelector(q).getBoundingClientRect(); const block = document.querySelector(".scroll > .block"), next = block?.nextElementSibling; return { ask: r("[data-ui=ask]").top, box: r(".scroll .box").top, over: r(".scroll .box").bottom - r(".scroll").bottom, gap: next ? next.getBoundingClientRect().top - block.getBoundingClientRect().bottom : 999 }; });
+        first ??= now; n++; const where = { name: `${theme}, ${w}x${h}, ${text * 100}% text` };
+        const must = id === "now.tapped" && Math.abs(now.over) < 1 && Math.abs(now.ask - first.ask - now.box + first.box) < 1;
+        for (const what of ["ask", "box"]) if (!must && Math.abs(now[what] - first[what]) > 0.6) note(where, id, `${what} stands elsewhere than in now.open, by ${Math.round(now[what] - first[what])}`);
+        if (now.gap > 2) note(where, id, `what follows the box is pushed down by ${Math.round(now.gap)}`);
+      }
+    }
+    await p.close();
+  };
+  if (!only || "now.".startsWith(only.slice(0, 4))) await Promise.all([[381, 849, 1], [411, 915, 1], [411, 915, 1.3], [381, 849, 2]].map(firm));
   await b.close();
   // the files themselves
   const file = (p) => fs.readFileSync(path.join(root, p), "utf8"), fixed = [];

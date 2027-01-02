@@ -34,17 +34,55 @@ export function watchLook(changed: () => void): () => void {
   wide.addEventListener('change', changed);
   return () => { day.removeEventListener('change', changed); wide.removeEventListener('change', changed); };
 }
-/** On a phone the bar goes away while typing, and in the theme with a card the card stands on the keyboard */
+/** The answer box on Now that was tapped, and how far down its page was scrolled then */
+let tapped: { page: Element; box: Element; top: number } | null = null;
+/** Scrolls so far that the keyboard doesn't cover the answer box on Now, and no further */
+function showBox(): void {
+  const box = tapped?.box ?? document.querySelector('.scroll .box');
+  const page = tapped?.page ?? box?.closest('.scroll');
+  if (box === null || page === null || page === undefined) return;
+  const from = tapped?.top ?? page.scrollTop;
+  const seen = page.getBoundingClientRect();
+  const { top, bottom } = box.getBoundingClientRect();
+  const moved = page.scrollTop - from;
+  const to = from + Math.max(0, Math.min(bottom + moved - seen.bottom, top + moved - seen.top));
+  // Without this, each answer to a scroll would be a scroll again
+  if (Math.abs(page.scrollTop - to) >= 1) page.scrollTop = to;
+}
+/** The web view brings a field that was tapped to the middle of the page by itself, and question and box would jump. So the page goes back, until a finger moves it */
+function keepStill(): () => void {
+  const begin = (event: FocusEvent): void => {
+    const box = event.target instanceof Element ? event.target.closest('.scroll .box') : null;
+    const page = box?.closest('.scroll') ?? null;
+    tapped = box === null || page === null || wide.matches ? null : { page, box, top: page.scrollTop };
+  };
+  const end = (): void => { tapped = null; };
+  const scrolled = (): void => { if (tapped !== null) showBox(); };
+  addEventListener('focusin', begin);
+  addEventListener('focusout', end);
+  addEventListener('touchmove', end, { passive: true });
+  addEventListener('wheel', end, { passive: true });
+  addEventListener('scroll', scrolled, true);
+  return () => {
+    removeEventListener('focusin', begin);
+    removeEventListener('focusout', end);
+    removeEventListener('touchmove', end);
+    removeEventListener('wheel', end);
+    removeEventListener('scroll', scrolled, true);
+  };
+}
+/** On a phone the bar goes away while typing */
 export function typing(on: boolean): void {
   if (on && !wide.matches) root.dataset['typing'] = '';
   else delete root.dataset['typing'];
-  if (on) document.querySelector('.scroll .card')?.scrollIntoView({ block: 'end' });
+  if (on) showBox();
 }
 /** Since web view 139 the keyboard covers the page, before that the page may shrink. This handles both */
 export function watchKeyboard(): () => void {
   const view = window.visualViewport;
   if (view === null) return () => undefined;
   let full = innerHeight;
+  const rest = keepStill();
   const measure = (): void => {
     if (view.scale > 1.01) return; // zoomed in on the laptop
     const inField = document.activeElement?.matches('textarea, input:not([type=radio])') === true;
@@ -59,6 +97,7 @@ export function watchKeyboard(): () => void {
   addEventListener('focusin', measure);
   addEventListener('focusout', soon);
   return () => {
+    rest();
     view.removeEventListener('resize', measure);
     removeEventListener('resize', measure);
     removeEventListener('focusin', measure);

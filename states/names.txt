@@ -1,4 +1,5 @@
 now.open
+now.tapped
 now.typing
 now.due
 now.new
@@ -17,6 +18,8 @@ now.keys
 now.newer
 now.newdevice
 now.empty
+now.done
+now.start
 now.noothers
 now.long
 now.reasons

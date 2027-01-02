@@ -1,4 +1,4 @@
-import { useLayoutEffect, useRef } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import type { ReactNode } from 'react';
 import { act as action, group, pair, row, says, topBack, topOpen } from './blocks.ts';
 import type { Act, Block, Foot, LessonScreen, Look, NowView, PageView, Place, Tab, View } from './blocks.ts';
@@ -50,15 +50,13 @@ function unseen(view: View, layout: Layout): string | null {
 }
 
 /** What stands under "Or start with" */
-function Rest({ view, look, act, push }: Shown<NowView> & { push: boolean }): ReactNode {
-  // With a card, what stands above it is pushed down already. A second push would share the free room with it
-  const low = THEMES[look.theme].layout !== 'card';
-  if (view.others === null) return <OneBlock of={says(t('now.noOthers'), low ? { push: true } : {})} act={act} look={look} />;
+function Rest({ view, look, act }: Shown<NowView>): ReactNode {
+  if (view.others === null) return <OneBlock of={says(t('now.noOthers'))} act={act} look={look} />;
   const quick = view.quick ? row(t('now.quick'), t('now.quickWhy'), { go: { do: 'quick check' } }) : null;
   const others = view.others.map((other) => row(other.name, other.why, { go: { do: 'first place', topic: other.topic } }));
   return (
     <>
-      <div className={push ? 'section push' : 'section'}>
+      <div className="section">
         <h2>{t('now.others')}</h2>
       </div>
       <OneBlock of={group(quick, others)} act={act} look={look} />
@@ -72,15 +70,17 @@ function Bottom({ foot, free, act, focus = false }: { foot: Foot; free: boolean;
   return foot.is === 'find' ? <Find foot={foot} act={act} /> : <Low foot={foot} free={free} act={act} focus={focus} />;
 }
 
-function Now({ view, look, act }: Shown<NowView>): ReactNode {
+/** Question and answer box stand on top, everything else below them. The free room is at the bottom */
+function Now({ view, look, act, hold }: Shown<NowView> & { hold: () => void }): ReactNode {
   const card = THEMES[look.theme].layout === 'card';
-  const atThumb = !card && !look.wide;
   const key = view.box.is === 'box' && view.box.key.startsWith('now ') ? view.box.key.slice(4) : '';
   const openTopic = key === '' ? null : key;
   const opening = useRef<string | null>(null);
   const boxAct: Do = openTopic === null ? act : (what) => {
+    const first = what.do === 'type' && what.field === 'answer' && opening.current !== openTopic;
+    if (first && !look.wide) hold();
     act(what);
-    if (what.do === 'type' && what.field === 'answer' && opening.current !== openTopic) {
+    if (first) {
       opening.current = openTopic;
       act({ do: 'open lesson', topic: openTopic, how: 'lesson' });
     }
@@ -93,7 +93,7 @@ function Now({ view, look, act }: Shown<NowView>): ReactNode {
       <div className="scroll" tabIndex={-1}>
         {view.notice === undefined ? null : <Note of={view.notice} act={act} />}
         {card ? (
-          <div className={look.wide ? 'x' : 'x push'}>
+          <div className="x">
             <h1 className="title">{view.name}</h1>
             {view.parts === '' && view.why === undefined ? null : (
               <p className="under">
@@ -108,58 +108,67 @@ function Now({ view, look, act }: Shown<NowView>): ReactNode {
             {view.why === undefined ? null : <p className="under">{view.why}</p>}
           </div>
         )}
-        {atThumb ? null : (
-          <div className="block">
-            {card ? (
-              <div className="card" data-ui="card">
-                {ask}
-                {box}
-              </div>
-            ) : box}
-          </div>
-        )}
-        <Rest view={view} look={look} act={act} push={atThumb} />
-      </div>
-      {atThumb ? (
-        <div className="foot">
-          {message(view, act)}
-          {box}
+        <div className="block">
+          {card ? (
+            <div className="card" data-ui="card">
+              {ask}
+              {box}
+            </div>
+          ) : box}
         </div>
-      ) : message(view, act)}
+        <Rest view={view} look={look} act={act} />
+      </div>
+      {message(view, act)}
     </>
   );
 }
 
-function Lesson({ view, look, act }: Shown<LessonScreen>): ReactNode {
+/** The card of the theme that has one, else the answer box */
+const boxIn = (place: Element | null): Element | null => place?.querySelector('.card') ?? place?.querySelector('.box') ?? null;
+
+/** held: how far down the box stood on Now, where the first letter was typed. Until that answer is sent, question and box stay there */
+function Lesson({ view, look, act, held }: Shown<LessonScreen> & { held: number | null }): ReactNode {
   const card = THEMES[look.theme].layout === 'card';
   const { question, say, main, foot } = view;
   const asked = say ?? question;
   const top = topBack(view.title, view.parts === undefined ? { menu: view.menu } : { parts: view.parts, menu: view.menu });
   const named: Foot = !card && say !== undefined && foot.is === 'box' ? { ...foot, label: say } : foot;
+  const next = held === null;
+  const scroll = useRef<HTMLDivElement>(null);
+  const low = useRef<HTMLDivElement>(null);
+  useLayoutEffect(() => {
+    const area = scroll.current;
+    const box = boxIn(low.current);
+    if (area === null || box === null || held === null) return undefined;
+    // The box stands at the bottom now. The history gives up as much room as it has to go up
+    const room = area.getBoundingClientRect().height - (box.getBoundingClientRect().top - held);
+    area.style.flex = `0 1000 ${String(Math.max(0, room))}px`;
+    return () => { area.style.flex = ''; };
+  }, [held, view.notice]);
   return (
     <>
       <Header top={top} act={act} />
-      {main === undefined ? null : (
+      {main === undefined || (!next && !card) ? null : (
         <button type="button" className="fold" aria-expanded={view.main_open} data-ui="fold" onClick={() => { act({ do: 'fold', open: !view.main_open }); }}>
           <span>{main}</span>
           <Icon name={view.main_open ? 'shut' : 'open'} small />
         </button>
       )}
       {card || question === undefined ? null : (
-        <div className="pinned" tabIndex={question.length > 170 ? 0 : undefined}>
-          <Ask q={question} next kind={view.kind} code={view.code} />
+        <div className={next ? 'pinned' : 'pinned held'} tabIndex={question.length > 170 ? 0 : undefined}>
+          <Ask q={question} next={next} kind={view.kind} code={view.code} />
         </div>
       )}
-      <div className="scroll" tabIndex={-1}>
+      <div ref={scroll} className="scroll" tabIndex={-1}>
         {view.head === undefined ? null : <OneBlock of={view.head} act={act} look={look} />}
         {view.turns.length === 0 ? null : <Past turns={view.turns} act={act} push={card && !look.wide} />}
       </div>
-      <div className="foot">
+      <div ref={low} className={next ? 'foot' : 'foot held'}>
         {message(view, act)}
         {view.notice === undefined ? null : <Note of={view.notice} act={act} />}
         {card && asked !== undefined ? (
           <div className="card" data-ui="card">
-            <Ask q={asked} next kind={view.kind} code={view.code} />
+            <Ask q={asked} next={next} kind={view.kind} code={view.code} />
             <Bottom foot={named} free={false} act={act} />
           </div>
         ) : <Bottom foot={named} free act={act} />}
@@ -172,6 +181,8 @@ function Other({ view, look, act }: Shown<PageView>): ReactNode {
   const { top, body, foot } = view;
   const search = foot?.is === 'find' ? foot : undefined;
   const above = look.wide ? search : undefined;
+  // On Now the box stands on top with the rest, also when there is nothing to suggest
+  const high = view.tab === 'now' && foot !== undefined && foot.is !== 'find' ? foot : undefined;
   // On a wide screen the search follows the name of the page. -1: there is none, so the search stands on top of the page
   const after = above === undefined ? -1 : body.findIndex((each) => each.is === 'title' || each.is === 'head');
   const blocks = (
@@ -179,6 +190,7 @@ function Other({ view, look, act }: Shown<PageView>): ReactNode {
       <Blocks kids={body.slice(0, after + 1)} act={act} look={look} />
       {above === undefined || after < 0 ? null : <Find foot={above} act={act} />}
       <Blocks kids={body.slice(after + 1)} act={act} look={look} />
+      {high === undefined ? null : <div className="block"><Low foot={high} free act={act} /></div>}
     </>
   );
   return (
@@ -186,8 +198,8 @@ function Other({ view, look, act }: Shown<PageView>): ReactNode {
       {above === undefined || after >= 0 ? null : <Find foot={above} act={act}>{message(view, act)}</Find>}
       {top === undefined ? null : <Header top={top} act={act} />}
       {view.still === true ? blocks : <div className="scroll" tabIndex={-1}>{blocks}</div>}
-      {foot === undefined || (above !== undefined && after >= 0) ? message(view, act) : null}
-      {foot === undefined || foot.is === 'find' ? null : (
+      {foot === undefined || high !== undefined || (above !== undefined && after >= 0) ? message(view, act) : null}
+      {foot === undefined || high !== undefined || foot.is === 'find' ? null : (
         <div className="foot">
           {message(view, act)}
           <Low foot={foot} free act={act} focus={view.id === 'ask'} />
@@ -217,6 +229,22 @@ export function Screen({ view, look, act }: Shown<View>): ReactNode {
 
   // A new page begins at its top, a new reply is in view, and typing moves nothing
   const main = useRef<HTMLElement>(null);
+  // The first letter on Now opens the lesson. What was held there is let go with the next question, the answer on its way, or another page
+  const [held, setHeld] = useState<number | null>(null);
+  const stage = view.is === 'lesson' ? [view.key, view.question, view.foot.is, view.turns.length].join(' ') : view.is;
+  const [before, setBefore] = useState(stage);
+  if (stage !== before) {
+    setBefore(stage);
+    if (before !== 'now') setHeld(null);
+  }
+  // Without the keyboard there is room for the lesson as it always stands
+  useEffect(() => {
+    const room = window.visualViewport;
+    if (held === null || room === null) return undefined;
+    const closed = (): void => { if (document.documentElement.dataset['typing'] === undefined) setHeld(null); };
+    room.addEventListener('resize', closed);
+    return () => { room.removeEventListener('resize', closed); };
+  }, [held]);
   const toEnd = layout === 'card' && view.is === 'lesson' && view.turns.length > 0;
   const bottom = view.is !== 'lesson' ? '' : view.foot.is === 'box' ? view.foot.is + ' ' + view.foot.key : view.foot.is;
   useLayoutEffect(() => {
@@ -231,8 +259,8 @@ export function Screen({ view, look, act }: Shown<View>): ReactNode {
         {look.wide ? bar : null}
         <main ref={main} className={look.wide && tab === undefined ? 'page short' : 'page'} id="page" tabIndex={-1}>
           {heading === null ? null : <h1 className="unseen">{heading}</h1>}
-          {view.is === 'now' ? <Now view={view} look={look} act={act} />
-            : view.is === 'lesson' ? <Lesson view={view} look={look} act={act} />
+          {view.is === 'now' ? <Now view={view} look={look} act={act} hold={() => { setHeld(boxIn(main.current)?.getBoundingClientRect().top ?? null); }} />
+            : view.is === 'lesson' ? <Lesson view={view} look={look} act={act} held={held} />
               : <Other view={view} look={look} act={act} />}
         </main>
         {look.wide ? null : bar}
